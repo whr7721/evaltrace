@@ -11,15 +11,21 @@ pub fn analyze_jsonl(String, rules? : RuleSet, baseline_arm? : String?, candidat
 
 pub fn analyze_records(Array[TraceRecord], diagnostics? : Array[ParseDiagnostic], total_lines? : Int32, rules? : RuleSet, baseline_arm? : String?, candidate_arm? : String?, max_samples_per_arm? : Int32) -> AuditReport
 
+pub fn audit_jsonl(String, rules? : RuleSet, baseline_arm? : String?, candidate_arm? : String?) -> AuditReport
+
 pub fn classify_case(RuleSet, TraceRecord, CaseOutcome, peer_baseline_pass? : Int32?) -> FailureCategory
 
 pub fn compare_arms(Array[TraceRecord], String, String) -> ArmComparison
+
+pub fn evaluate_gate(AuditReport, GatePolicy) -> GateVerdict
 
 pub fn explain_classification(RuleSet, TraceRecord, CaseOutcome, peer_baseline_pass? : Int32?) -> (FailureCategory, String)
 
 pub fn format_fixed(Double, Int32) -> String
 
 pub fn format_pct(Double) -> String
+
+pub fn gate_jsonl(String, GatePolicy, rules? : RuleSet, baseline_arm? : String?, candidate_arm? : String?) -> (AuditReport, GateVerdict)
 
 pub fn mcnemar_chi2_cc(Int32, Int32) -> Double
 
@@ -34,6 +40,8 @@ pub fn round_to(Double, Int32) -> Double
 pub fn safe_ratio(Int32, Int32) -> Double
 
 pub fn sample_ablation_jsonl() -> String
+
+pub fn version() -> String
 
 pub fn wilson_ci95(Int32, Int32) -> WilsonInterval
 
@@ -182,6 +190,8 @@ pub(all) struct GatePolicy {
   max_parse_errors : Int32?
   min_net_case_delta : Int32?
 }
+pub fn GatePolicy::empty() -> Self
+pub fn GatePolicy::recommended(target_arm? : String?) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GateVerdict {
