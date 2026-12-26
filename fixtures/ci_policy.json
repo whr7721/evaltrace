@@ -1,0 +1,12 @@
+{
+  "base": "recommended",
+  "target_arm": "self_repair",
+  "min_pass_rate": 0.8,
+  "min_task_pass_rate": 0.5,
+  "max_regressions": 1,
+  "max_overfit_tasks": 1,
+  "max_runtime_error_rate": 0.05,
+  "max_p95_latency_sec": 60.0,
+  "max_parse_errors": 0,
+  "min_net_case_delta": 1
+}

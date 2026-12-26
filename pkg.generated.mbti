@@ -29,9 +29,15 @@ pub fn gate_jsonl(String, GatePolicy, rules? : RuleSet, baseline_arm? : String?,
 
 pub fn mcnemar_chi2_cc(Int32, Int32) -> Double
 
+pub fn merge_gate_policy(GatePolicy, GatePolicy) -> GatePolicy
+
+pub fn parse_gate_policy_json(String) -> Result[GatePolicy, String]
+
 pub fn parse_jsonl(String) -> ParseResult
 
 pub fn parse_jsonl_strict(String) -> Array[TraceRecord] raise TraceParseError
+
+pub fn parse_ruleset_json(String) -> Result[RuleSet, String]
 
 pub fn percentile(Array[Double], Double) -> Double
 
@@ -286,7 +292,10 @@ pub(all) struct RuleSet {
   detect_peer_overfit : Bool
 }
 pub fn RuleSet::default() -> Self
+pub fn RuleSet::empty() -> Self
 pub fn RuleSet::with_fixture_hint(Self, String) -> Self
+pub fn RuleSet::with_path_failure_hint(Self, String) -> Self
+pub fn RuleSet::with_peer_overfit(Self, Bool) -> Self
 pub fn RuleSet::with_rule(Self, AttributionRule) -> Self
 
 #derive(Eq, @debug.Debug)
