@@ -23,3 +23,7 @@ keywords = [
 preferred_target = "wasm"
 
 description = "Deterministic AI Agent JSONL trace failure attribution, multi-arm ablation diff, and CI regression gate in pure MoonBit."
+
+import {
+  "moonbitlang/x@0.5.10",
+}

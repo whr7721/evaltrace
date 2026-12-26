@@ -1,0 +1,415 @@
+///|
+#cfg(not(target="js"))
+fn cli_args() -> Array[String] {
+  let raw = @env.args()
+  if raw.length() <= 1 {
+    []
+  } else {
+    let out : Array[String] = []
+    for i in 1..<raw.length() {
+      out.push(raw[i])
+    }
+    out
+  }
+}
+
+///|
+#cfg(target="js")
+fn cli_args() -> Array[String] {
+  let raw = @env.args()
+  if raw.length() <= 2 {
+    []
+  } else {
+    let out : Array[String] = []
+    for i in 2..<raw.length() {
+      out.push(raw[i])
+    }
+    out
+  }
+}
+
+///|
+fn print_usage() -> Unit {
+  let help =
+    #|evaltrace v0.1.0 - Deterministic AI Agent JSONL Trace Auditor & CI Gate
+    #|
+    #|Usage:
+    #|  evaltrace demo [--format md|json|text] [--out PATH]
+    #|  evaltrace audit <trace.jsonl> [--format md|json|text] [--baseline ARM] [--candidate ARM] [--strict] [--out PATH]
+    #|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--format md|json|text] [--out PATH]
+    #|  evaltrace gate <trace.jsonl> [options]
+    #|  evaltrace version | help
+    #|
+    #|Gate options:
+    #|  --arm ARM                    Target arm to evaluate (defaults to candidate or last arm)
+    #|  --baseline ARM               Baseline arm for pairwise regression/overfit checks
+    #|  --candidate ARM              Candidate arm for pairwise regression/overfit checks
+    #|  --min-pass-rate FLOAT        Minimum case pass rate in [0.0, 1.0] (e.g. 0.80)
+    #|  --min-task-pass-rate FLOAT   Minimum full-task pass rate in [0.0, 1.0]
+    #|  --max-regressions INT        Maximum allowed regressed tasks vs baseline
+    #|  --max-overfit INT            Maximum allowed overfit/drop tasks vs baseline
+    #|  --max-runtime-error-rate F   Maximum runtime/tool error rate in [0.0, 1.0]
+    #|  --max-p95-latency FLOAT      Maximum P95 latency in seconds
+    #|  --max-parse-errors INT       Maximum malformed JSONL lines (default: unlimited unless set)
+    #|  --min-net-delta INT          Minimum net case delta vs baseline
+    #|  --format md|json|text        Output format (default: md)
+    #|  --out PATH                   Write report to file instead of stdout
+    #|
+    #|Exit codes:
+    #|  0  Success / CI Gate PASS
+    #|  1  CLI usage, file I/O, or strict parse error
+    #|  2  CI Gate FAIL
+  println(help)
+}
+
+///|
+fn parse_int_arg(flag : String, raw : String) -> Int32? {
+  if raw.contains(".") || raw.contains("e") || raw.contains("E") {
+    println("Error: invalid integer for \{flag}: `\{raw}`")
+    return None
+  }
+  let res : Result[Json, @json.ParseError] = Ok(@json.parse(raw)) catch {
+    err => Err(err)
+  }
+  match res {
+    Ok(Json::Number(v, ..)) => Some(v.to_int())
+    _ => {
+      println("Error: invalid integer for \{flag}: `\{raw}`")
+      None
+    }
+  }
+}
+
+///|
+fn parse_double_arg(flag : String, raw : String) -> Double? {
+  let res : Result[Json, @json.ParseError] = Ok(@json.parse(raw)) catch {
+    err => Err(err)
+  }
+  match res {
+    Ok(Json::Number(v, ..)) => Some(v)
+    _ => {
+      println("Error: invalid float for \{flag}: `\{raw}`")
+      None
+    }
+  }
+}
+
+///|
+fn render_with_format(
+  fmt : String,
+  report : @lib.AuditReport,
+  verdict : @lib.GateVerdict?,
+) -> String? {
+  if fmt == "md" || fmt == "markdown" {
+    Some(@lib.render_markdown(report, verdict~))
+  } else if fmt == "json" {
+    Some(@lib.render_json(report, verdict~))
+  } else if fmt == "text" || fmt == "txt" {
+    Some(@lib.render_text(report, verdict~))
+  } else {
+    println("Error: unsupported --format `\{fmt}` (expected md, json, or text)")
+    None
+  }
+}
+
+///|
+fn emit_output(content : String, out_path : String?) -> Bool {
+  match out_path {
+    Some(path) => {
+      let res : Result[Unit, @fs.IOError] = Ok(
+        @fs.write_string_to_file(path, content),
+      ) catch {
+        err => Err(err)
+      }
+      match res {
+        Ok(_) => {
+          println("Wrote report to \{path}")
+          true
+        }
+        Err(@fs.IOError(msg)) => {
+          println("Error writing output file `\{path}`: \{msg}")
+          false
+        }
+      }
+    }
+    None => {
+      println(content)
+      true
+    }
+  }
+}
+
+///|
+fn read_trace_file(path : String) -> String? {
+  let res : Result[String, @fs.IOError] = Ok(@fs.read_file_to_string(path)) catch {
+    err => Err(err)
+  }
+  match res {
+    Ok(text) => Some(text)
+    Err(@fs.IOError(msg)) => {
+      println("Error reading trace file `\{path}`: \{msg}")
+      None
+    }
+  }
+}
+
+///|
+fn main {
+  let args = cli_args()
+  if args.length() == 0 {
+    print_usage()
+    return
+  }
+  let cmd = args[0]
+  if cmd == "help" || cmd == "--help" || cmd == "-h" {
+    print_usage()
+    return
+  }
+  if cmd == "version" || cmd == "--version" || cmd == "-v" {
+    println("evaltrace \{@lib.version()}")
+    return
+  }
+
+  let mut input_path : String? = None
+  let mut fmt = "md"
+  let mut out_path : String? = None
+  let mut baseline_arm : String? = None
+  let mut candidate_arm : String? = None
+  let mut target_arm : String? = None
+  let mut strict = false
+  let mut min_pass_rate : Double? = None
+  let mut min_task_pass_rate : Double? = None
+  let mut max_regressions : Int32? = None
+  let mut max_overfit_tasks : Int32? = None
+  let mut max_runtime_error_rate : Double? = None
+  let mut max_p95_latency_sec : Double? = None
+  let mut max_parse_errors : Int32? = None
+  let mut min_net_case_delta : Int32? = None
+
+  let mut i = 1
+  while i < args.length() {
+    let a = args[i]
+    if a == "--strict" {
+      strict = true
+      i = i + 1
+    } else if a == "--format" || a == "-f" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      fmt = args[i + 1]
+      i = i + 2
+    } else if a == "--out" || a == "-o" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      out_path = Some(args[i + 1])
+      i = i + 2
+    } else if a == "--baseline" || a == "-b" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      baseline_arm = Some(args[i + 1])
+      i = i + 2
+    } else if a == "--candidate" || a == "-c" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      candidate_arm = Some(args[i + 1])
+      i = i + 2
+    } else if a == "--arm" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      target_arm = Some(args[i + 1])
+      i = i + 2
+    } else if a == "--min-pass-rate" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_double_arg(a, args[i + 1]) {
+        Some(v) => min_pass_rate = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--min-task-pass-rate" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_double_arg(a, args[i + 1]) {
+        Some(v) => min_task_pass_rate = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--max-regressions" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_int_arg(a, args[i + 1]) {
+        Some(v) => max_regressions = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--max-overfit" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_int_arg(a, args[i + 1]) {
+        Some(v) => max_overfit_tasks = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--max-runtime-error-rate" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_double_arg(a, args[i + 1]) {
+        Some(v) => max_runtime_error_rate = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--max-p95-latency" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_double_arg(a, args[i + 1]) {
+        Some(v) => max_p95_latency_sec = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--max-parse-errors" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_int_arg(a, args[i + 1]) {
+        Some(v) => max_parse_errors = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a == "--min-net-delta" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_int_arg(a, args[i + 1]) {
+        Some(v) => min_net_case_delta = Some(v)
+        None => @env.exit(1)
+      }
+      i = i + 2
+    } else if a.has_prefix("-") {
+      println("Error: unknown option `\{a}`")
+      @env.exit(1)
+    } else if input_path is None {
+      input_path = Some(a)
+      i = i + 1
+    } else {
+      println("Error: unexpected positional argument `\{a}`")
+      @env.exit(1)
+    }
+  }
+
+  if cmd == "demo" {
+    let sample = @lib.sample_ablation_jsonl()
+    let policy = @lib.GatePolicy::recommended(target_arm=Some("C_harness"))
+    let (report, verdict) = @lib.gate_jsonl(
+      sample,
+      policy,
+      baseline_arm=Some("B_elicit"),
+      candidate_arm=Some("C_harness"),
+    )
+    match render_with_format(fmt, report, Some(verdict)) {
+      Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
+      None => @env.exit(1)
+    }
+    return
+  }
+
+  if cmd != "audit" && cmd != "compare" && cmd != "gate" {
+    println("Error: unknown subcommand `\{cmd}`")
+    print_usage()
+    @env.exit(1)
+  }
+
+  let path = match input_path {
+    Some(p) => p
+    None => {
+      println("Error: missing <trace.jsonl> file path for `\{cmd}`")
+      @env.exit(1)
+      ""
+    }
+  }
+  let content = match read_trace_file(path) {
+    Some(c) => c
+    None => {
+      @env.exit(1)
+      ""
+    }
+  }
+
+  if cmd == "compare" && (baseline_arm is None || candidate_arm is None) {
+    println("Error: `compare` requires both --baseline ARM and --candidate ARM")
+    @env.exit(1)
+  }
+
+  let report = @lib.audit_jsonl(content, baseline_arm~, candidate_arm~)
+  if strict && report.parse_error_count > 0 {
+    println(
+      "Error: strict mode aborted due to \{report.parse_error_count} JSONL parse error(s)",
+    )
+    for d in report.diagnostics {
+      println("  Line \{d.line}: \{d.message}")
+    }
+    @env.exit(1)
+  }
+
+  if cmd == "gate" {
+    let any_rule = min_pass_rate is Some(_) ||
+      min_task_pass_rate is Some(_) ||
+      max_regressions is Some(_) ||
+      max_overfit_tasks is Some(_) ||
+      max_runtime_error_rate is Some(_) ||
+      max_p95_latency_sec is Some(_) ||
+      max_parse_errors is Some(_) ||
+      min_net_case_delta is Some(_)
+    let policy : @lib.GatePolicy = if any_rule {
+      {
+        target_arm,
+        min_pass_rate,
+        min_task_pass_rate,
+        max_regressions,
+        max_overfit_tasks,
+        max_runtime_error_rate,
+        max_p95_latency_sec,
+        max_parse_errors,
+        min_net_case_delta,
+      }
+    } else {
+      @lib.GatePolicy::recommended(target_arm~)
+    }
+    let verdict = @lib.evaluate_gate(report, policy)
+    match render_with_format(fmt, report, Some(verdict)) {
+      Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
+      None => @env.exit(1)
+    }
+    if !verdict.passed {
+      @env.exit(2)
+    }
+    return
+  }
+
+  match render_with_format(fmt, report, None) {
+    Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
+    None => @env.exit(1)
+  }
+}
