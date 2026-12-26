@@ -7,6 +7,10 @@ import {
 }
 
 // Values
+pub fn classify_case(RuleSet, TraceRecord, CaseOutcome, peer_baseline_pass? : Int32?) -> FailureCategory
+
+pub fn explain_classification(RuleSet, TraceRecord, CaseOutcome, peer_baseline_pass? : Int32?) -> (FailureCategory, String)
+
 pub fn format_fixed(Double, Int32) -> String
 
 pub fn format_pct(Double) -> String
@@ -90,6 +94,7 @@ pub(all) struct AttributionRule {
   priority : Int32
   exclude_case_id : String?
 }
+pub fn AttributionRule::new(String, FailureCategory, RuleField, MatchOp, String, case_insensitive? : Bool, priority? : Int32, exclude_case_id? : String?) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AuditReport {
@@ -254,6 +259,9 @@ pub(all) struct RuleSet {
   path_failure_hints : Array[String]
   detect_peer_overfit : Bool
 }
+pub fn RuleSet::default() -> Self
+pub fn RuleSet::with_fixture_hint(Self, String) -> Self
+pub fn RuleSet::with_rule(Self, AttributionRule) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct TaskDelta {
