@@ -7,7 +7,7 @@
 
 **Deterministic AI Agent JSONL Trace Attribution, Multi-Arm Ablation Diff, and CI Regression Gate in Pure MoonBit.**
 
-`evaltrace` is a zero-LLM, fast, cross-target (`wasm`, `wasm-gc`, `js`, `native`) MoonBit library and CLI for offline AI Agent evaluation analytics. Given JSONL benchmark or session evaluation traces, it deterministically classifies failure root causes, detects self-test fixture overfitting and multi-round self-repair regressions, computes statistical confidence bounds (95% Wilson CI, P50/P95 latency, continuity-corrected McNemar $\chi^2$), and enforces declarative CI quality gates.
+`evaltrace` is a zero-LLM, benchmark-agnostic, cross-target (`wasm`, `wasm-gc`, `js`, `native`) MoonBit library and CLI for offline AI Agent evaluation analytics. Given JSONL benchmark or session evaluation traces, it deterministically classifies failure root causes using generic + JSON-configurable rules, detects self-test fixture overfitting and multi-round self-repair regressions, computes statistical confidence bounds (95% Wilson CI, P50/P95 latency, continuity-corrected McNemar $\chi^2$), and enforces declarative CI quality gates.
 
 ---
 
@@ -15,29 +15,29 @@
 
 Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace records across prompt variants, harnesses, and self-repair rounds. Existing workflows suffer from three practical pain points:
 
-1. **LLM-as-a-Judge is slow, non-deterministic, and expensive** when you simply need deterministic engineering root-cause triage in CI.
+1. **LLM-as-a-Judge is slow, non-deterministic, and expensive** when you need deterministic engineering root-cause triage in CI.
 2. **Aggregate pass-rate hides silent regressions and self-test overfitting**: a self-repair harness can score higher on synthetic self-tests while memorizing fixture filenames and regressing on hidden evaluations.
-3. **No dedicated offline Agent evaluation & CI regression gate exists on `mooncakes.io`** — `evaltrace` fills this gap with a pure MoonBit core library (zero external dependencies beyond `moonbitlang/core`) plus a standalone CLI.
+3. **Ad-hoc scripts hardcode benchmark-specific strings**: `evaltrace` separates a clean, benchmark-agnostic default ruleset from external JSON rule and gate-policy configs (`--rules`, `--policy`), packaged as a zero-dependency pure MoonBit core library + standalone CLI.
 
 ---
 
 ## Key Features
 
 - **Tolerant & Strict JSONL Trace Parser**: Parses both multi-case ablation benchmarks (`details`/`cases`, `self_rounds`, `chosen_round`, `llm_calls`, `elapsed_sec`/`latency_ms`, token/cost metrics) and flat single-case Agent trace records, with 1-based line diagnostics for malformed lines.
-- **Deterministic 6-Class Failure Attribution + Custom Rule Engine**:
-  - `E1_PATH_OR_INPUT` — Natural-language filename / path / argument extraction failure
-  - `E2_FIXTURE_OVERFIT` — Self-test fixture memorization or candidate drop vs. baseline with path failure
+- **Deterministic 6-Class Failure Attribution + JSON-Driven Rule Engine**:
+  - `E1_PATH_OR_INPUT` — Standard OS/CLI path, filename, or required-argument failure
+  - `E2_FIXTURE_OVERFIT` — Synthetic self-test fixture leak or candidate drop vs. baseline with path failure
   - `E3_LOGIC_OR_BOUNDARY` — Core logic, formatting, or edge-case boundary mismatch
-  - `E4_RUNTIME_OR_SYNTAX` — Syntax error, uncaught exception, or crash
-  - `E5_TOOL_OR_TIMEOUT` — Tool invocation failure, sandbox block, rate limit, or timeout
-  - `E6_CHECKER_OR_HARNESS` — Evaluation harness or oracle checker error
-  - Extendable via priority-ordered `AttributionRule` (`Contains` / `StartsWith` / `EndsWith` / `Equals`, field-scoped, case-sensitive or insensitive) and `RuleSet::with_fixture_hint`.
+  - `E4_RUNTIME_OR_SYNTAX` — Syntax/compile error, uncaught exception, or crash
+  - `E5_TOOL_OR_TIMEOUT` — Tool invocation failure, sandbox block, rate/context limit, or timeout
+  - `E6_CHECKER_OR_HARNESS` — Evaluation harness, verifier, grader, or oracle error
+  - Extend or replace rules in code (`RuleSet::default()`, `RuleSet::empty()`, `RuleSet::with_rule`) or via declarative JSON files (`parse_ruleset_json` / `--rules`).
 - **Statistical Rigor (Pure MoonBit)**:
   - Exact **95% Wilson Score Confidence Intervals** for binomial pass rates
-  - Linear-interpolated **P50 / P95 latency** percentiles
+  - Linear-interpolated **P50 / P95 latency** percentiles + token/cost rollups
   - **Pairwise Ablation Diff** (`Improved` / `Regressed` / `Unchanged`) with paired-case **continuity-corrected McNemar $\chi^2$**
 - **Self-Repair Loop & Overfit Auditor**: Detects multi-round score degradation (`round[k+1] < round[k]`), verifies whether **Best-of-N** selection rescued the final score, and flags tasks where the candidate arm dropped below the baseline arm.
-- **Declarative CI Quality Gate (`GatePolicy`)**: Enforce `min_pass_rate`, `min_task_pass_rate`, `max_regressions`, `max_overfit_tasks`, `max_runtime_error_rate`, `max_p95_latency_sec`, `max_parse_errors`, and `min_net_case_delta` with structured exit codes (`0` = PASS, `2` = FAIL, `1` = usage/IO/strict parse error).
+- **Declarative CI Quality Gate (`GatePolicy`)**: Load policies from JSON (`parse_gate_policy_json` / `--policy`) and optionally override thresholds via CLI flags (`min_pass_rate`, `min_task_pass_rate`, `max_regressions`, `max_overfit_tasks`, `max_runtime_error_rate`, `max_p95_latency_sec`, `max_parse_errors`, `min_net_case_delta`), with standard exit codes (`0` = PASS, `2` = FAIL, `1` = usage/config/IO/strict parse error).
 - **Multi-Format Renderers**: Publication-ready **Markdown**, canonical **JSON**, and compact **Terminal Text**.
 
 ---
@@ -53,8 +53,9 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
                  [ parser.mbt ]  Tolerant / Strict JSONL Parser
                               |  (multi-case + flat schema, line diagnostics)
                               v
-                 [ rules.mbt  ]  Priority Rule Engine + Overfit Heuristics
-                              |  (E1..E6 taxonomy + explainable rule match)
+     [ config.mbt ] ---> [ rules.mbt ]  Priority Rule Engine + Overfit Heuristics
+     (--rules /          (E1..E6 taxonomy + JSON-configurable rules)
+      --policy)               |
                               v
                  [ analyzer.mbt + stats.mbt ]
                    - Per-arm metrics & 95% Wilson CI
@@ -90,12 +91,14 @@ Run an end-to-end deterministic audit and CI quality gate directly in MoonBit (c
 ///|
 test "quickstart audit and CI gate" {
   let trace = @evaltrace.sample_ablation_jsonl()
-  let policy = @evaltrace.GatePolicy::recommended(target_arm=Some("C_harness"))
+  let policy = @evaltrace.GatePolicy::recommended(
+    target_arm=Some("self_repair"),
+  )
   let (report, verdict) = @evaltrace.gate_jsonl(
     trace,
     policy,
-    baseline_arm=Some("B_elicit"),
-    candidate_arm=Some("C_harness"),
+    baseline_arm=Some("plan_act"),
+    candidate_arm=Some("self_repair"),
   )
   assert_eq(report.total_records, 12)
   assert_eq(report.overall_cases, 60)
@@ -106,26 +109,33 @@ test "quickstart audit and CI gate" {
 }
 ```
 
-Add custom organization-specific attribution rules:
+Load custom organization-specific attribution rules and CI gate policies from JSON:
 
 ```mbt check
 ///|
-test "custom attribution rule" {
-  let rules = @evaltrace.RuleSet::default().with_rule(
-    @evaltrace.AttributionRule::new(
-      "http_429_throttle",
-      @evaltrace.E5ToolOrTimeout,
-      @evaltrace.AnyText,
-      @evaltrace.Contains,
-      "HTTP 429",
-      priority=5,
-    ),
-  )
-  let line = "{\"task_id\":\"T99\",\"arm\":\"prod\",\"pass\":false,\"error\":\"HTTP 429 Too Many Requests\"}"
+test "declarative JSON rules and gate policy" {
+  let rules_json =
+    #|{
+    #|  "extends_default": true,
+    #|  "rules": [
+    #|    {
+    #|      "name": "http_503_upstream",
+    #|      "category": "E5_TOOL_OR_TIMEOUT",
+    #|      "field": "error",
+    #|      "op": "contains",
+    #|      "pattern": "HTTP 503",
+    #|      "priority": 18
+    #|    }
+    #|  ]
+    #|}
+  guard @evaltrace.parse_ruleset_json(rules_json) is Ok(rules) else {
+    abort("invalid rules JSON")
+  }
+  let line = "{\"task_id\":\"SWE-99\",\"arm\":\"prod\",\"pass\":false,\"error\":\"HTTP 503 Service Unavailable\"}"
   let report = @evaltrace.audit_jsonl(line, rules~)
   assert_eq(report.overall_failed, 1)
   assert_eq(report.arms[0].samples[0].category, @evaltrace.E5ToolOrTimeout)
-  assert_eq(report.arms[0].samples[0].matched_rule, "http_429_throttle")
+  assert_eq(report.arms[0].samples[0].matched_rule, "http_503_upstream")
 }
 ```
 
@@ -141,21 +151,27 @@ moon run cmd/main -- demo --format text
 moon run cmd/main -- demo --format json
 ```
 
-Audit a JSONL file from disk (works on `wasm` via `moonrun`, `js` via Node.js, or `native`):
+Audit a JSONL file from disk with optional external `--rules` and `--policy` JSON configs:
 
 ```bash
-# Audit included sample fixture
-moon run cmd/main -- audit fixtures/sample_ablation.jsonl --format md
+# Audit included sample fixture with custom JSON rules
+moon run cmd/main -- audit fixtures/sample_ablation.jsonl \
+  --rules fixtures/custom_rules.json --format md
 
 # Pairwise ablation comparison
 moon run cmd/main -- compare fixtures/sample_ablation.jsonl \
-  --baseline B_elicit --candidate C_harness --format text
+  --baseline plan_act --candidate self_repair --format text
 
-# CI regression gate (exits 0 on PASS, 2 on FAIL)
+# CI regression gate from JSON policy (exits 0 on PASS, 2 on FAIL)
 moon run cmd/main -- gate fixtures/sample_ablation.jsonl \
-  --arm C_harness --baseline B_elicit --candidate C_harness \
-  --min-pass-rate 0.80 --max-regressions 1 --max-parse-errors 0 \
+  --rules fixtures/custom_rules.json \
+  --policy fixtures/ci_policy.json \
+  --baseline plan_act --candidate self_repair \
   --format text
+
+# Override a policy threshold on the fly from CLI
+moon run cmd/main -- gate fixtures/sample_ablation.jsonl \
+  --policy fixtures/ci_policy.json --max-regressions 0 --format text
 
 # Write JSON report to a file (works with --target js or wasm)
 moon run --target js cmd/main -- audit fixtures/sample_ablation.jsonl \
@@ -172,19 +188,19 @@ moon run --target js cmd/main -- audit fixtures/sample_ablation.jsonl \
 
 ```json
 {
-  "task_id": "T01_phone_mask",
-  "arm": "C_harness",
+  "task_id": "SWE-01_config_loader",
+  "arm": "self_repair",
   "llm_calls": 5,
   "elapsed_sec": 42.8,
-  "prompt_tokens": 2400,
-  "completion_tokens": 1620,
-  "cost_usd": 0.0121,
+  "prompt_tokens": 5200,
+  "completion_tokens": 1850,
+  "cost_usd": 0.0168,
   "self_rounds": [[1, 5], [2, 6]],
   "chosen_round": 2,
   "hidden_pass": 2,
   "hidden_total": 5,
   "details": [
-    {"case": "normal", "pass": false, "out": "file not found: single_phone.txt"}
+    {"case": "nested_yaml", "pass": false, "out": "cannot open file: fixture_config.yaml"}
   ]
 }
 ```

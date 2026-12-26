@@ -1,0 +1,26 @@
+{
+  "extends_default": true,
+  "detect_peer_overfit": true,
+  "fixture_hints": ["golden_seed_", "dev_stub_"],
+  "rules": [
+    {
+      "name": "upstream_503_unavailable",
+      "category": "E5_TOOL_OR_TIMEOUT",
+      "field": "error",
+      "op": "contains",
+      "pattern": "HTTP 503",
+      "case_insensitive": false,
+      "priority": 18
+    },
+    {
+      "name": "cli_usage_error",
+      "category": "E1_PATH_OR_INPUT",
+      "field": "output",
+      "op": "starts_with",
+      "pattern": "usage:",
+      "case_insensitive": true,
+      "priority": 48,
+      "exclude_case_id": "missing_file"
+    }
+  ]
+}

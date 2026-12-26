@@ -35,10 +35,14 @@ fn print_usage() -> Unit {
     #|
     #|Usage:
     #|  evaltrace demo [--format md|json|text] [--out PATH]
-    #|  evaltrace audit <trace.jsonl> [--format md|json|text] [--baseline ARM] [--candidate ARM] [--strict] [--out PATH]
-    #|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--format md|json|text] [--out PATH]
-    #|  evaltrace gate <trace.jsonl> [options]
+    #|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format md|json|text] [--baseline ARM] [--candidate ARM] [--strict] [--out PATH]
+    #|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format md|json|text] [--out PATH]
+    #|  evaltrace gate <trace.jsonl> [--rules RULES.json] [--policy POLICY.json] [options]
     #|  evaltrace version | help
+    #|
+    #|Configuration options:
+    #|  --rules PATH                 Load custom attribution rules from JSON file
+    #|  --policy PATH                Load declarative CI gate policy from JSON file (CLI flags override)
     #|
     #|Gate options:
     #|  --arm ARM                    Target arm to evaluate (defaults to candidate or last arm)
@@ -57,7 +61,7 @@ fn print_usage() -> Unit {
     #|
     #|Exit codes:
     #|  0  Success / CI Gate PASS
-    #|  1  CLI usage, file I/O, or strict parse error
+    #|  1  CLI usage, config validation, file I/O, or strict parse error
     #|  2  CI Gate FAIL
   println(help)
 }
@@ -140,16 +144,58 @@ fn emit_output(content : String, out_path : String?) -> Bool {
 }
 
 ///|
-fn read_trace_file(path : String) -> String? {
+fn read_text_file(label : String, path : String) -> String? {
   let res : Result[String, @fs.IOError] = Ok(@fs.read_file_to_string(path)) catch {
     err => Err(err)
   }
   match res {
     Ok(text) => Some(text)
     Err(@fs.IOError(msg)) => {
-      println("Error reading trace file `\{path}`: \{msg}")
+      println("Error reading \{label} `\{path}`: \{msg}")
       None
     }
+  }
+}
+
+///|
+fn load_rules(rules_path : String?) -> @lib.RuleSet? {
+  match rules_path {
+    None => Some(@lib.RuleSet::default())
+    Some(path) =>
+      match read_text_file("rules file", path) {
+        None => None
+        Some(text) =>
+          match @lib.parse_ruleset_json(text) {
+            Ok(rs) => Some(rs)
+            Err(msg) => {
+              println("Error in rules config `\{path}`: \{msg}")
+              None
+            }
+          }
+      }
+  }
+}
+
+///|
+fn load_policy(policy_path : String?) -> @lib.GatePolicy? {
+  match policy_path {
+    None => None
+    Some(path) =>
+      match read_text_file("policy file", path) {
+        None => {
+          @env.exit(1)
+          None
+        }
+        Some(text) =>
+          match @lib.parse_gate_policy_json(text) {
+            Ok(pol) => Some(pol)
+            Err(msg) => {
+              println("Error in gate policy config `\{path}`: \{msg}")
+              @env.exit(1)
+              None
+            }
+          }
+      }
   }
 }
 
@@ -173,6 +219,8 @@ fn main {
   let mut input_path : String? = None
   let mut fmt = "md"
   let mut out_path : String? = None
+  let mut rules_path : String? = None
+  let mut policy_path : String? = None
   let mut baseline_arm : String? = None
   let mut candidate_arm : String? = None
   let mut target_arm : String? = None
@@ -205,6 +253,20 @@ fn main {
         @env.exit(1)
       }
       out_path = Some(args[i + 1])
+      i = i + 2
+    } else if a == "--rules" || a == "-r" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      rules_path = Some(args[i + 1])
+      i = i + 2
+    } else if a == "--policy" || a == "-p" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      policy_path = Some(args[i + 1])
       i = i + 2
     } else if a == "--baseline" || a == "-b" {
       if i + 1 >= args.length() {
@@ -321,12 +383,12 @@ fn main {
 
   if cmd == "demo" {
     let sample = @lib.sample_ablation_jsonl()
-    let policy = @lib.GatePolicy::recommended(target_arm=Some("C_harness"))
+    let policy = @lib.GatePolicy::recommended(target_arm=Some("self_repair"))
     let (report, verdict) = @lib.gate_jsonl(
       sample,
       policy,
-      baseline_arm=Some("B_elicit"),
-      candidate_arm=Some("C_harness"),
+      baseline_arm=Some("plan_act"),
+      candidate_arm=Some("self_repair"),
     )
     match render_with_format(fmt, report, Some(verdict)) {
       Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
@@ -349,11 +411,18 @@ fn main {
       ""
     }
   }
-  let content = match read_trace_file(path) {
+  let content = match read_text_file("trace file", path) {
     Some(c) => c
     None => {
       @env.exit(1)
       ""
+    }
+  }
+  let rules = match load_rules(rules_path) {
+    Some(r) => r
+    None => {
+      @env.exit(1)
+      @lib.RuleSet::default()
     }
   }
 
@@ -362,7 +431,7 @@ fn main {
     @env.exit(1)
   }
 
-  let report = @lib.audit_jsonl(content, baseline_arm~, candidate_arm~)
+  let report = @lib.audit_jsonl(content, rules~, baseline_arm~, candidate_arm~)
   if strict && report.parse_error_count > 0 {
     println(
       "Error: strict mode aborted due to \{report.parse_error_count} JSONL parse error(s)",
@@ -374,7 +443,18 @@ fn main {
   }
 
   if cmd == "gate" {
-    let any_rule = min_pass_rate is Some(_) ||
+    let cli_overrides : @lib.GatePolicy = {
+      target_arm,
+      min_pass_rate,
+      min_task_pass_rate,
+      max_regressions,
+      max_overfit_tasks,
+      max_runtime_error_rate,
+      max_p95_latency_sec,
+      max_parse_errors,
+      min_net_case_delta,
+    }
+    let any_cli_rule = min_pass_rate is Some(_) ||
       min_task_pass_rate is Some(_) ||
       max_regressions is Some(_) ||
       max_overfit_tasks is Some(_) ||
@@ -382,20 +462,14 @@ fn main {
       max_p95_latency_sec is Some(_) ||
       max_parse_errors is Some(_) ||
       min_net_case_delta is Some(_)
-    let policy : @lib.GatePolicy = if any_rule {
-      {
-        target_arm,
-        min_pass_rate,
-        min_task_pass_rate,
-        max_regressions,
-        max_overfit_tasks,
-        max_runtime_error_rate,
-        max_p95_latency_sec,
-        max_parse_errors,
-        min_net_case_delta,
-      }
-    } else {
-      @lib.GatePolicy::recommended(target_arm~)
+    let policy : @lib.GatePolicy = match load_policy(policy_path) {
+      Some(file_policy) => @lib.merge_gate_policy(file_policy, cli_overrides)
+      None =>
+        if any_cli_rule {
+          cli_overrides
+        } else {
+          @lib.GatePolicy::recommended(target_arm~)
+        }
     }
     let verdict = @lib.evaluate_gate(report, policy)
     match render_with_format(fmt, report, Some(verdict)) {

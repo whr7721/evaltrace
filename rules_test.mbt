@@ -8,7 +8,7 @@ fn dummy_record(
 ) -> @evaltrace.TraceRecord {
   {
     line: 1,
-    task_id: "T01",
+    task_id: "SWE-01",
     arm,
     passed_cases: passed,
     total_cases: total,
@@ -26,7 +26,7 @@ fn dummy_record(
 ///|
 test "default rules classify all six failure categories accurately" {
   let rules = @evaltrace.RuleSet::default()
-  let base_rec = dummy_record("A_direct", 2, 5)
+  let base_rec = dummy_record("baseline_direct", 2, 5)
 
   // E6 Checker / Harness
   let (c6, r6) = @evaltrace.explain_classification(rules, base_rec, {
@@ -38,7 +38,7 @@ test "default rules classify all six failure categories accurately" {
   assert_eq(c6, @evaltrace.E6CheckerOrHarness)
   assert_eq(r6, "checker_error")
 
-  // E5 Tool / Timeout / Sandbox
+  // E5 Tool / Timeout / Rate-limit / Sandbox
   let (c5, _) = @evaltrace.explain_classification(rules, base_rec, {
     case_id: "normal",
     passed: false,
@@ -46,6 +46,15 @@ test "default rules classify all six failure categories accurately" {
     error: Some("Subprocess timed out after 20s"),
   })
   assert_eq(c5, @evaltrace.E5ToolOrTimeout)
+
+  let (c5_ctx, r5_ctx) = @evaltrace.explain_classification(rules, base_rec, {
+    case_id: "normal",
+    passed: false,
+    output: "",
+    error: Some("BadRequestError: maximum context length exceeded"),
+  })
+  assert_eq(c5_ctx, @evaltrace.E5ToolOrTimeout)
+  assert_eq(r5_ctx, "context_length_exceeded")
 
   // E4 Runtime / Syntax
   let (c4, _) = @evaltrace.explain_classification(rules, base_rec, {
@@ -66,20 +75,30 @@ test "default rules classify all six failure categories accurately" {
   assert_eq(c4b, @evaltrace.E4RuntimeOrSyntax)
   assert_eq(r4b, "unhandled_error")
 
-  // E1 Path / Input extraction
-  let (c1, _) = @evaltrace.explain_classification(rules, base_rec, {
+  // E1 Path / Input extraction (standard OS / CLI errors)
+  let (c1, r1) = @evaltrace.explain_classification(rules, base_rec, {
     case_id: "normal",
     passed: false,
-    output: "文件不存在：把，请检查路径后重试",
+    output: "ENOENT: no such file or directory, open 'app.yaml'",
     error: None,
   })
   assert_eq(c1, @evaltrace.E1PathOrInput)
+  assert_eq(r1, "en_enoent")
+
+  let (c1_err, r1_err) = @evaltrace.explain_classification(rules, base_rec, {
+    case_id: "normal",
+    passed: false,
+    output: "",
+    error: Some("FileNotFoundError: missing config.toml"),
+  })
+  assert_eq(c1_err, @evaltrace.E1PathOrInput)
+  assert_eq(r1_err, "en_file_not_found_error")
 
   // E3 Logic / Boundary fallback (including missing_file exclusion!)
   let (c3_missing, _) = @evaltrace.explain_classification(rules, base_rec, {
     case_id: "missing_file",
     passed: false,
-    output: "文件不存在，请重试",
+    output: "File not found: config.yaml",
     error: None,
   })
   assert_eq(c3_missing, @evaltrace.E3LogicOrBoundary)
@@ -96,25 +115,25 @@ test "default rules classify all six failure categories accurately" {
 ///|
 test "E2 fixture overfit detection via fixture hints and peer drop" {
   let rules = @evaltrace.RuleSet::default()
-  let iter_rec = dummy_record("C_harness", 2, 5, self_rounds=[
+  let iter_rec = dummy_record("self_repair", 2, 5, self_rounds=[
     { round: 1, passed: 5, },
     { round: 2, passed: 6, },
   ])
 
-  // Hardcoded fixture name leak
+  // Generic synthetic fixture name leak
   let (cat_hint, rule_hint) = @evaltrace.explain_classification(
     rules,
     iter_rec,
     {
       case_id: "normal",
       passed: false,
-      output: "未识别到文件名，例如 single_phone.txt",
+      output: "cannot open file: fixture_config.yaml",
       error: None,
     },
     peer_baseline_pass=Some(5),
   )
   assert_eq(cat_hint, @evaltrace.E2FixtureOverfit)
-  assert_eq(rule_hint, "fixture_hint:single_phone")
+  assert_eq(rule_hint, "fixture_hint:fixture_")
 
   // Peer drop + path failure without explicit fixture name
   let (cat_peer, rule_peer) = @evaltrace.explain_classification(
@@ -131,7 +150,7 @@ test "E2 fixture overfit detection via fixture hints and peer drop" {
   assert_eq(cat_peer, @evaltrace.E2FixtureOverfit)
   assert_eq(rule_peer, "peer_drop_path_overfit")
 
-  // Custom fixture hint extension
+  // Custom fixture hint extension & empty ruleset builder
   let custom = rules.with_fixture_hint("secret_dev_seed")
   let cat_custom = @evaltrace.classify_case(custom, iter_rec, {
     case_id: "normal",
@@ -140,10 +159,27 @@ test "E2 fixture overfit detection via fixture hints and peer drop" {
     error: None,
   })
   assert_eq(cat_custom, @evaltrace.E2FixtureOverfit)
+
+  let empty_rules = @evaltrace.RuleSet::empty()
+    .with_peer_overfit(true)
+    .with_path_failure_hint("custom_missing_input")
+  let (cat_empty, r_empty) = @evaltrace.explain_classification(
+    empty_rules,
+    iter_rec,
+    {
+      case_id: "normal",
+      passed: false,
+      output: "custom_missing_input: foo",
+      error: None,
+    },
+    peer_baseline_pass=Some(5),
+  )
+  assert_eq(cat_empty, @evaltrace.E2FixtureOverfit)
+  assert_eq(r_empty, "peer_drop_path_overfit")
 }
 
 ///|
-test "custom attribution rules support all operators, fields, and priority" {
+test "custom attribution rules support all operators, fields, and default-priority error rules" {
   let rules = @evaltrace.RuleSet::default()
     .with_rule(
       @evaltrace.AttributionRule::new(
@@ -151,7 +187,7 @@ test "custom attribution rules support all operators, fields, and priority" {
         @evaltrace.E5ToolOrTimeout,
         @evaltrace.AnyText,
         @evaltrace.StartsWith,
-        "HTTP 429",
+        "QUOTA_EXCEEDED",
         case_insensitive=false,
         priority=5,
       ),
@@ -176,13 +212,22 @@ test "custom attribution rules support all operators, fields, and priority" {
         priority=45,
       ),
     )
+    .with_rule(
+      @evaltrace.AttributionRule::new(
+        "default_priority_err_rule",
+        @evaltrace.E5ToolOrTimeout,
+        @evaltrace.ErrorText,
+        @evaltrace.Contains,
+        "upstream_db_busy",
+      ),
+    )
   let rec = dummy_record("A", 0, 1)
 
   // Case-sensitive StartsWith match vs mismatch
   let (c_hit, r_hit) = @evaltrace.explain_classification(rules, rec, {
     case_id: "c1",
     passed: false,
-    output: "HTTP 429 Too Many Requests",
+    output: "QUOTA_EXCEEDED: retry later",
     error: None,
   })
   assert_eq(c_hit, @evaltrace.E5ToolOrTimeout)
@@ -191,7 +236,7 @@ test "custom attribution rules support all operators, fields, and priority" {
   let (c_miss, _) = @evaltrace.explain_classification(rules, rec, {
     case_id: "c1",
     passed: false,
-    output: "http 429 lowercase",
+    output: "quota_exceeded lowercase",
     error: None,
   })
   assert_eq(c_miss, @evaltrace.E3LogicOrBoundary)
@@ -215,6 +260,16 @@ test "custom attribution rules support all operators, fields, and priority" {
   })
   assert_eq(c_suf, @evaltrace.E1PathOrInput)
   assert_eq(r_suf, "custom_suffix")
+
+  // Default priority (100) ErrorText rule is not shadowed by unhandled_error
+  let (c_err, r_err) = @evaltrace.explain_classification(rules, rec, {
+    case_id: "c3",
+    passed: false,
+    output: "",
+    error: Some("Error: upstream_db_busy"),
+  })
+  assert_eq(c_err, @evaltrace.E5ToolOrTimeout)
+  assert_eq(r_err, "default_priority_err_rule")
 }
 
 ///|
