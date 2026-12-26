@@ -1,0 +1,279 @@
+// Generated file, DON'T EDIT IT
+package "whr7721/evaltrace"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn parse_jsonl(String) -> ParseResult
+
+pub fn parse_jsonl_strict(String) -> Array[TraceRecord] raise TraceParseError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror TraceParseError {
+  InvalidLines(Array[ParseDiagnostic])
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ArmComparison {
+  baseline_arm : String
+  candidate_arm : String
+  shared_tasks : Int32
+  improved_tasks : Int32
+  regressed_tasks : Int32
+  unchanged_tasks : Int32
+  baseline_cases_passed : Int32
+  candidate_cases_passed : Int32
+  shared_total_cases : Int32
+  net_case_delta : Int32
+  pass_rate_delta_pct : Double
+  paired_cases : Int32
+  both_pass : Int32
+  only_baseline_pass : Int32
+  only_candidate_pass : Int32
+  both_fail : Int32
+  mcnemar_chi2_cc : Double
+  task_deltas : Array[TaskDelta]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ArmSummary {
+  arm : String
+  record_count : Int32
+  total_tasks : Int32
+  full_pass_tasks : Int32
+  task_pass_rate : Double
+  total_cases : Int32
+  passed_cases : Int32
+  failed_cases : Int32
+  pass_rate : Double
+  pass_rate_ci95 : WilsonInterval
+  error_records : Int32
+  runtime_error_rate : Double
+  total_llm_calls : Int32
+  avg_llm_calls : Double
+  total_tokens : Int32
+  total_cost_usd : Double
+  avg_latency_sec : Double
+  p50_latency_sec : Double
+  p95_latency_sec : Double
+  category_counts : Array[CategoryCount]
+  samples : Array[FailureSample]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AttributionRule {
+  name : String
+  category : FailureCategory
+  field : RuleField
+  op : MatchOp
+  pattern : String
+  case_insensitive : Bool
+  priority : Int32
+  exclude_case_id : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AuditReport {
+  total_lines : Int32
+  total_records : Int32
+  parse_error_count : Int32
+  diagnostics : Array[ParseDiagnostic]
+  overall_cases : Int32
+  overall_passed : Int32
+  overall_failed : Int32
+  overall_pass_rate : Double
+  overall_categories : Array[CategoryCount]
+  arms : Array[ArmSummary]
+  comparison : ArmComparison?
+  self_repair_regressions : Array[RegressionEvent]
+  overfit_tasks : Array[OverfitTask]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CaseOutcome {
+  case_id : String
+  passed : Bool
+  output : String
+  error : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CategoryCount {
+  category : FailureCategory
+  count : Int32
+  share_pct : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DeltaStatus {
+  Improved
+  Regressed
+  Unchanged
+}
+pub fn DeltaStatus::as_str(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FailureCategory {
+  E1PathOrInput
+  E2FixtureOverfit
+  E3LogicOrBoundary
+  E4RuntimeOrSyntax
+  E5ToolOrTimeout
+  E6CheckerOrHarness
+}
+pub fn FailureCategory::all() -> Array[Self]
+pub fn FailureCategory::code(Self) -> String
+pub fn FailureCategory::label(Self) -> String
+pub impl Show for FailureCategory
+pub impl @json.ToJson for FailureCategory
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FailureSample {
+  line : Int32
+  task_id : String
+  arm : String
+  case_id : String
+  category : FailureCategory
+  matched_rule : String
+  excerpt : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GatePolicy {
+  target_arm : String?
+  min_pass_rate : Double?
+  min_task_pass_rate : Double?
+  max_regressions : Int32?
+  max_overfit_tasks : Int32?
+  max_runtime_error_rate : Double?
+  max_p95_latency_sec : Double?
+  max_parse_errors : Int32?
+  min_net_case_delta : Int32?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GateVerdict {
+  passed : Bool
+  evaluated_arm : String?
+  checked_rules : Int32
+  violations : Array[GateViolation]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GateViolation {
+  rule : String
+  actual : String
+  threshold : String
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MatchOp {
+  Contains
+  StartsWith
+  EndsWith
+  Equals
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OverfitTask {
+  task_id : String
+  baseline_arm : String
+  candidate_arm : String
+  baseline_pass : Int32
+  candidate_pass : Int32
+  total_cases : Int32
+  self_rounds : Array[RoundScore]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseDiagnostic {
+  line : Int32
+  message : String
+  raw_excerpt : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseResult {
+  records : Array[TraceRecord]
+  diagnostics : Array[ParseDiagnostic]
+  total_lines : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RegressionEvent {
+  arm : String
+  task_id : String
+  from_round : Int32
+  from_pass : Int32
+  to_round : Int32
+  to_pass : Int32
+  chosen_round : Int32?
+  rescued_by_best_of_n : Bool
+  final_pass : Int32
+  final_total : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RoundScore {
+  round : Int32
+  passed : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RuleField {
+  Output
+  ErrorText
+  CaseId
+  AnyText
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RuleSet {
+  rules : Array[AttributionRule]
+  fixture_hints : Array[String]
+  path_failure_hints : Array[String]
+  detect_peer_overfit : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TaskDelta {
+  task_id : String
+  baseline_pass : Int32
+  candidate_pass : Int32
+  total_cases : Int32
+  delta : Int32
+  status : DeltaStatus
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TraceRecord {
+  line : Int32
+  task_id : String
+  arm : String
+  passed_cases : Int32
+  total_cases : Int32
+  llm_calls : Int32
+  elapsed_sec : Double
+  total_tokens : Int32
+  cost_usd : Double
+  error : String?
+  chosen_round : Int32?
+  self_rounds : Array[RoundScore]
+  details : Array[CaseOutcome]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WilsonInterval {
+  lower : Double
+  upper : Double
+}
+
+// Type aliases
+
+// Traits
