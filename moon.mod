@@ -4,7 +4,7 @@ name = "whr7721/evaltrace"
 
 version = "0.1.0"
 
-readme = "README.md"
+readme = "README.mbt.md"
 
 repository = "https://github.com/whr7721/evaltrace"
 
