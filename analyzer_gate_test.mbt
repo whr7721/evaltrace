@@ -9,25 +9,27 @@ test "full 3-arm sample ablation audit, Best-of-N rescue, and overfit detection"
   assert_eq(report.arms.length(), 3)
 
   // Verify per-arm totals
-  assert_eq(report.arms[0].arm, "A_direct")
+  assert_eq(report.arms[0].arm, "baseline_direct")
   assert_eq(report.arms[0].passed_cases, 12)
   assert_eq(report.arms[0].total_cases, 20)
   assert_eq(report.arms[0].full_pass_tasks, 0)
+  assert_true(report.arms[0].total_tokens > 0)
+  assert_true(report.arms[0].total_cost_usd > 0.0)
 
-  assert_eq(report.arms[1].arm, "B_elicit")
+  assert_eq(report.arms[1].arm, "plan_act")
   assert_eq(report.arms[1].passed_cases, 15)
   assert_eq(report.arms[1].full_pass_tasks, 1)
 
-  assert_eq(report.arms[2].arm, "C_harness")
+  assert_eq(report.arms[2].arm, "self_repair")
   assert_eq(report.arms[2].passed_cases, 17)
   assert_eq(report.arms[2].full_pass_tasks, 3)
 
-  // Default comparison: penultimate (B_elicit) vs final (C_harness)
+  // Default comparison: penultimate (plan_act) vs final (self_repair)
   guard report.comparison is Some(cmp) else {
     abort("expected pairwise comparison")
   }
-  assert_eq(cmp.baseline_arm, "B_elicit")
-  assert_eq(cmp.candidate_arm, "C_harness")
+  assert_eq(cmp.baseline_arm, "plan_act")
+  assert_eq(cmp.candidate_arm, "self_repair")
   assert_eq(cmp.shared_tasks, 4)
   assert_eq(cmp.improved_tasks, 3)
   assert_eq(cmp.regressed_tasks, 1)
@@ -36,19 +38,19 @@ test "full 3-arm sample ablation audit, Best-of-N rescue, and overfit detection"
   assert_eq(cmp.only_baseline_pass, 3)
   assert_eq(cmp.only_candidate_pass, 5)
 
-  // Self-repair regression rescued by Best-of-N on T02_csv_clean
+  // Self-repair regression rescued by Best-of-N on SWE-02_csv_streaming
   assert_eq(report.self_repair_regressions.length(), 1)
   let ev = report.self_repair_regressions[0]
-  assert_eq(ev.task_id, "T02_csv_clean")
+  assert_eq(ev.task_id, "SWE-02_csv_streaming")
   assert_eq(ev.from_round, 1)
   assert_eq(ev.from_pass, 5)
   assert_eq(ev.to_round, 2)
   assert_eq(ev.to_pass, 3)
   assert_eq(ev.rescued_by_best_of_n, true)
 
-  // Overfit task detected on T01_phone_mask
+  // Overfit task detected on SWE-01_config_loader
   assert_eq(report.overfit_tasks.length(), 1)
-  assert_eq(report.overfit_tasks[0].task_id, "T01_phone_mask")
+  assert_eq(report.overfit_tasks[0].task_id, "SWE-01_config_loader")
   assert_eq(report.overfit_tasks[0].baseline_pass, 5)
   assert_eq(report.overfit_tasks[0].candidate_pass, 2)
 }
@@ -57,13 +59,13 @@ test "full 3-arm sample ablation audit, Best-of-N rescue, and overfit detection"
 test "CI gate passes recommended policy and catches all strict violations" {
   let sample = @evaltrace.sample_ablation_jsonl()
   let ok_policy = @evaltrace.GatePolicy::recommended(
-    target_arm=Some("C_harness"),
+    target_arm=Some("self_repair"),
   )
   let (report, ok_verdict) = @evaltrace.gate_jsonl(
     sample,
     ok_policy,
-    baseline_arm=Some("B_elicit"),
-    candidate_arm=Some("C_harness"),
+    baseline_arm=Some("plan_act"),
+    candidate_arm=Some("self_repair"),
   )
   assert_true(ok_verdict.passed)
   assert_eq(ok_verdict.checked_rules, 4)
@@ -72,7 +74,7 @@ test "CI gate passes recommended policy and catches all strict violations" {
   // Strict policy that triggers multiple violations at once
   let strict_policy : @evaltrace.GatePolicy = {
     ..@evaltrace.GatePolicy::empty(),
-    target_arm: Some("C_harness"),
+    target_arm: Some("self_repair"),
     min_pass_rate: Some(0.95),
     min_task_pass_rate: Some(0.9),
     max_regressions: Some(0),
@@ -115,7 +117,9 @@ test "record-level error without details and count-only missing failures" {
 ///|
 test "renderers produce valid JSON, structured Markdown, and compact Text" {
   let sample = @evaltrace.sample_ablation_jsonl()
-  let policy = @evaltrace.GatePolicy::recommended(target_arm=Some("C_harness"))
+  let policy = @evaltrace.GatePolicy::recommended(
+    target_arm=Some("self_repair"),
+  )
   let (report, verdict) = @evaltrace.gate_jsonl(sample, policy)
 
   let json_out = @evaltrace.render_json(report, verdict=Some(verdict))
@@ -188,26 +192,26 @@ test "arm selection overrides, empty datasets, and single-arm gates" {
   let sample = @evaltrace.sample_ablation_jsonl()
   let r_base_only = @evaltrace.audit_jsonl(
     sample,
-    baseline_arm=Some("A_direct"),
+    baseline_arm=Some("baseline_direct"),
   )
   guard r_base_only.comparison is Some(c1) else { abort("expected comparison") }
-  assert_eq(c1.baseline_arm, "A_direct")
-  assert_eq(c1.candidate_arm, "C_harness")
+  assert_eq(c1.baseline_arm, "baseline_direct")
+  assert_eq(c1.candidate_arm, "self_repair")
 
   let r_cand_only = @evaltrace.audit_jsonl(
     sample,
-    candidate_arm=Some("B_elicit"),
+    candidate_arm=Some("plan_act"),
   )
   guard r_cand_only.comparison is Some(c2) else { abort("expected comparison") }
-  assert_eq(c2.baseline_arm, "A_direct")
-  assert_eq(c2.candidate_arm, "B_elicit")
+  assert_eq(c2.baseline_arm, "baseline_direct")
+  assert_eq(c2.candidate_arm, "plan_act")
 
   // Multi-arm gate with target_arm = None picks candidate arm from comparison
   let auto_v = @evaltrace.evaluate_gate(
     r_base_only,
     @evaltrace.GatePolicy::recommended(),
   )
-  assert_eq(auto_v.evaluated_arm, Some("C_harness"))
+  assert_eq(auto_v.evaluated_arm, Some("self_repair"))
   assert_true(auto_v.passed)
 
   // Parse diagnostics rendered in Markdown and JSON

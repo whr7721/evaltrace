@@ -79,12 +79,28 @@ pub fn AttributionRule::new(
 }
 
 ///|
-/// Default deterministic rule set covering common bilingual (EN + ZH) AI Agent
-/// benchmark failure modes: checker errors, timeouts/sandbox blocks, runtime/syntax
-/// crashes, fixture overfitting, and path/argument extraction failures.
+/// Creates an empty `RuleSet` with no built-in rules or fixture hints.
+/// Useful when building a fully custom domain-specific attribution ruleset.
+pub fn RuleSet::empty() -> RuleSet {
+  {
+    rules: [],
+    fixture_hints: [],
+    path_failure_hints: [],
+    detect_peer_overfit: false,
+  }
+}
+
+///|
+/// Default deterministic rule set covering generic, benchmark-agnostic AI Agent
+/// failure modes: harness/checker faults, tool/timeout/quota/sandbox limits,
+/// runtime/syntax/compile crashes, synthetic fixture overfitting, and standard
+/// OS/CLI path or argument failures.
+///
+/// Benchmark-specific phrases should be supplied via external JSON rules
+/// (`parse_ruleset_json` / `--rules`) or `RuleSet::with_rule`.
 pub fn RuleSet::default() -> RuleSet {
   let rules : Array[AttributionRule] = [
-    // Priority 10: Harness / checker internal errors
+    // Priority 10-19: Evaluation harness / verifier / checker infrastructure faults
     AttributionRule::new(
       "checker_error",
       E6CheckerOrHarness,
@@ -101,7 +117,31 @@ pub fn RuleSet::default() -> RuleSet {
       "harness error",
       priority=11,
     ),
-    // Priority 20: Tool / timeout / sandbox / rate-limit errors
+    AttributionRule::new(
+      "verifier_error",
+      E6CheckerOrHarness,
+      ErrorText,
+      Contains,
+      "verifier error",
+      priority=12,
+    ),
+    AttributionRule::new(
+      "oracle_error",
+      E6CheckerOrHarness,
+      ErrorText,
+      Contains,
+      "oracle error",
+      priority=13,
+    ),
+    AttributionRule::new(
+      "grader_error",
+      E6CheckerOrHarness,
+      ErrorText,
+      Contains,
+      "grader error",
+      priority=14,
+    ),
+    // Priority 20-29: Tool invocation, timeout, rate-limit, context-limit & sandbox errors
     AttributionRule::new(
       "timeout",
       E5ToolOrTimeout,
@@ -119,12 +159,44 @@ pub fn RuleSet::default() -> RuleSet {
       priority=21,
     ),
     AttributionRule::new(
+      "deadline_exceeded",
+      E5ToolOrTimeout,
+      ErrorText,
+      Contains,
+      "deadline exceeded",
+      priority=22,
+    ),
+    AttributionRule::new(
       "rate_limit",
       E5ToolOrTimeout,
       ErrorText,
       Contains,
       "rate limit",
-      priority=22,
+      priority=23,
+    ),
+    AttributionRule::new(
+      "http_429",
+      E5ToolOrTimeout,
+      AnyText,
+      Contains,
+      "http 429",
+      priority=24,
+    ),
+    AttributionRule::new(
+      "too_many_requests",
+      E5ToolOrTimeout,
+      ErrorText,
+      Contains,
+      "too many requests",
+      priority=24,
+    ),
+    AttributionRule::new(
+      "context_length_exceeded",
+      E5ToolOrTimeout,
+      ErrorText,
+      Contains,
+      "context length",
+      priority=25,
     ),
     AttributionRule::new(
       "sandbox_blocked",
@@ -132,7 +204,15 @@ pub fn RuleSet::default() -> RuleSet {
       AnyText,
       Contains,
       "sandbox",
-      priority=23,
+      priority=26,
+    ),
+    AttributionRule::new(
+      "permission_denied",
+      E5ToolOrTimeout,
+      ErrorText,
+      Contains,
+      "permission denied",
+      priority=27,
     ),
     AttributionRule::new(
       "tool_schema_error",
@@ -140,9 +220,25 @@ pub fn RuleSet::default() -> RuleSet {
       ErrorText,
       Contains,
       "tool call",
-      priority=24,
+      priority=28,
     ),
-    // Priority 30: Runtime / syntax exceptions
+    AttributionRule::new(
+      "max_steps_exceeded",
+      E5ToolOrTimeout,
+      ErrorText,
+      Contains,
+      "max steps",
+      priority=29,
+    ),
+    AttributionRule::new(
+      "max_iterations_exceeded",
+      E5ToolOrTimeout,
+      ErrorText,
+      Contains,
+      "max iterations",
+      priority=29,
+    ),
+    // Priority 30-39: Syntax, compile, and uncaught runtime crashes
     AttributionRule::new(
       "syntax_error",
       E4RuntimeOrSyntax,
@@ -175,107 +271,167 @@ pub fn RuleSet::default() -> RuleSet {
       "keyerror",
       priority=33,
     ),
-    // Priority 50: Input / path extraction failures (EN + ZH)
     AttributionRule::new(
-      "zh_unrecognized_filename",
-      E1PathOrInput,
-      Output,
+      "attribute_error",
+      E4RuntimeOrSyntax,
+      ErrorText,
       Contains,
-      "未识别到文件名",
+      "attributeerror",
+      priority=34,
+    ),
+    AttributionRule::new(
+      "index_error",
+      E4RuntimeOrSyntax,
+      ErrorText,
+      Contains,
+      "indexerror",
+      priority=35,
+    ),
+    AttributionRule::new(
+      "import_error",
+      E4RuntimeOrSyntax,
+      ErrorText,
+      Contains,
+      "importerror",
+      priority=36,
+    ),
+    AttributionRule::new(
+      "module_not_found",
+      E4RuntimeOrSyntax,
+      ErrorText,
+      Contains,
+      "modulenotfounderror",
+      priority=36,
+    ),
+    AttributionRule::new(
+      "compile_error",
+      E4RuntimeOrSyntax,
+      ErrorText,
+      Contains,
+      "compile error",
+      priority=37,
+    ),
+    AttributionRule::new(
+      "runtime_panic",
+      E4RuntimeOrSyntax,
+      ErrorText,
+      Contains,
+      "panic:",
+      priority=38,
+    ),
+    AttributionRule::new(
+      "out_of_memory",
+      E4RuntimeOrSyntax,
+      ErrorText,
+      Contains,
+      "out of memory",
+      priority=39,
+    ),
+    // Priority 50-65: Generic OS / CLI path & required-argument extraction failures
+    AttributionRule::new(
+      "en_enoent",
+      E1PathOrInput,
+      AnyText,
+      Contains,
+      "enoent",
       priority=50,
-    ),
-    AttributionRule::new(
-      "zh_file_missing_verb",
-      E1PathOrInput,
-      Output,
-      Contains,
-      "文件不存在：把",
-      priority=51,
-    ),
-    AttributionRule::new(
-      "zh_cannot_read_empty",
-      E1PathOrInput,
-      Output,
-      Contains,
-      "无法读取文件 的",
-      priority=52,
-    ),
-    AttributionRule::new(
-      "zh_please_provide_path",
-      E1PathOrInput,
-      Output,
-      Contains,
-      "请在任务中提供",
-      priority=53,
-    ),
-    AttributionRule::new(
-      "zh_not_found_named",
-      E1PathOrInput,
-      Output,
-      Contains,
-      "未找到名为",
-      priority=54,
-    ),
-    AttributionRule::new(
-      "zh_check_path",
-      E1PathOrInput,
-      Output,
-      Contains,
-      "请检查路径：",
-      priority=55,
-    ),
-    AttributionRule::new(
-      "zh_only_supports_ext",
-      E1PathOrInput,
-      Output,
-      Contains,
-      "只支持 .log 或 .txt",
-      priority=56,
+      exclude_case_id=Some("missing_file"),
     ),
     AttributionRule::new(
       "en_no_such_file",
       E1PathOrInput,
-      Output,
+      AnyText,
       Contains,
       "no such file or directory",
-      priority=57,
+      priority=51,
       exclude_case_id=Some("missing_file"),
     ),
     AttributionRule::new(
       "en_file_not_found",
       E1PathOrInput,
-      Output,
+      AnyText,
       Contains,
       "file not found",
-      priority=58,
+      priority=52,
       exclude_case_id=Some("missing_file"),
     ),
     AttributionRule::new(
-      "zh_file_not_exist_non_missing",
+      "en_file_not_found_error",
+      E1PathOrInput,
+      AnyText,
+      Contains,
+      "filenotfounderror",
+      priority=53,
+      exclude_case_id=Some("missing_file"),
+    ),
+    AttributionRule::new(
+      "en_path_does_not_exist",
+      E1PathOrInput,
+      Output,
+      Contains,
+      "path does not exist",
+      priority=54,
+      exclude_case_id=Some("missing_file"),
+    ),
+    AttributionRule::new(
+      "en_missing_required_arg",
+      E1PathOrInput,
+      AnyText,
+      Contains,
+      "missing required argument",
+      priority=55,
+    ),
+    AttributionRule::new(
+      "en_unrecognized_args",
+      E1PathOrInput,
+      AnyText,
+      Contains,
+      "unrecognized arguments",
+      priority=56,
+    ),
+    AttributionRule::new(
+      "en_cannot_open_file",
+      E1PathOrInput,
+      Output,
+      Contains,
+      "cannot open file",
+      priority=57,
+      exclude_case_id=Some("missing_file"),
+    ),
+    AttributionRule::new(
+      "zh_file_not_exist",
       E1PathOrInput,
       Output,
       Contains,
       "文件不存在",
+      priority=58,
+      exclude_case_id=Some("missing_file"),
+    ),
+    AttributionRule::new(
+      "zh_cannot_find_file",
+      E1PathOrInput,
+      Output,
+      Contains,
+      "找不到指定文件",
       priority=59,
       exclude_case_id=Some("missing_file"),
     ),
     AttributionRule::new(
-      "zh_cannot_find_non_missing",
+      "zh_missing_arg",
       E1PathOrInput,
       Output,
       Contains,
-      "找不到",
+      "缺少必需参数",
       priority=60,
-      exclude_case_id=Some("missing_file"),
     ),
   ]
   let fixture_hints : Array[String] = [
-    "single_phone", "sales_data", "ten_emails", "sample_", "demo_", "fixture_",
+    "sample_", "demo_", "fixture_", "mock_", "dummy_", "stub_", "synthetic_", "self_test_",
   ]
   let path_failure_hints : Array[String] = [
-    "未识别到文件名", "文件不存在：把", "无法读取文件 的", "no such file or directory",
-    "file not found", "请检查路径：", "请在任务中提供", "未找到名为",
-    "只支持 .log 或 .txt",
+    "enoent", "no such file or directory", "file not found", "filenotfounderror",
+    "path does not exist", "missing required argument", "cannot open file", "文件不存在",
+    "找不到指定文件",
   ]
   { rules, fixture_hints, path_failure_hints, detect_peer_overfit: true, }
 }
@@ -297,6 +453,24 @@ pub fn RuleSet::with_fixture_hint(self : RuleSet, hint : String) -> RuleSet {
 }
 
 ///|
+/// Returns a new `RuleSet` with an additional path-failure hint substring
+/// used by peer-baseline overfit detection.
+pub fn RuleSet::with_path_failure_hint(
+  self : RuleSet,
+  hint : String,
+) -> RuleSet {
+  let next = self.path_failure_hints.copy()
+  next.push(hint)
+  { ..self, path_failure_hints: next, }
+}
+
+///|
+/// Returns a new `RuleSet` with peer-baseline overfit detection toggled.
+pub fn RuleSet::with_peer_overfit(self : RuleSet, enabled : Bool) -> RuleSet {
+  { ..self, detect_peer_overfit: enabled, }
+}
+
+///|
 fn has_any_ci(text : String, hints : Array[String]) -> String? {
   let low = ascii_lower(text)
   for h in hints {
@@ -311,12 +485,14 @@ fn has_any_ci(text : String, hints : Array[String]) -> String? {
 /// Classifies a single failed case and returns `(FailureCategory, matched_rule_name)`.
 ///
 /// Attribution order:
-/// 1. Explicit high-priority rules (`priority < 40`, e.g., checker, timeout/tool, syntax/runtime).
-/// 2. Any remaining uncategorized record/case error defaults to `E4RuntimeOrSyntax`.
-/// 3. Self-fixture overfit detection (`E2FixtureOverfit`) when the arm has iterative
-///    `self_rounds` or lags a peer baseline arm while leaking synthetic fixture names
-///    or failing path extraction.
-/// 4. Remaining priority-ordered rules (including custom user rules and `E1PathOrInput`).
+/// 1. High-priority rules (`priority < 40`, e.g., checker, tool/timeout, syntax/runtime,
+///    or high-priority user overrides).
+/// 2. Self-fixture overfit detection (`E2FixtureOverfit`) when there is no uncaught
+///    error and the arm uses iterative `self_rounds` or lags a peer baseline arm
+///    while leaking synthetic fixture names or failing path extraction.
+/// 3. Remaining priority-ordered rules (`priority >= 40`, including standard path/input
+///    rules and default-priority user rules).
+/// 4. Any remaining uncategorized record/case error defaults to `E4RuntimeOrSyntax`.
 /// 5. Fallback to `E3LogicOrBoundary`.
 pub fn explain_classification(
   rules : RuleSet,
@@ -346,35 +522,32 @@ pub fn explain_classification(
     }
   }
 
-  // Pass 2: generic unhandled error field
-  if err_text.length() > 0 {
-    return (E4RuntimeOrSyntax, "unhandled_error")
-  }
-
-  // Pass 3: deterministic self-fixture overfit check
-  let is_iterative_or_dropped = record.self_rounds.length() > 0 ||
-    (match peer_baseline_pass {
-      Some(bp) => record.passed_cases < bp
-      None => false
-    })
-  if is_iterative_or_dropped {
-    match has_any_ci(outcome.output, rules.fixture_hints) {
-      Some(hint) => return (E2FixtureOverfit, "fixture_hint:\{hint}")
-      None => ()
-    }
-    if rules.detect_peer_overfit {
-      match peer_baseline_pass {
-        Some(bp) if record.passed_cases < bp =>
-          match has_any_ci(outcome.output, rules.path_failure_hints) {
-            Some(_) => return (E2FixtureOverfit, "peer_drop_path_overfit")
-            None => ()
-          }
-        _ => ()
+  // Pass 2: deterministic self-fixture overfit check (only when no explicit error text)
+  if err_text.length() == 0 {
+    let is_iterative_or_dropped = record.self_rounds.length() > 0 ||
+      (match peer_baseline_pass {
+        Some(bp) => record.passed_cases < bp
+        None => false
+      })
+    if is_iterative_or_dropped {
+      match has_any_ci(outcome.output, rules.fixture_hints) {
+        Some(hint) => return (E2FixtureOverfit, "fixture_hint:\{hint}")
+        None => ()
+      }
+      if rules.detect_peer_overfit {
+        match peer_baseline_pass {
+          Some(bp) if record.passed_cases < bp =>
+            match has_any_ci(outcome.output, rules.path_failure_hints) {
+              Some(_) => return (E2FixtureOverfit, "peer_drop_path_overfit")
+              None => ()
+            }
+          _ => ()
+        }
       }
     }
   }
 
-  // Pass 4: remaining rules (>= 40)
+  // Pass 3: remaining priority-ordered rules (>= 40)
   for rule in sorted {
     if rule.priority < 40 {
       continue
@@ -382,6 +555,11 @@ pub fn explain_classification(
     if rule_matches_case(rule, outcome.case_id, outcome.output, err_text) {
       return (rule.category, rule.name)
     }
+  }
+
+  // Pass 4: generic unhandled error field
+  if err_text.length() > 0 {
+    return (E4RuntimeOrSyntax, "unhandled_error")
   }
 
   // Pass 5: fallback logic / boundary mismatch
