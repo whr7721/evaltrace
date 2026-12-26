@@ -35,6 +35,14 @@ pub fn parse_jsonl_strict(String) -> Array[TraceRecord] raise TraceParseError
 
 pub fn percentile(Array[Double], Double) -> Double
 
+pub fn render_json(AuditReport, verdict? : GateVerdict?) -> String
+
+pub fn render_markdown(AuditReport, verdict? : GateVerdict?) -> String
+
+pub fn render_text(AuditReport, verdict? : GateVerdict?) -> String
+
+pub fn report_to_json(AuditReport, verdict? : GateVerdict?) -> @json.Json
+
 pub fn round_to(Double, Int32) -> Double
 
 pub fn safe_ratio(Int32, Int32) -> Double
