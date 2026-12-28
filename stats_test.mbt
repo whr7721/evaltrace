@@ -62,6 +62,12 @@ test "format_fixed, format_pct, round_to, safe_ratio" {
   assert_eq(@evaltrace.format_pct(0.84), "84.0%")
   assert_eq(@evaltrace.round_to(0.12346, 4), 0.1235)
   assert_eq(@evaltrace.round_to(-1.236, 2), -1.24)
+  assert_eq(@evaltrace.round_to(-0.00001, 2).to_string(), "0")
+  assert_eq(@evaltrace.round_to(0.0 / 0.0, 2), 0.0)
+  assert_eq(@evaltrace.format_fixed(0.0 / 0.0, 2), "0.00")
+  assert_eq(@evaltrace.format_fixed(1.0 / 0.0, 2), "0.00")
+  assert_eq(@evaltrace.percentile([0.0 / 0.0, 10.0, 20.0], 50.0), 15.0)
+  assert_eq(@evaltrace.percentile([10.0, 20.0], 1.0 / 0.0), 20.0)
   assert_eq(@evaltrace.safe_ratio(3, 0), 0.0)
   assert_eq(@evaltrace.safe_ratio(3, 4), 0.75)
 }

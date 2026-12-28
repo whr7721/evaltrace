@@ -34,19 +34,36 @@ pub fn wilson_ci95(passed : Int32, total : Int32) -> WilsonInterval {
 }
 
 ///|
+fn is_finite_double(v : Double) -> Bool {
+  !v.is_nan() && !v.is_inf()
+}
+
+///|
 /// Computes a linear-interpolated percentile in [0.0, 100.0] over an array of values.
 /// Returns `0.0` for empty inputs. Does not mutate the caller's array.
 pub fn percentile(values : Array[Double], p : Double) -> Double {
-  let n = values.length()
+  let sorted : Array[Double] = []
+  for v in values {
+    if is_finite_double(v) {
+      sorted.push(v)
+    }
+  }
+  let n = sorted.length()
   if n == 0 {
     return 0.0
   }
-  let sorted = values.copy()
   sorted.sort()
   if n == 1 {
     return sorted[0]
   }
-  let clamped_p = if p < 0.0 { 0.0 } else if p > 100.0 { 100.0 } else { p }
+  let p_safe = if p.is_nan() { 0.0 } else { p }
+  let clamped_p = if p_safe < 0.0 {
+    0.0
+  } else if p_safe > 100.0 {
+    100.0
+  } else {
+    p_safe
+  }
   let rank = clamped_p / 100.0 * (n - 1).to_double()
   let lo = rank.to_int()
   let hi = if lo + 1 < n { lo + 1 } else { n - 1 }
@@ -88,9 +105,12 @@ pub fn format_fixed(value : Double, decimals : Int32) -> String {
   for _ in 0..<d {
     factor = factor * 10
   }
-  let negative = value < 0.0
-  let abs_val = if negative { -value } else { value }
-  let scaled = (abs_val * factor.to_double() + 0.5).to_int64()
+  let safe_val = if is_finite_double(value) { value } else { 0.0 }
+  let negative = safe_val < 0.0
+  let abs_val = if negative { -safe_val } else { safe_val }
+  let max_safe = 1000000000000.0
+  let clamped_abs = if abs_val > max_safe { max_safe } else { abs_val }
+  let scaled = (clamped_abs * factor.to_double() + 0.5).to_int64()
   let int_part = scaled / factor.to_int64()
   let frac_part = scaled % factor.to_int64()
   let buf = StringBuilder::StringBuilder()
@@ -119,6 +139,9 @@ pub fn format_pct(rate : Double) -> String {
 ///|
 /// Rounds a floating-point value to `decimals` digits (0..=4) for clean JSON output.
 pub fn round_to(value : Double, decimals : Int32) -> Double {
+  if !is_finite_double(value) {
+    return 0.0
+  }
   let d = if decimals < 0 { 0 } else if decimals > 4 { 4 } else { decimals }
   let mut factor = 1.0
   for _ in 0..<d {
@@ -126,7 +149,13 @@ pub fn round_to(value : Double, decimals : Int32) -> Double {
   }
   let negative = value < 0.0
   let abs_val = if negative { -value } else { value }
-  let rounded = (abs_val * factor + 0.5).to_int64().to_double() / factor
+  let max_safe = 1000000000000.0
+  let clamped_abs = if abs_val > max_safe { max_safe } else { abs_val }
+  let scaled = (clamped_abs * factor + 0.5).to_int64()
+  if scaled == 0L {
+    return 0.0
+  }
+  let rounded = scaled.to_double() / factor
   if negative {
     -rounded
   } else {

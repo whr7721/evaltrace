@@ -22,7 +22,7 @@
 ## 核心特性
 
 ### 1. 容错 & 严格双模式 JSONL 轨迹解析器（`parser.mbt`）
-- 同时兼容**多断言评测基准轨迹**（`details`/`cases`、`hidden_pass`/`hidden_total`、`self_rounds`、`chosen_round`、`llm_calls`、`elapsed_sec`/`latency_ms`、Token 与成本字段）以及**单条扁平 Agent 评测轨迹**（`id`、`model`、`success`、`output`、`error`）。
+- 同时兼容**多断言评测基准轨迹**（`details`/`cases`、`hidden_pass`/`hidden_total`、`self_rounds`、`chosen_round`、`llm_calls`、`elapsed_sec`/`latency_ms`、顶层或嵌套 `usage` Token 与成本字段）以及**单条扁平 Agent 评测轨迹**（`id`、`model`、布尔 `pass`/`success` 或字符串 `status`/`outcome`/`result`、`output`、`error`）。
 - 默认容错模式下自动跳过空行、按 1-based 行号收集所有格式错误与缺字段诊断（`ParseDiagnostic`），不因单行脏数据中断整份日志审计；支持 `parse_jsonl_strict` / `--strict` 严格失败模式。
 
 ### 2. 确定性 6 类失败归因 + JSON 数据驱动规则引擎（`rules.mbt` & `config.mbt`）
@@ -53,10 +53,12 @@
 
 CLI 门禁命令返回标准退出码：`0`（通过）、`2`（门禁失败）、`1`（参数/配置校验/文件/严格解析错误），可直接接入 GitHub Actions / GitLab CI。
 
-### 5. 多格式确定性报告渲染（`render.mbt`）
-- **Markdown**：可直接贴入 PR 评论或实验报告的多维度审计表格
+### 5. 多格式确定性报告渲染与 CI 导出（`render.mbt` & `export.mbt`）
+- **Markdown**：含 Token/Cost 汇总与失败样本排错表，可直接贴入 PR 评论或实验报告
 - **JSON**：结构化可机读输出（通过 `@json.valid` 严格校验）
-- **Text**：适合终端快速浏览的紧凑摘要
+- **Text**：适合终端快速浏览的紧凑摘要与失败样本明细
+- **CSV（RFC 4180）**：支持实验臂汇总（`render_csv`）、逐任务消融对比（`render_comparison_csv`）与失败样本表（`render_samples_csv`）
+- **JUnit XML（XML 1.0）**：标准 `<testsuites>` / `<testsuite>` / `<testcase>` / `<properties>` 输出（`render_junit_xml`），自动过滤非法控制字符，可直接接入 GitHub Actions / GitLab CI / Jenkins 测试面板
 
 ---
 
@@ -65,24 +67,25 @@ CLI 门禁命令返回标准退出码：`0`（通过）、`2`（门禁失败）�
 内置多臂消融示例数据与 JSON 配置样例，零配置即可运行：
 
 ```bash
-# 运行内置示例（支持 md / text / json）
+# 运行内置示例（支持 md / text / json / csv / junit）
 moon run cmd/main -- demo --format md
-moon run cmd/main -- demo --format text
+moon run cmd/main -- demo --format csv
+moon run cmd/main -- demo --format junit
 
-# 加载自定义 JSON 归因规则审计本地轨迹文件
+# 加载自定义 JSON 归因规则审计本地轨迹文件（可通过 --max-samples N 控制每臂样本上限，默认 8）
 moon run cmd/main -- audit fixtures/sample_ablation.jsonl \
-  --rules fixtures/custom_rules.json --format md
+  --rules fixtures/custom_rules.json --max-samples 12 --format md
 
-# 指定基线臂与候选臂做消融对比
+# 指定基线臂与候选臂做消融对比（--format csv 可导出逐任务对比表）
 moon run cmd/main -- compare fixtures/sample_ablation.jsonl \
   --baseline plan_act --candidate self_repair --format text
 
-# 使用外部 JSON 策略文件执行 CI 质量门禁（通过返回 0，未通过返回 2）
+# 使用外部 JSON 策略文件执行 CI 质量门禁并导出 JUnit XML（通过返回 0，未通过返回 2）
 moon run cmd/main -- gate fixtures/sample_ablation.jsonl \
   --rules fixtures/custom_rules.json \
   --policy fixtures/ci_policy.json \
   --baseline plan_act --candidate self_repair \
-  --format text
+  --format junit --out evaltrace-junit.xml
 
 # 基于 JSON 策略文件并由 CLI 临时覆盖更严阈值
 moon run cmd/main -- gate fixtures/sample_ablation.jsonl \
@@ -147,6 +150,7 @@ evaltrace/
 ├── analyzer.mbt                   # 多臂聚合、双臂配对对比、回灌退化与过拟合审计
 ├── gate.mbt                       # 声明式 CI 质量门禁评估器
 ├── render.mbt                     # Markdown / JSON / Text 报告渲染器
+├── export.mbt                     # RFC 4180 CSV 与 XML 1.0 JUnit XML 导出器
 ├── sample.mbt                     # 内置可复现多臂消融示例数据集
 ├── evaltrace.mbt                  # 顶层门面 API
 ├── *_test.mbt / *_wbtest.mbt      # 黑盒与白盒高覆盖单元测试套件

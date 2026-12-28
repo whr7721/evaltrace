@@ -105,3 +105,30 @@ test "parser clamps negative metrics and normalizes default arm" {
   assert_eq(r.total_cases, 5)
   assert_eq(r.details[0].case_id, "case_1")
 }
+
+///|
+test "parser supports nested usage tokens and string status fields from external frameworks" {
+  let input =
+    #|{"id":"EVAL-1","model":"openai-evals","status":"passed","usage":{"prompt_tokens":400,"completion_tokens":150,"cost_usd":0.0125},"output":"42"}
+    #|{"id":"EVAL-2","model":"inspect-ai","outcome":"timeout","usage":{"total_tokens":900,"total_cost":0.008},"error":"Execution timed out"}
+    #|{"id":"EVAL-3","model":"swe-bench","usage":{"input_tokens":300,"output_tokens":200},"cases":[{"name":"t1","result":"resolved"},{"name":"t2","status":"failed","output":"mismatch"}]}
+  let res = @evaltrace.parse_jsonl(input)
+  assert_eq(res.diagnostics.length(), 0)
+  assert_eq(res.records.length(), 3)
+
+  assert_eq(res.records[0].total_tokens, 550)
+  assert_eq(res.records[0].cost_usd, 0.0125)
+  assert_eq(res.records[0].passed_cases, 1)
+  assert_eq(res.records[0].total_cases, 1)
+
+  assert_eq(res.records[1].total_tokens, 900)
+  assert_eq(res.records[1].cost_usd, 0.008)
+  assert_eq(res.records[1].passed_cases, 0)
+  assert_eq(res.records[1].total_cases, 1)
+
+  assert_eq(res.records[2].total_tokens, 500)
+  assert_eq(res.records[2].passed_cases, 1)
+  assert_eq(res.records[2].total_cases, 2)
+  assert_true(res.records[2].details[0].passed)
+  assert_false(res.records[2].details[1].passed)
+}

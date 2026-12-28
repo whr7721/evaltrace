@@ -31,38 +31,40 @@ fn cli_args() -> Array[String] {
 ///|
 fn print_usage() -> Unit {
   let help =
-    #|evaltrace v0.1.0 - Deterministic AI Agent JSONL Trace Auditor & CI Gate
-    #|
-    #|Usage:
-    #|  evaltrace demo [--format md|json|text] [--out PATH]
-    #|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format md|json|text] [--baseline ARM] [--candidate ARM] [--strict] [--out PATH]
-    #|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format md|json|text] [--out PATH]
-    #|  evaltrace gate <trace.jsonl> [--rules RULES.json] [--policy POLICY.json] [options]
-    #|  evaltrace version | help
-    #|
-    #|Configuration options:
-    #|  --rules PATH                 Load custom attribution rules from JSON file
-    #|  --policy PATH                Load declarative CI gate policy from JSON file (CLI flags override)
-    #|
-    #|Gate options:
-    #|  --arm ARM                    Target arm to evaluate (defaults to candidate or last arm)
-    #|  --baseline ARM               Baseline arm for pairwise regression/overfit checks
-    #|  --candidate ARM              Candidate arm for pairwise regression/overfit checks
-    #|  --min-pass-rate FLOAT        Minimum case pass rate in [0.0, 1.0] (e.g. 0.80)
-    #|  --min-task-pass-rate FLOAT   Minimum full-task pass rate in [0.0, 1.0]
-    #|  --max-regressions INT        Maximum allowed regressed tasks vs baseline
-    #|  --max-overfit INT            Maximum allowed overfit/drop tasks vs baseline
-    #|  --max-runtime-error-rate F   Maximum runtime/tool error rate in [0.0, 1.0]
-    #|  --max-p95-latency FLOAT      Maximum P95 latency in seconds
-    #|  --max-parse-errors INT       Maximum malformed JSONL lines (default: unlimited unless set)
-    #|  --min-net-delta INT          Minimum net case delta vs baseline
-    #|  --format md|json|text        Output format (default: md)
-    #|  --out PATH                   Write report to file instead of stdout
-    #|
-    #|Exit codes:
-    #|  0  Success / CI Gate PASS
-    #|  1  CLI usage, config validation, file I/O, or strict parse error
-    #|  2  CI Gate FAIL
+    $|evaltrace v\{@lib.version()} - Deterministic AI Agent JSONL Trace Auditor & CI Gate
+    $|
+    $|Usage:
+    $|  evaltrace demo [--format md|json|text|csv|junit] [--max-samples N] [--out PATH]
+    $|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format md|json|text|csv|junit] [--baseline ARM] [--candidate ARM] [--max-samples N] [--strict] [--out PATH]
+    $|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format md|json|text|csv|junit] [--max-samples N] [--out PATH]
+    $|  evaltrace gate <trace.jsonl> [--rules RULES.json] [--policy POLICY.json] [options]
+    $|  evaltrace version | help
+    $|
+    $|Configuration options:
+    $|  --rules PATH                 Load custom attribution rules from JSON file
+    $|  --policy PATH                Load declarative CI gate policy from JSON file (CLI flags override)
+    $|  --max-samples INT            Max failure triage samples captured per arm (default: 8, >= 0)
+    $|
+    $|Gate options:
+    $|  --arm ARM                    Target arm to evaluate (defaults to candidate or last arm)
+    $|  --baseline ARM               Baseline arm for pairwise regression/overfit checks
+    $|  --candidate ARM              Candidate arm for pairwise regression/overfit checks
+    $|  --min-pass-rate FLOAT        Minimum case pass rate in [0.0, 1.0] (e.g. 0.80)
+    $|  --min-task-pass-rate FLOAT   Minimum full-task pass rate in [0.0, 1.0]
+    $|  --max-regressions INT        Maximum allowed regressed tasks vs baseline (>= 0)
+    $|  --max-overfit INT            Maximum allowed overfit/drop tasks vs baseline (>= 0)
+    $|  --max-runtime-error-rate F   Maximum runtime/tool error rate in [0.0, 1.0]
+    $|  --max-p95-latency FLOAT      Maximum P95 latency in seconds (>= 0.0)
+    $|  --max-parse-errors INT       Maximum malformed JSONL lines (>= 0)
+    $|  --min-net-delta INT          Minimum net case delta vs baseline
+    $|  --format FMT                 Output format: md|json|text|csv|junit (default: md)
+    $|                               (Note: `compare --format csv` outputs task-level diff CSV)
+    $|  --out PATH                   Write report to file instead of stdout
+    $|
+    $|Exit codes:
+    $|  0  Success / CI Gate PASS
+    $|  1  CLI usage, config validation, file I/O, or strict parse error
+    $|  2  CI Gate FAIL
   println(help)
 }
 
@@ -76,11 +78,33 @@ fn parse_int_arg(flag : String, raw : String) -> Int32? {
     err => Err(err)
   }
   match res {
-    Ok(Json::Number(v, ..)) => Some(v.to_int())
+    Ok(Json::Number(v, ..)) =>
+      if !v.is_nan() &&
+        !v.is_inf() &&
+        v.floor() == v &&
+        v >= -2147483648.0 &&
+        v <= 2147483647.0 {
+        Some(v.to_int())
+      } else {
+        println("Error: integer out of 32-bit range for \{flag}: `\{raw}`")
+        None
+      }
     _ => {
       println("Error: invalid integer for \{flag}: `\{raw}`")
       None
     }
+  }
+}
+
+///|
+fn parse_nonneg_int_arg(flag : String, raw : String) -> Int32? {
+  match parse_int_arg(flag, raw) {
+    Some(v) if v >= 0 => Some(v)
+    Some(_) => {
+      println("Error: \{flag} must be >= 0 (got `\{raw}`)")
+      None
+    }
+    None => None
   }
 }
 
@@ -90,7 +114,7 @@ fn parse_double_arg(flag : String, raw : String) -> Double? {
     err => Err(err)
   }
   match res {
-    Ok(Json::Number(v, ..)) => Some(v)
+    Ok(Json::Number(v, ..)) if !v.is_nan() && !v.is_inf() => Some(v)
     _ => {
       println("Error: invalid float for \{flag}: `\{raw}`")
       None
@@ -99,7 +123,32 @@ fn parse_double_arg(flag : String, raw : String) -> Double? {
 }
 
 ///|
+fn parse_rate_arg(flag : String, raw : String) -> Double? {
+  match parse_double_arg(flag, raw) {
+    Some(v) if v >= 0.0 && v <= 1.0 => Some(v)
+    Some(_) => {
+      println("Error: \{flag} must be in [0.0, 1.0] (got `\{raw}`)")
+      None
+    }
+    None => None
+  }
+}
+
+///|
+fn parse_nonneg_double_arg(flag : String, raw : String) -> Double? {
+  match parse_double_arg(flag, raw) {
+    Some(v) if v >= 0.0 => Some(v)
+    Some(_) => {
+      println("Error: \{flag} must be >= 0.0 (got `\{raw}`)")
+      None
+    }
+    None => None
+  }
+}
+
+///|
 fn render_with_format(
+  cmd : String,
   fmt : String,
   report : @lib.AuditReport,
   verdict : @lib.GateVerdict?,
@@ -110,8 +159,21 @@ fn render_with_format(
     Some(@lib.render_json(report, verdict~))
   } else if fmt == "text" || fmt == "txt" {
     Some(@lib.render_text(report, verdict~))
+  } else if fmt == "csv" {
+    if cmd == "compare" {
+      match report.comparison {
+        Some(cmp) => Some(@lib.render_comparison_csv(cmp))
+        None => Some(@lib.render_csv(report, verdict~))
+      }
+    } else {
+      Some(@lib.render_csv(report, verdict~))
+    }
+  } else if fmt == "junit" || fmt == "junit-xml" || fmt == "xml" {
+    Some(@lib.render_junit_xml(report, verdict~))
   } else {
-    println("Error: unsupported --format `\{fmt}` (expected md, json, or text)")
+    println(
+      "Error: unsupported --format `\{fmt}` (expected md, json, text, csv, or junit)",
+    )
     None
   }
 }
@@ -137,7 +199,11 @@ fn emit_output(content : String, out_path : String?) -> Bool {
       }
     }
     None => {
-      println(content)
+      if content.has_suffix("\n") {
+        println(content[:content.length() - 1])
+      } else {
+        println(content)
+      }
       true
     }
   }
@@ -225,6 +291,7 @@ fn main {
   let mut candidate_arm : String? = None
   let mut target_arm : String? = None
   let mut strict = false
+  let mut max_samples = 8
   let mut min_pass_rate : Double? = None
   let mut min_task_pass_rate : Double? = None
   let mut max_regressions : Int32? = None
@@ -289,12 +356,22 @@ fn main {
       }
       target_arm = Some(args[i + 1])
       i = i + 2
+    } else if a == "--max-samples" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      match parse_nonneg_int_arg(a, args[i + 1]) {
+        Some(v) => max_samples = v
+        None => @env.exit(1)
+      }
+      i = i + 2
     } else if a == "--min-pass-rate" {
       if i + 1 >= args.length() {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_double_arg(a, args[i + 1]) {
+      match parse_rate_arg(a, args[i + 1]) {
         Some(v) => min_pass_rate = Some(v)
         None => @env.exit(1)
       }
@@ -304,7 +381,7 @@ fn main {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_double_arg(a, args[i + 1]) {
+      match parse_rate_arg(a, args[i + 1]) {
         Some(v) => min_task_pass_rate = Some(v)
         None => @env.exit(1)
       }
@@ -314,7 +391,7 @@ fn main {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_int_arg(a, args[i + 1]) {
+      match parse_nonneg_int_arg(a, args[i + 1]) {
         Some(v) => max_regressions = Some(v)
         None => @env.exit(1)
       }
@@ -324,7 +401,7 @@ fn main {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_int_arg(a, args[i + 1]) {
+      match parse_nonneg_int_arg(a, args[i + 1]) {
         Some(v) => max_overfit_tasks = Some(v)
         None => @env.exit(1)
       }
@@ -334,7 +411,7 @@ fn main {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_double_arg(a, args[i + 1]) {
+      match parse_rate_arg(a, args[i + 1]) {
         Some(v) => max_runtime_error_rate = Some(v)
         None => @env.exit(1)
       }
@@ -344,7 +421,7 @@ fn main {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_double_arg(a, args[i + 1]) {
+      match parse_nonneg_double_arg(a, args[i + 1]) {
         Some(v) => max_p95_latency_sec = Some(v)
         None => @env.exit(1)
       }
@@ -354,7 +431,7 @@ fn main {
         println("Error: missing value for \{a}")
         @env.exit(1)
       }
-      match parse_int_arg(a, args[i + 1]) {
+      match parse_nonneg_int_arg(a, args[i + 1]) {
         Some(v) => max_parse_errors = Some(v)
         None => @env.exit(1)
       }
@@ -384,13 +461,14 @@ fn main {
   if cmd == "demo" {
     let sample = @lib.sample_ablation_jsonl()
     let policy = @lib.GatePolicy::recommended(target_arm=Some("self_repair"))
-    let (report, verdict) = @lib.gate_jsonl(
+    let report = @lib.analyze_jsonl(
       sample,
-      policy,
       baseline_arm=Some("plan_act"),
       candidate_arm=Some("self_repair"),
+      max_samples_per_arm=max_samples,
     )
-    match render_with_format(fmt, report, Some(verdict)) {
+    let verdict = @lib.evaluate_gate(report, policy)
+    match render_with_format(cmd, fmt, report, Some(verdict)) {
       Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
       None => @env.exit(1)
     }
@@ -426,12 +504,31 @@ fn main {
     }
   }
 
-  if cmd == "compare" && (baseline_arm is None || candidate_arm is None) {
-    println("Error: `compare` requires both --baseline ARM and --candidate ARM")
-    @env.exit(1)
+  if cmd == "compare" {
+    match (baseline_arm, candidate_arm) {
+      (Some(b), Some(c)) if b == c => {
+        println(
+          "Error: `compare` requires distinct --baseline and --candidate arms",
+        )
+        @env.exit(1)
+      }
+      (Some(_), Some(_)) => ()
+      _ => {
+        println(
+          "Error: `compare` requires both --baseline ARM and --candidate ARM",
+        )
+        @env.exit(1)
+      }
+    }
   }
 
-  let report = @lib.audit_jsonl(content, rules~, baseline_arm~, candidate_arm~)
+  let report = @lib.analyze_jsonl(
+    content,
+    rules~,
+    baseline_arm~,
+    candidate_arm~,
+    max_samples_per_arm=max_samples,
+  )
   if strict && report.parse_error_count > 0 {
     println(
       "Error: strict mode aborted due to \{report.parse_error_count} JSONL parse error(s)",
@@ -472,7 +569,7 @@ fn main {
         }
     }
     let verdict = @lib.evaluate_gate(report, policy)
-    match render_with_format(fmt, report, Some(verdict)) {
+    match render_with_format(cmd, fmt, report, Some(verdict)) {
       Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
       None => @env.exit(1)
     }
@@ -482,7 +579,7 @@ fn main {
     return
   }
 
-  match render_with_format(fmt, report, None) {
+  match render_with_format(cmd, fmt, report, None) {
     Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
     None => @env.exit(1)
   }

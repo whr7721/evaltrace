@@ -41,9 +41,17 @@ pub fn parse_ruleset_json(String) -> Result[RuleSet, String]
 
 pub fn percentile(Array[Double], Double) -> Double
 
+pub fn render_comparison_csv(ArmComparison) -> String
+
+pub fn render_csv(AuditReport, verdict? : GateVerdict?) -> String
+
 pub fn render_json(AuditReport, verdict? : GateVerdict?) -> String
 
+pub fn render_junit_xml(AuditReport, verdict? : GateVerdict?, suite_name? : String) -> String
+
 pub fn render_markdown(AuditReport, verdict? : GateVerdict?) -> String
+
+pub fn render_samples_csv(AuditReport) -> String
 
 pub fn render_text(AuditReport, verdict? : GateVerdict?) -> String
 

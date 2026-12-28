@@ -482,19 +482,15 @@ fn has_any_ci(text : String, hints : Array[String]) -> String? {
 }
 
 ///|
-/// Classifies a single failed case and returns `(FailureCategory, matched_rule_name)`.
-///
-/// Attribution order:
-/// 1. High-priority rules (`priority < 40`, e.g., checker, tool/timeout, syntax/runtime,
-///    or high-priority user overrides).
-/// 2. Self-fixture overfit detection (`E2FixtureOverfit`) when there is no uncaught
-///    error and the arm uses iterative `self_rounds` or lags a peer baseline arm
-///    while leaking synthetic fixture names or failing path extraction.
-/// 3. Remaining priority-ordered rules (`priority >= 40`, including standard path/input
-///    rules and default-priority user rules).
-/// 4. Any remaining uncategorized record/case error defaults to `E4RuntimeOrSyntax`.
-/// 5. Fallback to `E3LogicOrBoundary`.
-pub fn explain_classification(
+fn sort_rules(rules : Array[AttributionRule]) -> Array[AttributionRule] {
+  let sorted = rules.copy()
+  sorted.sort_by(fn(a, b) { a.priority.compare(b.priority) })
+  sorted
+}
+
+///|
+fn explain_classification_sorted(
+  sorted : Array[AttributionRule],
   rules : RuleSet,
   record : TraceRecord,
   outcome : CaseOutcome,
@@ -508,9 +504,6 @@ pub fn explain_classification(
         None => ""
       }
   }
-
-  let sorted = rules.rules.copy()
-  sorted.sort_by(fn(a, b) { a.priority.compare(b.priority) })
 
   // Pass 1: high-priority rules (< 40)
   for rule in sorted {
@@ -564,6 +557,35 @@ pub fn explain_classification(
 
   // Pass 5: fallback logic / boundary mismatch
   (E3LogicOrBoundary, "default_logic_or_boundary")
+}
+
+///|
+/// Classifies a single failed case and returns `(FailureCategory, matched_rule_name)`.
+///
+/// Attribution order:
+/// 1. High-priority rules (`priority < 40`, e.g., checker, tool/timeout, syntax/runtime,
+///    or high-priority user overrides).
+/// 2. Self-fixture overfit detection (`E2FixtureOverfit`) when there is no uncaught
+///    error and the arm uses iterative `self_rounds` or lags a peer baseline arm
+///    while leaking synthetic fixture names or failing path extraction.
+/// 3. Remaining priority-ordered rules (`priority >= 40`, including standard path/input
+///    rules and default-priority user rules).
+/// 4. Any remaining uncategorized record/case error defaults to `E4RuntimeOrSyntax`.
+/// 5. Fallback to `E3LogicOrBoundary`.
+pub fn explain_classification(
+  rules : RuleSet,
+  record : TraceRecord,
+  outcome : CaseOutcome,
+  peer_baseline_pass~ : Int32? = None,
+) -> (FailureCategory, String) {
+  let sorted = sort_rules(rules.rules)
+  explain_classification_sorted(
+    sorted,
+    rules,
+    record,
+    outcome,
+    peer_baseline_pass~,
+  )
 }
 
 ///|

@@ -108,6 +108,91 @@ fn json_get_bool(obj : Map[String, Json], keys : Array[String]) -> Bool? {
 }
 
 ///|
+fn saturating_nonneg_int32(n : Int64) -> Int32 {
+  if n <= 0L {
+    0
+  } else if n >= 2147483647L {
+    2147483647
+  } else {
+    n.to_int()
+  }
+}
+
+///|
+fn saturating_add_int32(a : Int32, b : Int32) -> Int32 {
+  saturating_nonneg_int32(a.to_int64() + b.to_int64())
+}
+
+///|
+fn json_get_nonneg_int64(
+  obj : Map[String, Json],
+  keys : Array[String],
+) -> Int64? {
+  for key in keys {
+    match obj.get(key) {
+      Some(Json::Number(n, ..)) =>
+        if !is_finite_double(n) || n <= 0.0 {
+          return Some(0L)
+        } else if n >= 2147483647.0 {
+          return Some(2147483647L)
+        } else {
+          return Some(n.to_int64())
+        }
+      _ => ()
+    }
+  }
+  None
+}
+
+///|
+fn json_extract_tokens(obj : Map[String, Json]) -> Int32? {
+  match json_get_nonneg_int64(obj, ["total_tokens", "tokens"]) {
+    Some(t) => Some(saturating_nonneg_int32(t))
+    None => {
+      let pt = json_get_nonneg_int64(obj, ["prompt_tokens", "input_tokens"])
+      let ct = json_get_nonneg_int64(obj, ["completion_tokens", "output_tokens"])
+      match (pt, ct) {
+        (Some(p), Some(c)) => Some(saturating_nonneg_int32(p + c))
+        (Some(p), None) => Some(saturating_nonneg_int32(p))
+        (None, Some(c)) => Some(saturating_nonneg_int32(c))
+        (None, None) => None
+      }
+    }
+  }
+}
+
+///|
+fn json_get_pass_status(obj : Map[String, Json]) -> Bool? {
+  match json_get_bool(obj, ["pass", "passed", "ok", "success"]) {
+    Some(b) => Some(b)
+    None =>
+      match json_get_string(obj, ["status", "outcome", "result"]) {
+        Some(raw) => {
+          let key = ascii_lower(raw.trim().to_owned())
+          if key == "pass" ||
+            key == "passed" ||
+            key == "ok" ||
+            key == "success" ||
+            key == "succeeded" ||
+            key == "resolved" {
+            Some(true)
+          } else if key == "fail" ||
+            key == "failed" ||
+            key == "error" ||
+            key == "timeout" ||
+            key == "timed_out" ||
+            key == "unresolved" {
+            Some(false)
+          } else {
+            None
+          }
+        }
+        None => None
+      }
+  }
+}
+
+///|
 fn parse_case_outcome(item : Json, idx : Int32) -> CaseOutcome? {
   match item {
     Json::Object(obj) => {
@@ -116,9 +201,7 @@ fn parse_case_outcome(item : Json, idx : Int32) -> CaseOutcome? {
         Some(s) if s.trim().length() > 0 => s
         _ => "case_\{idx + 1}"
       }
-      let passed = json_get_bool(obj, ["pass", "passed", "ok", "success"]).unwrap_or(
-        false,
-      )
+      let passed = json_get_pass_status(obj).unwrap_or(false)
       let output = match
         json_get_optional_string(obj, ["out", "output", "response", "actual"]) {
         Some(s) => s
@@ -172,36 +255,44 @@ fn parse_record_object(
     _ => "default"
   }
   let error = json_get_optional_string(obj, ["error", "err", "exception"])
-  let llm_calls = json_get_int(obj, ["llm_calls", "calls", "steps"]).unwrap_or(
+  let raw_calls = json_get_int(obj, ["llm_calls", "calls", "steps"]).unwrap_or(
     0,
   )
+  let llm_calls = if raw_calls < 0 { 0 } else { raw_calls }
   let elapsed_sec = match
     json_get_double(obj, ["elapsed_sec", "latency_sec", "duration_sec"]) {
-    Some(s) => if s < 0.0 { 0.0 } else { s }
+    Some(s) => if !is_finite_double(s) || s < 0.0 { 0.0 } else { s }
     None =>
       match json_get_double(obj, ["elapsed_ms", "latency_ms", "duration_ms"]) {
-        Some(ms) => if ms < 0.0 { 0.0 } else { ms / 1000.0 }
+        Some(ms) =>
+          if !is_finite_double(ms) || ms < 0.0 {
+            0.0
+          } else {
+            ms / 1000.0
+          }
         None => 0.0
       }
   }
-  let total_tokens = match json_get_int(obj, ["total_tokens", "tokens"]) {
-    Some(t) => if t < 0 { 0 } else { t }
-    None => {
-      let pt = json_get_int(obj, ["prompt_tokens", "input_tokens"]).unwrap_or(0)
-      let ct = json_get_int(obj, ["completion_tokens", "output_tokens"]).unwrap_or(
-        0,
-      )
-      let sum = pt + ct
-      if sum < 0 {
-        0
-      } else {
-        sum
+  let total_tokens = match json_extract_tokens(obj) {
+    Some(t) => t
+    None =>
+      match obj.get("usage") {
+        Some(Json::Object(usage)) => json_extract_tokens(usage).unwrap_or(0)
+        _ => 0
       }
-    }
   }
-  let cost_usd = match json_get_double(obj, ["cost_usd", "cost"]) {
-    Some(c) => if c < 0.0 { 0.0 } else { c }
-    None => 0.0
+  let cost_usd = match
+    json_get_double(obj, ["cost_usd", "cost", "total_cost"]) {
+    Some(c) => if !is_finite_double(c) || c < 0.0 { 0.0 } else { c }
+    None =>
+      match obj.get("usage") {
+        Some(Json::Object(usage)) =>
+          match json_get_double(usage, ["cost_usd", "cost", "total_cost"]) {
+            Some(c) => if !is_finite_double(c) || c < 0.0 { 0.0 } else { c }
+            None => 0.0
+          }
+        _ => 0.0
+      }
   }
   let chosen_round = json_get_int(obj, ["chosen_round", "selected_round"])
   let self_rounds = parse_self_rounds(obj)
@@ -239,7 +330,7 @@ fn parse_record_object(
       details.length(),
     )
   } else {
-    match json_get_bool(obj, ["pass", "passed", "ok", "success"]) {
+    match json_get_pass_status(obj) {
       Some(ok) => {
         let out = json_get_optional_string(obj, ["out", "output", "response"]).unwrap_or(
           "",
