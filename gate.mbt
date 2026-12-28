@@ -175,7 +175,21 @@ pub fn evaluate_gate(report : AuditReport, policy : GatePolicy) -> GateVerdict {
         None => ()
       }
     }
-    None => ()
+    None => {
+      let has_arm_rule = policy.min_pass_rate is Some(_) ||
+        policy.min_task_pass_rate is Some(_) ||
+        policy.max_runtime_error_rate is Some(_) ||
+        policy.max_p95_latency_sec is Some(_)
+      if has_arm_rule && policy.target_arm is None {
+        checked_rules = checked_rules + 1
+        violations.push({
+          rule: "dataset_non_empty",
+          actual: "0 arms",
+          threshold: ">= 1 arm",
+          message: "cannot verify arm-level gate thresholds on an empty trace dataset",
+        })
+      }
+    }
   }
 
   // 3. Pairwise ablation / overfit thresholds
@@ -183,7 +197,7 @@ pub fn evaluate_gate(report : AuditReport, policy : GatePolicy) -> GateVerdict {
     Some(max_reg) => {
       checked_rules = checked_rules + 1
       match report.comparison {
-        Some(cmp) =>
+        Some(cmp) if cmp.shared_tasks > 0 =>
           if cmp.regressed_tasks > max_reg {
             violations.push({
               rule: "max_regressions",
@@ -192,7 +206,20 @@ pub fn evaluate_gate(report : AuditReport, policy : GatePolicy) -> GateVerdict {
               message: "regressed tasks (\{cmp.regressed_tasks}) vs baseline `\{cmp.baseline_arm}` exceeded limit (\{max_reg})",
             })
           }
-        None => ()
+        Some(cmp) =>
+          violations.push({
+            rule: "max_regressions",
+            actual: "no_shared_tasks",
+            threshold: "<= \{max_reg}",
+            message: "cannot verify max_regressions: no shared tasks between `\{cmp.baseline_arm}` and `\{cmp.candidate_arm}`",
+          })
+        None =>
+          violations.push({
+            rule: "max_regressions",
+            actual: "no_comparison",
+            threshold: "<= \{max_reg}",
+            message: "cannot verify max_regressions: pairwise comparison requires at least two arms",
+          })
       }
     }
     None => ()
@@ -201,14 +228,32 @@ pub fn evaluate_gate(report : AuditReport, policy : GatePolicy) -> GateVerdict {
   match policy.max_overfit_tasks {
     Some(max_ov) => {
       checked_rules = checked_rules + 1
-      let count = report.overfit_tasks.length()
-      if count > max_ov {
-        violations.push({
-          rule: "max_overfit_tasks",
-          actual: count.to_string(),
-          threshold: "<= \{max_ov}",
-          message: "overfit / drop-vs-baseline tasks (\{count}) exceeded limit (\{max_ov})",
-        })
+      match report.comparison {
+        Some(cmp) if cmp.shared_tasks > 0 => {
+          let count = report.overfit_tasks.length()
+          if count > max_ov {
+            violations.push({
+              rule: "max_overfit_tasks",
+              actual: count.to_string(),
+              threshold: "<= \{max_ov}",
+              message: "overfit / drop-vs-baseline tasks (\{count}) exceeded limit (\{max_ov})",
+            })
+          }
+        }
+        Some(cmp) =>
+          violations.push({
+            rule: "max_overfit_tasks",
+            actual: "no_shared_tasks",
+            threshold: "<= \{max_ov}",
+            message: "cannot verify max_overfit_tasks: no shared tasks between `\{cmp.baseline_arm}` and `\{cmp.candidate_arm}`",
+          })
+        None =>
+          violations.push({
+            rule: "max_overfit_tasks",
+            actual: "no_comparison",
+            threshold: "<= \{max_ov}",
+            message: "cannot verify max_overfit_tasks: pairwise comparison requires at least two arms",
+          })
       }
     }
     None => ()
@@ -218,7 +263,7 @@ pub fn evaluate_gate(report : AuditReport, policy : GatePolicy) -> GateVerdict {
     Some(min_delta) => {
       checked_rules = checked_rules + 1
       match report.comparison {
-        Some(cmp) =>
+        Some(cmp) if cmp.shared_tasks > 0 =>
           if cmp.net_case_delta < min_delta {
             violations.push({
               rule: "min_net_case_delta",
@@ -227,7 +272,20 @@ pub fn evaluate_gate(report : AuditReport, policy : GatePolicy) -> GateVerdict {
               message: "net case delta (\{cmp.net_case_delta}) vs baseline `\{cmp.baseline_arm}` is below \{min_delta}",
             })
           }
-        None => ()
+        Some(cmp) =>
+          violations.push({
+            rule: "min_net_case_delta",
+            actual: "no_shared_tasks",
+            threshold: ">= \{min_delta}",
+            message: "cannot verify min_net_case_delta: no shared tasks between `\{cmp.baseline_arm}` and `\{cmp.candidate_arm}`",
+          })
+        None =>
+          violations.push({
+            rule: "min_net_case_delta",
+            actual: "no_comparison",
+            threshold: ">= \{min_delta}",
+            message: "cannot verify min_net_case_delta: pairwise comparison requires at least two arms",
+          })
       }
     }
     None => ()

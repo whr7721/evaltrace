@@ -33,10 +33,15 @@ fn format_signed_pct(pct : Double) -> String {
 fn escape_md_cell(s : String) -> String {
   let buf = StringBuilder::StringBuilder()
   for ch in s {
+    let code = ch.to_int()
     if ch == '|' {
       buf.write_string("\\|")
-    } else if ch == '\n' || ch == '\r' {
+    } else if ch == '`' {
+      buf.write_char('\'')
+    } else if ch == '\n' || ch == '\r' || ch == '\t' {
       buf.write_char(' ')
+    } else if code < 0x20 || code == 0x7F {
+      ()
     } else {
       buf.write_char(ch)
     }
@@ -73,20 +78,25 @@ pub fn render_markdown(
   }
   buf.write_string("\n")
 
-  // Section 1: Per-arm leaderboard & latency
+  // Section 1: Per-arm leaderboard, latency & cost
   buf.write_string("## 1. Arm Summary\n\n")
   buf.write_string(
-    "| Arm | Cases Passed | Pass Rate (95% Wilson CI) | Full-Pass Tasks | Avg Calls | Avg / P50 / P95 Latency |\n",
+    "| Arm | Cases Passed | Pass Rate (95% Wilson CI) | Full-Pass Tasks | Avg Calls | Tokens / Cost | Avg / P50 / P95 Latency |\n",
   )
-  buf.write_string("|---|---|---|---|---|---|\n")
+  buf.write_string("|---|---|---|---|---|---|---|\n")
   for arm in report.arms {
     let ci_lo = format_pct(arm.pass_rate_ci95.lower)
     let ci_hi = format_pct(arm.pass_rate_ci95.upper)
     let avg_l = format_fixed(arm.avg_latency_sec, 1)
     let p50_l = format_fixed(arm.p50_latency_sec, 1)
     let p95_l = format_fixed(arm.p95_latency_sec, 1)
+    let cost_col = if arm.total_tokens > 0 || arm.total_cost_usd > 0.0 {
+      "\{arm.total_tokens} / $\{format_fixed(arm.total_cost_usd, 4)}"
+    } else {
+      "—"
+    }
     buf.write_string(
-      "| `\{escape_md_cell(arm.arm)}` | \{arm.passed_cases}/\{arm.total_cases} | **\{format_pct(arm.pass_rate)}** [\{ci_lo}, \{ci_hi}] | \{arm.full_pass_tasks}/\{arm.total_tasks} (\{format_pct(arm.task_pass_rate)}) | \{format_fixed(arm.avg_llm_calls, 1)} | \{avg_l}s / \{p50_l}s / \{p95_l}s |\n",
+      "| `\{escape_md_cell(arm.arm)}` | \{arm.passed_cases}/\{arm.total_cases} | **\{format_pct(arm.pass_rate)}** [\{ci_lo}, \{ci_hi}] | \{arm.full_pass_tasks}/\{arm.total_tasks} (\{format_pct(arm.task_pass_rate)}) | \{format_fixed(arm.avg_llm_calls, 1)} | \{cost_col} | \{avg_l}s / \{p50_l}s / \{p95_l}s |\n",
     )
   }
   buf.write_string("\n")
@@ -118,6 +128,29 @@ pub fn render_markdown(
     buf.write_string("| — | No failures observed | 0 | 0.0% |\n")
   }
   buf.write_string("\n")
+
+  let mut has_samples = false
+  for arm in report.arms {
+    if arm.samples.length() > 0 {
+      has_samples = true
+      break
+    }
+  }
+  if has_samples {
+    buf.write_string("### Failure Triage Samples\n\n")
+    buf.write_string(
+      "| Line | Arm | Task | Case | Category | Matched Rule | Excerpt |\n",
+    )
+    buf.write_string("|---|---|---|---|---|---|---|\n")
+    for arm in report.arms {
+      for s in arm.samples {
+        buf.write_string(
+          "| \{s.line} | `\{escape_md_cell(s.arm)}` | `\{escape_md_cell(s.task_id)}` | `\{escape_md_cell(s.case_id)}` | `\{s.category.code()}` | `\{escape_md_cell(s.matched_rule)}` | \{escape_md_cell(s.excerpt)} |\n",
+        )
+      }
+    }
+    buf.write_string("\n")
+  }
 
   // Section 3: Pairwise ablation diff
   match report.comparison {
@@ -232,8 +265,13 @@ pub fn render_text(
     "EvalTrace Summary: \{report.total_records} records, \{report.overall_passed}/\{report.overall_cases} cases passed (\{format_pct(report.overall_pass_rate)}), \{report.parse_error_count} parse errors\n",
   )
   for arm in report.arms {
+    let cost_suffix = if arm.total_tokens > 0 || arm.total_cost_usd > 0.0 {
+      ", tokens \{arm.total_tokens}, cost $\{format_fixed(arm.total_cost_usd, 4)}"
+    } else {
+      ""
+    }
     buf.write_string(
-      "  - \{arm.arm}: \{arm.passed_cases}/\{arm.total_cases} (\{format_pct(arm.pass_rate)}, 95%CI [\{format_pct(arm.pass_rate_ci95.lower)}, \{format_pct(arm.pass_rate_ci95.upper)}]), tasks \{arm.full_pass_tasks}/\{arm.total_tasks}, p95 \{format_fixed(arm.p95_latency_sec, 1)}s\n",
+      "  - \{arm.arm}: \{arm.passed_cases}/\{arm.total_cases} (\{format_pct(arm.pass_rate)}, 95%CI [\{format_pct(arm.pass_rate_ci95.lower)}, \{format_pct(arm.pass_rate_ci95.upper)}]), tasks \{arm.full_pass_tasks}/\{arm.total_tasks}, p95 \{format_fixed(arm.p95_latency_sec, 1)}s\{cost_suffix}\n",
     )
   }
   match report.comparison {
@@ -253,6 +291,23 @@ pub fn render_text(
       }
     }
     buf.write_string("\n")
+  }
+  let mut has_samples = false
+  for arm in report.arms {
+    if arm.samples.length() > 0 {
+      has_samples = true
+      break
+    }
+  }
+  if has_samples {
+    buf.write_string("Failure Samples:\n")
+    for arm in report.arms {
+      for s in arm.samples {
+        buf.write_string(
+          "  - L\{s.line} [\{s.arm}] \{s.task_id}/\{s.case_id} -> \{s.category.code()} (\{s.matched_rule}): \{s.excerpt}\n",
+        )
+      }
+    }
   }
   match verdict {
     Some(v) => {

@@ -23,7 +23,7 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
 
 ## Key Features
 
-- **Tolerant & Strict JSONL Trace Parser**: Parses both multi-case ablation benchmarks (`details`/`cases`, `self_rounds`, `chosen_round`, `llm_calls`, `elapsed_sec`/`latency_ms`, token/cost metrics) and flat single-case Agent trace records, with 1-based line diagnostics for malformed lines.
+- **Tolerant & Strict JSONL Trace Parser**: Parses both multi-case ablation benchmarks (`details`/`cases`, `self_rounds`, `chosen_round`, `llm_calls`, `elapsed_sec`/`latency_ms`, top-level or nested `usage` token/cost metrics) and flat single-case Agent trace records (boolean `pass`/`success` or string `status`/`outcome`/`result`), with 1-based line diagnostics for malformed lines.
 - **Deterministic 6-Class Failure Attribution + JSON-Driven Rule Engine**:
   - `E1_PATH_OR_INPUT` — Standard OS/CLI path, filename, or required-argument failure
   - `E2_FIXTURE_OVERFIT` — Synthetic self-test fixture leak or candidate drop vs. baseline with path failure
@@ -38,7 +38,7 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
   - **Pairwise Ablation Diff** (`Improved` / `Regressed` / `Unchanged`) with paired-case **continuity-corrected McNemar $\chi^2$**
 - **Self-Repair Loop & Overfit Auditor**: Detects multi-round score degradation (`round[k+1] < round[k]`), verifies whether **Best-of-N** selection rescued the final score, and flags tasks where the candidate arm dropped below the baseline arm.
 - **Declarative CI Quality Gate (`GatePolicy`)**: Load policies from JSON (`parse_gate_policy_json` / `--policy`) and optionally override thresholds via CLI flags (`min_pass_rate`, `min_task_pass_rate`, `max_regressions`, `max_overfit_tasks`, `max_runtime_error_rate`, `max_p95_latency_sec`, `max_parse_errors`, `min_net_case_delta`), with standard exit codes (`0` = PASS, `2` = FAIL, `1` = usage/config/IO/strict parse error).
-- **Multi-Format Renderers**: Publication-ready **Markdown**, canonical **JSON**, and compact **Terminal Text**.
+- **Multi-Format Renderers**: Publication-ready **Markdown** (with Token/Cost and failure triage samples), canonical **JSON**, compact **Terminal Text**, RFC 4180 **CSV** (`render_csv`, `render_comparison_csv`, `render_samples_csv`), and XML 1.0 **JUnit XML** (`render_junit_xml`) for GitHub Actions / GitLab CI / Jenkins test reporters.
 
 ---
 
@@ -66,8 +66,8 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
                 +-------------+--------------+
                 |                            |
                 v                            v
-         [ gate.mbt ]                 [ render.mbt ]
-       CI Quality Gate              Markdown / JSON / Text
+         [ gate.mbt ]                 [ render.mbt + export.mbt ]
+       CI Quality Gate              Markdown / JSON / Text / CSV / JUnit XML
                 |                            |
                 +-------------+--------------+
                               v
@@ -106,6 +106,10 @@ test "quickstart audit and CI gate" {
   assert_true(verdict.passed)
   assert_eq(report.overfit_tasks.length(), 1)
   assert_eq(report.self_repair_regressions.length(), 1)
+  let csv = @evaltrace.render_csv(report, verdict=Some(verdict))
+  assert_true(csv.contains(",PASS\n"))
+  let junit = @evaltrace.render_junit_xml(report, verdict=Some(verdict))
+  assert_true(junit.contains("<testsuites "))
 }
 ```
 
@@ -149,25 +153,27 @@ Run the built-in multi-arm ablation demo immediately (no external files required
 moon run cmd/main -- demo --format md
 moon run cmd/main -- demo --format text
 moon run cmd/main -- demo --format json
+moon run cmd/main -- demo --format csv
+moon run cmd/main -- demo --format junit
 ```
 
 Audit a JSONL file from disk with optional external `--rules` and `--policy` JSON configs:
 
 ```bash
-# Audit included sample fixture with custom JSON rules
+# Audit included sample fixture with custom JSON rules (limit captured samples with --max-samples N, default 8)
 moon run cmd/main -- audit fixtures/sample_ablation.jsonl \
-  --rules fixtures/custom_rules.json --format md
+  --rules fixtures/custom_rules.json --max-samples 12 --format md
 
-# Pairwise ablation comparison
+# Pairwise ablation comparison (use --format csv for task-level diff CSV)
 moon run cmd/main -- compare fixtures/sample_ablation.jsonl \
   --baseline plan_act --candidate self_repair --format text
 
-# CI regression gate from JSON policy (exits 0 on PASS, 2 on FAIL)
+# CI regression gate from JSON policy & export JUnit XML for GitHub Actions / GitLab CI
 moon run cmd/main -- gate fixtures/sample_ablation.jsonl \
   --rules fixtures/custom_rules.json \
   --policy fixtures/ci_policy.json \
   --baseline plan_act --candidate self_repair \
-  --format text
+  --format junit --out evaltrace-junit.xml
 
 # Override a policy threshold on the fly from CLI
 moon run cmd/main -- gate fixtures/sample_ablation.jsonl \

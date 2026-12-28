@@ -42,14 +42,34 @@ fn detect_default_arm_pair(arm_order : Array[String]) -> (String, String)? {
 }
 
 ///|
+/// Compares two pass/total fractions cleanly without float precision drift.
+/// Returns > 0 if candidate improved over baseline, < 0 if regressed, 0 if tied.
+fn compare_pass_rates(
+  b_pass : Int32,
+  b_total : Int32,
+  c_pass : Int32,
+  c_total : Int32,
+) -> Int32 {
+  if b_total == c_total || b_total <= 0 || c_total <= 0 {
+    c_pass.compare(b_pass)
+  } else {
+    let lhs = c_pass.to_int64() * b_total.to_int64()
+    let rhs = b_pass.to_int64() * c_total.to_int64()
+    lhs.compare(rhs)
+  }
+}
+
+///|
 /// Compares two arms (`baseline_arm` vs `candidate_arm`) across shared tasks and paired cases.
+/// When an `(arm, task_id)` has multiple records (e.g., repeated runs/seeds), records are
+/// aggregated instead of silently overwriting earlier entries.
 pub fn compare_arms(
   records : Array[TraceRecord],
   baseline_arm : String,
   candidate_arm : String,
 ) -> ArmComparison {
-  let base_by_task : Map[String, TraceRecord] = Map([])
-  let cand_by_task : Map[String, TraceRecord] = Map([])
+  let base_by_task : Map[String, Array[TraceRecord]] = Map([])
+  let cand_by_task : Map[String, Array[TraceRecord]] = Map([])
   let task_order : Array[String] = []
   let seen_task : Map[String, Bool] = Map([])
 
@@ -59,9 +79,16 @@ pub fn compare_arms(
       task_order.push(rec.task_id)
     }
     if rec.arm == baseline_arm {
-      base_by_task[rec.task_id] = rec
-    } else if rec.arm == candidate_arm {
-      cand_by_task[rec.task_id] = rec
+      match base_by_task.get(rec.task_id) {
+        Some(arr) => arr.push(rec)
+        None => base_by_task[rec.task_id] = [rec]
+      }
+    }
+    if rec.arm == candidate_arm {
+      match cand_by_task.get(rec.task_id) {
+        Some(arr) => arr.push(rec)
+        None => cand_by_task[rec.task_id] = [rec]
+      }
     }
   }
 
@@ -81,53 +108,71 @@ pub fn compare_arms(
 
   for tid in task_order {
     match (base_by_task.get(tid), cand_by_task.get(tid)) {
-      (Some(b), Some(c)) => {
+      (Some(b_recs), Some(c_recs)) => {
         shared_tasks = shared_tasks + 1
-        let total = if c.total_cases >= b.total_cases {
-          c.total_cases
-        } else {
-          b.total_cases
+        let mut b_pass = 0
+        let mut b_total = 0
+        for b in b_recs {
+          b_pass = b_pass + b.passed_cases
+          b_total = b_total + b.total_cases
         }
-        let delta = c.passed_cases - b.passed_cases
-        let status = if delta > 0 {
+        let mut c_pass = 0
+        let mut c_total = 0
+        for c in c_recs {
+          c_pass = c_pass + c.passed_cases
+          c_total = c_total + c.total_cases
+        }
+        let total = if c_total >= b_total { c_total } else { b_total }
+        let delta = c_pass - b_pass
+        let rate_cmp = compare_pass_rates(b_pass, b_total, c_pass, c_total)
+        let status = if rate_cmp > 0 {
           improved_tasks = improved_tasks + 1
           Improved
-        } else if delta < 0 {
+        } else if rate_cmp < 0 {
           regressed_tasks = regressed_tasks + 1
           Regressed
         } else {
           unchanged_tasks = unchanged_tasks + 1
           Unchanged
         }
-        baseline_cases_passed = baseline_cases_passed + b.passed_cases
-        candidate_cases_passed = candidate_cases_passed + c.passed_cases
+        baseline_cases_passed = baseline_cases_passed + b_pass
+        candidate_cases_passed = candidate_cases_passed + c_pass
         shared_total_cases = shared_total_cases + total
         task_deltas.push({
           task_id: tid,
-          baseline_pass: b.passed_cases,
-          candidate_pass: c.passed_cases,
+          baseline_pass: b_pass,
+          candidate_pass: c_pass,
           total_cases: total,
           delta,
           status,
         })
 
-        // Pair individual cases by case_id for McNemar contingency counts.
-        let b_cases : Map[String, Bool] = Map([])
-        for d in b.details {
-          b_cases[d.case_id] = d.passed
+        // Pair individual cases run-by-run and by case_id for McNemar contingency counts.
+        let paired_runs = if b_recs.length() < c_recs.length() {
+          b_recs.length()
+        } else {
+          c_recs.length()
         }
-        for d in c.details {
-          match b_cases.get(d.case_id) {
-            Some(bp) => {
-              paired_cases = paired_cases + 1
-              match (bp, d.passed) {
-                (true, true) => both_pass = both_pass + 1
-                (true, false) => only_baseline_pass = only_baseline_pass + 1
-                (false, true) => only_candidate_pass = only_candidate_pass + 1
-                (false, false) => both_fail = both_fail + 1
+        for run_idx in 0..<paired_runs {
+          let b = b_recs[run_idx]
+          let c = c_recs[run_idx]
+          let b_cases : Map[String, Bool] = Map([])
+          for d in b.details {
+            b_cases[d.case_id] = d.passed
+          }
+          for d in c.details {
+            match b_cases.get(d.case_id) {
+              Some(bp) => {
+                paired_cases = paired_cases + 1
+                match (bp, d.passed) {
+                  (true, true) => both_pass = both_pass + 1
+                  (true, false) => only_baseline_pass = only_baseline_pass + 1
+                  (false, true) => only_candidate_pass = only_candidate_pass + 1
+                  (false, false) => both_fail = both_fail + 1
+                }
               }
+              None => ()
             }
-            None => ()
           }
         }
       }
@@ -217,7 +262,14 @@ pub fn analyze_records(
     (None, None) => detect_default_arm_pair(arm_order)
   }
 
-  // Index baseline arm task scores so peer-overfit attribution works deterministically.
+  // Pre-sort rules once for O(R log R + N * R) attribution instead of sorting per case.
+  let sorted_rules = sort_rules(rules.rules)
+
+  // Index baseline arm task scores (aggregated across repeated runs if present)
+  // so peer-overfit attribution works deterministically without silent overwrites.
+  let peer_baseline_sum : Map[String, Int32] = Map([])
+  let peer_baseline_total : Map[String, Int32] = Map([])
+  let peer_baseline_cnt : Map[String, Int32] = Map([])
   let peer_baseline_scores : Map[String, Int32] = Map([])
   let peer_baseline_name : String? = match resolved_pair {
     Some((b, _)) => Some(b)
@@ -228,12 +280,26 @@ pub fn analyze_records(
     None => None
   }
   match peer_baseline_name {
-    Some(bname) =>
+    Some(bname) => {
       for rec in records {
         if rec.arm == bname {
-          peer_baseline_scores[rec.task_id] = rec.passed_cases
+          let prev_sum = peer_baseline_sum.get(rec.task_id).unwrap_or(0)
+          let prev_total = peer_baseline_total.get(rec.task_id).unwrap_or(0)
+          let prev_cnt = peer_baseline_cnt.get(rec.task_id).unwrap_or(0)
+          peer_baseline_sum[rec.task_id] = prev_sum + rec.passed_cases
+          peer_baseline_total[rec.task_id] = prev_total + rec.total_cases
+          peer_baseline_cnt[rec.task_id] = prev_cnt + 1
         }
       }
+      for tid, sum in peer_baseline_sum {
+        let cnt = peer_baseline_cnt.get(tid).unwrap_or(1)
+        peer_baseline_scores[tid] = if cnt > 0 {
+          (sum + cnt / 2) / cnt
+        } else {
+          sum
+        }
+      }
+    }
     None => ()
   }
 
@@ -243,11 +309,14 @@ pub fn analyze_records(
   let mut overall_failed = 0
   let self_repair_regressions : Array[RegressionEvent] = []
   let overfit_tasks : Array[OverfitTask] = []
+  let cand_task_order : Array[String] = []
+  let cand_task_pass : Map[String, Int32] = Map([])
+  let cand_task_total : Map[String, Int32] = Map([])
+  let cand_task_rounds : Map[String, Array[RoundScore]] = Map([])
   let arms : Array[ArmSummary] = []
 
   for arm_name in arm_order {
     let mut record_count = 0
-    let mut full_pass_tasks = 0
     let mut total_cases = 0
     let mut passed_cases = 0
     let mut failed_cases = 0
@@ -259,21 +328,23 @@ pub fn analyze_records(
     let latencies : Array[Double] = []
     let cat_counts = [0, 0, 0, 0, 0, 0]
     let samples : Array[FailureSample] = []
-    let unique_tasks : Map[String, Bool] = Map([])
+    let task_all_passed : Map[String, Bool] = Map([])
 
     for rec in records {
       if rec.arm != arm_name {
         continue
       }
       record_count = record_count + 1
-      unique_tasks[rec.task_id] = true
+      let rec_full_pass = rec.total_cases > 0 &&
+        rec.passed_cases >= rec.total_cases
+      match task_all_passed.get(rec.task_id) {
+        Some(prev) => task_all_passed[rec.task_id] = prev && rec_full_pass
+        None => task_all_passed[rec.task_id] = rec_full_pass
+      }
       total_cases = total_cases + rec.total_cases
       passed_cases = passed_cases + rec.passed_cases
-      if rec.total_cases > 0 && rec.passed_cases >= rec.total_cases {
-        full_pass_tasks = full_pass_tasks + 1
-      }
       total_llm_calls = total_llm_calls + rec.llm_calls
-      total_tokens = total_tokens + rec.total_tokens
+      total_tokens = saturating_add_int32(total_tokens, rec.total_tokens)
       total_cost_usd = total_cost_usd + rec.cost_usd
       total_latency = total_latency + rec.elapsed_sec
       latencies.push(rec.elapsed_sec)
@@ -316,21 +387,26 @@ pub fn analyze_records(
         }
       }
 
-      // Candidate-vs-baseline overfit / regression detection
-      match (peer_baseline_name, peer_candidate_name) {
-        (Some(bname), Some(cname)) if arm_name == cname =>
-          match peer_baseline_scores.get(rec.task_id) {
-            Some(bp) if rec.passed_cases < bp =>
-              overfit_tasks.push({
-                task_id: rec.task_id,
-                baseline_arm: bname,
-                candidate_arm: cname,
-                baseline_pass: bp,
-                candidate_pass: rec.passed_cases,
-                total_cases: rec.total_cases,
-                self_rounds: rec.self_rounds,
-              })
-            _ => ()
+      // Accumulate candidate task totals for deduplicated overfit/drop auditing
+      match peer_candidate_name {
+        Some(cname) if arm_name == cname =>
+          if !cand_task_pass.contains(rec.task_id) {
+            cand_task_order.push(rec.task_id)
+            cand_task_pass[rec.task_id] = rec.passed_cases
+            cand_task_total[rec.task_id] = rec.total_cases
+            cand_task_rounds[rec.task_id] = rec.self_rounds
+          } else {
+            cand_task_pass[rec.task_id] = cand_task_pass
+              .get(rec.task_id)
+              .unwrap_or(0) +
+              rec.passed_cases
+            cand_task_total[rec.task_id] = cand_task_total
+              .get(rec.task_id)
+              .unwrap_or(0) +
+              rec.total_cases
+            if rec.self_rounds.length() > 0 {
+              cand_task_rounds[rec.task_id] = rec.self_rounds
+            }
           }
         _ => ()
       }
@@ -355,7 +431,8 @@ pub fn analyze_records(
           output: "",
           error: rec.error,
         }
-        let (cat, rule_name) = explain_classification(
+        let (cat, rule_name) = explain_classification_sorted(
+          sorted_rules,
           rules,
           rec,
           synthetic,
@@ -384,7 +461,8 @@ pub fn analyze_records(
             continue
           }
           recorded_failures = recorded_failures + 1
-          let (cat, rule_name) = explain_classification(
+          let (cat, rule_name) = explain_classification_sorted(
+            sorted_rules,
             rules,
             rec,
             d,
@@ -429,7 +507,13 @@ pub fn analyze_records(
       }
     }
 
-    let total_tasks = unique_tasks.length()
+    let total_tasks = task_all_passed.length()
+    let mut full_pass_tasks = 0
+    for _, all_ok in task_all_passed {
+      if all_ok {
+        full_pass_tasks = full_pass_tasks + 1
+      }
+    }
     let pass_rate = safe_ratio(passed_cases, total_cases)
     let task_pass_rate = safe_ratio(full_pass_tasks, total_tasks)
     let runtime_failures = cat_counts[category_index(E4RuntimeOrSyntax)] +
@@ -477,6 +561,34 @@ pub fn analyze_records(
   let comparison : ArmComparison? = match resolved_pair {
     Some((b, c)) => Some(compare_arms(records, b, c))
     None => None
+  }
+
+  // Emit deduplicated candidate-vs-baseline drop / overfit tasks using rate-consistent
+  // comparison and unified `max(base_total, cand_total)` denominator (matching `compare_arms`).
+  match (peer_baseline_name, peer_candidate_name) {
+    (Some(bname), Some(cname)) =>
+      for tid in cand_task_order {
+        match (peer_baseline_sum.get(tid), cand_task_pass.get(tid)) {
+          (Some(bp), Some(cp)) => {
+            let bt = peer_baseline_total.get(tid).unwrap_or(0)
+            let ct = cand_task_total.get(tid).unwrap_or(0)
+            if compare_pass_rates(bp, bt, cp, ct) < 0 {
+              let unified_total = if ct >= bt { ct } else { bt }
+              overfit_tasks.push({
+                task_id: tid,
+                baseline_arm: bname,
+                candidate_arm: cname,
+                baseline_pass: bp,
+                candidate_pass: cp,
+                total_cases: unified_total,
+                self_rounds: cand_task_rounds.get(tid).unwrap_or([]),
+              })
+            }
+          }
+          _ => ()
+        }
+      }
+    _ => ()
   }
 
   let effective_lines = if total_lines > 0 {
