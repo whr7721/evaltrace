@@ -34,9 +34,9 @@ fn print_usage() -> Unit {
     $|evaltrace v\{@lib.version()} - Deterministic AI Agent JSONL Trace Auditor & CI Gate
     $|
     $|Usage:
-    $|  evaltrace demo [--format md|json|text|csv|junit] [--max-samples N] [--out PATH]
-    $|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format md|json|text|csv|junit] [--baseline ARM] [--candidate ARM] [--max-samples N] [--strict] [--out PATH]
-    $|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format md|json|text|csv|junit] [--max-samples N] [--out PATH]
+    $|  evaltrace demo [--format md|json|text|csv|junit|html] [--max-samples N] [--out PATH]
+    $|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format md|json|text|csv|junit|html] [--baseline ARM] [--candidate ARM] [--max-samples N] [--strict] [--out PATH]
+    $|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format md|json|text|csv|junit|html] [--max-samples N] [--out PATH]
     $|  evaltrace gate <trace.jsonl> [--rules RULES.json] [--policy POLICY.json] [options]
     $|  evaltrace version | help
     $|
@@ -57,7 +57,7 @@ fn print_usage() -> Unit {
     $|  --max-p95-latency FLOAT      Maximum P95 latency in seconds (>= 0.0)
     $|  --max-parse-errors INT       Maximum malformed JSONL lines (>= 0)
     $|  --min-net-delta INT          Minimum net case delta vs baseline
-    $|  --format FMT                 Output format: md|json|text|csv|junit (default: md)
+    $|  --format FMT                 Output format: md|json|text|csv|junit|html (default: md)
     $|                               (Note: `compare --format csv` outputs task-level diff CSV)
     $|  --out PATH                   Write report to file instead of stdout
     $|
@@ -170,9 +170,11 @@ fn render_with_format(
     }
   } else if fmt == "junit" || fmt == "junit-xml" || fmt == "xml" {
     Some(@lib.render_junit_xml(report, verdict~))
+  } else if fmt == "html" || fmt == "htm" {
+    Some(@lib.render_html(report, verdict~))
   } else {
     println(
-      "Error: unsupported --format `\{fmt}` (expected md, json, text, csv, or junit)",
+      "Error: unsupported --format `\{fmt}` (expected md, json, text, csv, junit, or html)",
     )
     None
   }

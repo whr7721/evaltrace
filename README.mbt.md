@@ -38,7 +38,7 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
   - **Pairwise Ablation Diff** (`Improved` / `Regressed` / `Unchanged`) with paired-case **continuity-corrected McNemar $\chi^2$**
 - **Self-Repair Loop & Overfit Auditor**: Detects multi-round score degradation (`round[k+1] < round[k]`), verifies whether **Best-of-N** selection rescued the final score, and flags tasks where the candidate arm dropped below the baseline arm.
 - **Declarative CI Quality Gate (`GatePolicy`)**: Load policies from JSON (`parse_gate_policy_json` / `--policy`) and optionally override thresholds via CLI flags (`min_pass_rate`, `min_task_pass_rate`, `max_regressions`, `max_overfit_tasks`, `max_runtime_error_rate`, `max_p95_latency_sec`, `max_parse_errors`, `min_net_case_delta`), with standard exit codes (`0` = PASS, `2` = FAIL, `1` = usage/config/IO/strict parse error).
-- **Multi-Format Renderers**: Publication-ready **Markdown** (with Token/Cost and failure triage samples), canonical **JSON**, compact **Terminal Text**, RFC 4180 **CSV** (`render_csv`, `render_comparison_csv`, `render_samples_csv`), and XML 1.0 **JUnit XML** (`render_junit_xml`) for GitHub Actions / GitLab CI / Jenkins test reporters.
+- **Multi-Format Renderers**: Publication-ready **Markdown** (with Token/Cost and failure triage samples), canonical **JSON**, compact **Terminal Text**, RFC 4180 **CSV** (`render_csv`, `render_comparison_csv`, `render_samples_csv`), XML 1.0 **JUnit XML** (`render_junit_xml`) for CI test reporters, and **Offline Interactive HTML + Inline SVG** (`render_html`) with light/dark theme, print styles, 95% Wilson CI bar charts, E1–E6 stacked bars, diverging ablation diffs, and client-side sample filtering (zero external CDN/JS/CSS).
 
 ---
 
@@ -66,8 +66,8 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
                 +-------------+--------------+
                 |                            |
                 v                            v
-         [ gate.mbt ]                 [ render.mbt + export.mbt ]
-       CI Quality Gate              Markdown / JSON / Text / CSV / JUnit XML
+         [ gate.mbt ]        [ render.mbt + export.mbt + render_html.mbt ]
+       CI Quality Gate        Markdown / JSON / Text / CSV / JUnit / HTML+SVG
                 |                            |
                 +-------------+--------------+
                               v
@@ -110,6 +110,9 @@ test "quickstart audit and CI gate" {
   assert_true(csv.contains(",PASS\n"))
   let junit = @evaltrace.render_junit_xml(report, verdict=Some(verdict))
   assert_true(junit.contains("<testsuites "))
+  let html = @evaltrace.render_html(report, verdict=Some(verdict))
+  assert_true(html.contains("<!DOCTYPE html>"))
+  assert_true(html.contains("<svg "))
 }
 ```
 
@@ -155,6 +158,7 @@ moon run cmd/main -- demo --format text
 moon run cmd/main -- demo --format json
 moon run cmd/main -- demo --format csv
 moon run cmd/main -- demo --format junit
+moon run cmd/main -- demo --format html --out demo_report.html
 ```
 
 Audit a JSONL file from disk with optional external `--rules` and `--policy` JSON configs:
@@ -163,6 +167,13 @@ Audit a JSONL file from disk with optional external `--rules` and `--policy` JSO
 # Audit included sample fixture with custom JSON rules (limit captured samples with --max-samples N, default 8)
 moon run cmd/main -- audit fixtures/sample_ablation.jsonl \
   --rules fixtures/custom_rules.json --max-samples 12 --format md
+
+# Cross-domain Case Study: Event-Driven Agent 3-arm ablation (60 records, 372 cases) -> offline HTML+SVG report
+# Note: elapsed_sec in policy_shift_2h scenarios reflects the 2-hour simulated replay window.
+moon run cmd/main -- audit fixtures/event_agent_ablation.jsonl \
+  --rules fixtures/event_agent_rules.json \
+  --baseline direct_push --candidate dual_lane_router \
+  --format html --out event_agent_report.html
 
 # Pairwise ablation comparison (use --format csv for task-level diff CSV)
 moon run cmd/main -- compare fixtures/sample_ablation.jsonl \
