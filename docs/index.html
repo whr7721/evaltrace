@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EvalTrace Playground — 100% Offline Pure MoonBit Engine</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1 class="brand-title">evaltrace Playground</h1>
+      <span class="pill pill-accent" id="engine-badge">100% Offline &middot; Pure MoonBit Engine</span>
+      <span class="pill" id="perf-badge">Loading engine...</span>
+      <span class="pill" id="gate-status-pill" hidden></span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="theme-toggle" class="btn" aria-pressed="false">Toggle Theme</button>
+      <a class="btn" href="https://github.com/whr7721/evaltrace" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <div id="file-protocol-warning" class="alert-banner alert-warn" hidden>
+    <strong>Local file:// protocol detected:</strong> Modern browsers block ES module loading (<code>./evaltrace-engine.mjs</code>) and preset <code>fetch()</code> over <code>file://</code> due to CORS. Start any local static server in this repository and open the URL instead:
+    <code>python3 -m http.server -d docs 8000</code> or <code>npx serve docs</code>.
+  </div>
+
+  <div id="global-warning" class="alert-banner alert-warn" hidden></div>
+  <div id="global-error" class="alert-banner alert-error" hidden></div>
+
+  <section class="preset-strip" aria-label="Dataset presets and live attribution summary">
+    <div class="preset-buttons">
+      <button type="button" id="preset-coding" class="btn btn-sm active">Preset 1: Coding Agent (3 Arms &middot; 12 Records)</button>
+      <button type="button" id="preset-event" class="btn btn-sm">Preset 2: Event-Driven Agent (3 Arms &middot; 60 Records)</button>
+      <label class="toggle-label" title="Toggle custom --rules JSON to see E1-E6 attribution reclassify in real time">
+        <input type="checkbox" id="apply-rules-toggle" checked />
+        <span>Apply Domain Rules</span>
+      </label>
+    </div>
+    <div class="cat-strip" id="category-strip" aria-live="polite"></div>
+  </section>
+
+  <main class="workspace">
+    <aside class="controls-col">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">1. Trace Dataset (JSONL)</h2>
+          <button type="button" id="pick-file-btn" class="btn btn-sm">Choose File</button>
+        </div>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a JSONL trace file here or press Enter to choose a file">
+          <div class="dropzone-main">Drop local <code>.jsonl</code> / <code>.ndjson</code> file here</div>
+          <div class="dropzone-sub">Processed 100% in browser memory &mdash; zero network upload</div>
+          <input type="file" id="file-input" accept=".jsonl,.ndjson,.txt,.log,application/json" hidden />
+        </div>
+        <div class="file-meta">
+          <span id="dataset-label">Preset: Coding Agent</span>
+          <span id="dataset-stats">0 lines</span>
+        </div>
+        <details class="drawer">
+          <summary>Paste / Edit Raw JSONL</summary>
+          <p id="jsonl-trunc-note" class="muted-note" hidden>Preview truncated to first 400 KB (read-only); full trace stays in memory for analysis.</p>
+          <textarea id="jsonl-input" class="code-input" rows="7" spellcheck="false" aria-label="Raw JSONL trace input"></textarea>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">2. Attribution Rules (<code>--rules</code>)</h2>
+          <div>
+            <button type="button" id="format-rules-btn" class="btn btn-sm">Format</button>
+            <button type="button" id="reset-rules-btn" class="btn btn-sm">Reset</button>
+          </div>
+        </div>
+        <textarea id="rules-input" class="code-input" rows="8" spellcheck="false" aria-label="Custom rules JSON"></textarea>
+        <div id="rules-error" class="field-error" hidden></div>
+        <p class="muted-note">Toggle <strong>Apply Domain Rules</strong> above on Preset 2 to watch <code>E4</code> drop to <code>0</code> with zero code changes.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">3. Comparison &amp; CI Gate (<code>--policy</code>)</h2>
+          <button type="button" id="copy-policy-btn" class="btn btn-sm" data-label="Copy Policy">Copy Policy</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="baseline-select">Baseline Arm</label>
+            <select id="baseline-select"></select>
+          </div>
+          <div class="form-row">
+            <label for="candidate-select">Candidate Arm</label>
+            <select id="candidate-select"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="target-arm-select">Gate Target Arm</label>
+          <select id="target-arm-select"></select>
+        </div>
+
+        <label class="toggle-label" style="width:100%;margin-bottom:10px;">
+          <input type="checkbox" id="gate-enabled" checked />
+          <span>Enable CI Quality Gate</span>
+        </label>
+
+        <div id="gate-controls">
+          <div class="gate-row">
+            <input type="checkbox" id="use-min-pass" checked aria-label="Enable min_pass_rate" />
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="min-pass-rate"><span>min_pass_rate</span><strong id="min-pass-val">80%</strong></label>
+              <input type="range" id="min-pass-rate" min="0" max="100" step="1" value="80" />
+            </div>
+          </div>
+
+          <div class="gate-row">
+            <input type="checkbox" id="use-max-reg" checked aria-label="Enable max_regressions" />
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="max-regressions">max_regressions</label>
+              <input type="number" id="max-regressions" min="0" max="1000" step="1" value="2" />
+            </div>
+          </div>
+
+          <div class="gate-row">
+            <input type="checkbox" id="use-max-err" checked aria-label="Enable max_runtime_error_rate" />
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="max-runtime-err"><span>max_runtime_error_rate</span><strong id="max-err-val">5%</strong></label>
+              <input type="range" id="max-runtime-err" min="0" max="100" step="1" value="5" />
+            </div>
+          </div>
+
+          <div class="gate-row">
+            <input type="checkbox" id="use-max-parse" checked aria-label="Enable max_parse_errors" />
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="max-parse-errors">max_parse_errors</label>
+              <input type="number" id="max-parse-errors" min="0" max="1000" step="1" value="0" />
+            </div>
+          </div>
+
+          <details class="drawer">
+            <summary>Advanced Thresholds &amp; Sample Cap</summary>
+            <div style="margin-top:8px;">
+              <div class="gate-row">
+                <input type="checkbox" id="use-min-task" aria-label="Enable min_task_pass_rate" />
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="min-task-pass"><span>min_task_pass_rate</span><strong id="min-task-val">50%</strong></label>
+                  <input type="range" id="min-task-pass" min="0" max="100" step="1" value="50" />
+                </div>
+              </div>
+              <div class="gate-row">
+                <input type="checkbox" id="use-max-overfit" aria-label="Enable max_overfit_tasks" />
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="max-overfit">max_overfit_tasks</label>
+                  <input type="number" id="max-overfit" min="0" max="1000" step="1" value="1" />
+                </div>
+              </div>
+              <div class="gate-row">
+                <input type="checkbox" id="use-max-p95" aria-label="Enable max_p95_latency_sec" />
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="max-p95">max_p95_latency_sec (s)</label>
+                  <input type="number" id="max-p95" min="0" step="0.5" value="60" />
+                </div>
+              </div>
+              <div class="gate-row">
+                <input type="checkbox" id="use-min-delta" aria-label="Enable min_net_case_delta" />
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="min-net-delta">min_net_case_delta</label>
+                  <input type="number" id="min-net-delta" step="1" value="0" />
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="form-row" style="margin-top:10px;margin-bottom:0;">
+          <label for="max-samples">max_samples_per_arm (0..200)</label>
+          <input type="number" id="max-samples" min="0" max="200" step="1" value="8" />
+        </div>
+        <div id="policy-error" class="field-error" hidden></div>
+      </section>
+    </aside>
+
+    <section class="viewer-card" aria-label="Report output viewer">
+      <div class="viewer-toolbar">
+        <div class="tabs" role="tablist" id="format-tabs">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-format="html">Interactive HTML</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="md">Markdown</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="json">JSON</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="csv">Arm CSV</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="comparison_csv">Diff CSV</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="samples_csv">Samples CSV</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="junit">JUnit XML</button>
+        </div>
+        <div class="viewer-actions">
+          <button type="button" id="copy-output-btn" class="btn btn-sm" data-label="Copy">Copy</button>
+          <button type="button" id="download-output-btn" class="btn btn-sm btn-primary">Download</button>
+        </div>
+      </div>
+
+      <iframe
+        id="html-preview"
+        class="report-frame"
+        title="EvalTrace Interactive HTML Report"
+        sandbox="allow-scripts"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <pre id="code-preview" class="code-preview" hidden><code id="code-preview-text"></code></pre>
+    </section>
+  </main>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      var banner = document.getElementById("file-protocol-warning");
+      if (banner) banner.hidden = false;
+      var perf = document.getElementById("perf-badge");
+      if (perf) perf.textContent = "Serve via HTTP to load ESM";
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

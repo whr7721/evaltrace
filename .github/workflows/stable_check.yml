@@ -30,7 +30,7 @@ jobs:
           moon update
 
       - name: moon check
-        run: moon check --deny-warn
+        run: moon check --deny-warn --target all
 
       - name: format diff
         run: |
@@ -44,3 +44,13 @@ jobs:
       - name: moon test --release
         run: |
           moon test --target all --release
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: build js_api and verify browser ESM bundle
+        run: |
+          moon build --target js --release
+          node scripts/smoke_js_api.mjs

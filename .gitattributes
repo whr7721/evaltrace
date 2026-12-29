@@ -1,0 +1,15 @@
+*.mbt text eol=lf
+*.mbti text eol=lf
+*.mod text eol=lf
+*.pkg text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+
+docs/evaltrace-engine.mjs linguist-generated=true
+docs/presets/* linguist-vendored=true
