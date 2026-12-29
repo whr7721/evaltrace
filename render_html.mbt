@@ -1104,6 +1104,13 @@ fn html_script() -> String {
     #|    toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
     #|  };
     #|  syncToggle();
+    #|  window.addEventListener("message", function (ev) {
+    #|    var data = ev && ev.data;
+    #|    if (data && data.type === "evaltrace-set-theme" && (data.theme === "light" || data.theme === "dark")) {
+    #|      root.setAttribute("data-theme", data.theme);
+    #|      syncToggle();
+    #|    }
+    #|  });
     #|  if (toggle) {
     #|    toggle.addEventListener("click", function () {
     #|      var current = root.getAttribute("data-theme");
@@ -1142,22 +1149,7 @@ fn html_script() -> String {
     #|    catSel.addEventListener("change", applyFilter);
     #|    qInput.addEventListener("input", applyFilter);
     #|  }
-    #|  function copyText(text, btn) {
-    #|    var orig = btn.getAttribute("data-label") || "Copy";
-    #|    if (btn._copyTimer) {
-    #|      window.clearTimeout(btn._copyTimer);
-    #|    }
-    #|    var done = function (ok) {
-    #|      btn.textContent = ok ? "Copied" : "Failed";
-    #|      btn._copyTimer = window.setTimeout(function () {
-    #|        btn.textContent = orig;
-    #|        btn._copyTimer = null;
-    #|      }, 1200);
-    #|    };
-    #|    if (navigator.clipboard && navigator.clipboard.writeText) {
-    #|      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    #|      return;
-    #|    }
+    #|  function fallbackCopy(text, done) {
     #|    try {
     #|      var ta = document.createElement("textarea");
     #|      ta.value = text;
@@ -1171,6 +1163,24 @@ fn html_script() -> String {
     #|    } catch (_) {
     #|      done(false);
     #|    }
+    #|  }
+    #|  function copyText(text, btn) {
+    #|    var orig = btn.getAttribute("data-label") || "Copy";
+    #|    if (btn._copyTimer) {
+    #|      window.clearTimeout(btn._copyTimer);
+    #|    }
+    #|    var done = function (ok) {
+    #|      btn.textContent = ok ? "Copied" : "Failed";
+    #|      btn._copyTimer = window.setTimeout(function () {
+    #|        btn.textContent = orig;
+    #|        btn._copyTimer = null;
+    #|      }, 1200);
+    #|    };
+    #|    if (navigator.clipboard && navigator.clipboard.writeText) {
+    #|      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+    #|      return;
+    #|    }
+    #|    fallbackCopy(text, done);
     #|  }
     #|  var buttons = document.querySelectorAll(".copy-btn");
     #|  for (var j = 0; j < buttons.length; j++) {

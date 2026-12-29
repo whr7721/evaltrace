@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MoonBit](https://img.shields.io/badge/MoonBit-1.0--rc-purple.svg)](https://www.moonbitlang.com/)
 
-[English README](README.md)
+[English README](README.md) | [**在线体验（纯浏览器离线工作台）**](https://whr7721.github.io/evaltrace/)
 
 **纯 MoonBit 实现的 AI Agent JSONL 评测轨迹确定性失败归因、多臂消融回归对比与 CI 质量门禁引擎。**
 
@@ -60,6 +60,27 @@ CLI 门禁命令返回标准退出码：`0`（通过）、`2`（门禁失败）�
 - **CSV（RFC 4180）**：支持实验臂汇总（`render_csv`）、逐任务消融对比（`render_comparison_csv`）与失败样本表（`render_samples_csv`）
 - **JUnit XML（XML 1.0）**：标准 `<testsuites>` / `<testsuite>` / `<testcase>` / `<properties>` 输出（`render_junit_xml`），自动过滤非法控制字符，可直接接入 GitHub Actions / GitLab CI / Jenkins 测试面板
 - **离线交互 HTML + 内联 SVG（`render_html.mbt`）**：零外部 CDN/JS/CSS 依赖、支持明/暗主题切换与打印导出，内置 95% Wilson CI 误差棒条形图、E1–E6 错因堆叠图、双臂发散 Delta 图、门禁红绿灯与零 `innerHTML` 失败样本交互筛选表
+- **纯浏览器离线交互工作台（`js_api/` + `docs/`）**：通过薄桥接包 `js_api/` 直接 `moon build --target js --release` 编译为零 `node:*` 依赖的纯浏览器 ESM 引擎，零 `npm` 构建即可在 GitHub Pages 上离线拖拽分析 JSONL、实时开关领域规则看 `E4` 归零、拖动门禁滑块并一键导出 7 种格式报告
+
+---
+
+## 浏览器离线交互工作台（GitHub Pages）
+
+无需安装任何环境，所有 JSONL 轨迹解析、归因、统计检验与门禁判定 100% 在本地浏览器内存由 MoonBit 编译产物执行（零数据上传）：
+
+- **在线体验**：https://whr7721.github.io/evaltrace/
+- **本地构建与启动**：
+
+```bash
+# 重新编译 MoonBit js_api 产物并同步到 docs/
+node scripts/sync_docs.mjs
+
+# 运行纯浏览器 ESM 端到端冒烟与防漂移校验
+node scripts/smoke_js_api.mjs
+
+# 启动本地静态服务（浏览器 ES Module 需通过 HTTP 访问，不支持直接双击 file://）
+python3 -m http.server -d docs 8000
+```
 
 ---
 
@@ -165,6 +186,9 @@ evaltrace/
 ├── evaltrace.mbt                  # 顶层门面 API
 ├── *_test.mbt / *_wbtest.mbt      # 黑盒与白盒高覆盖单元测试套件
 ├── cmd/main/                      # 独立可执行 CLI 工具
+├── js_api/                        # 纯浏览器 JS ESM 薄桥接包（零 @x/fs 依赖）
+├── docs/                          # GitHub Pages 零构建离线交互工作台
+├── scripts/                       # JS 引擎同步（sync_docs.mjs）与端到端冒烟校验（smoke_js_api.mjs）
 ├── fixtures/                      # 示例 JSONL 轨迹与自定义规则/门禁 JSON 配置
 └── .github/workflows/             # 跨平台自动化 CI 校验
 ```

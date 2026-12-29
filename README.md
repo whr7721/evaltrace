@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MoonBit](https://img.shields.io/badge/MoonBit-1.0--rc-purple.svg)](https://www.moonbitlang.com/)
 
-[中文文档 (Chinese README)](README.zh-CN.md)
+[中文文档 (Chinese README)](README.zh-CN.md) | [**Live Offline Playground (Pure MoonBit JS Engine)**](https://whr7721.github.io/evaltrace/)
 
 **Deterministic AI Agent JSONL Trace Attribution, Multi-Arm Ablation Diff, and CI Regression Gate in Pure MoonBit.**
 
@@ -39,6 +39,7 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
 - **Self-Repair Loop & Overfit Auditor**: Detects multi-round score degradation (`round[k+1] < round[k]`), verifies whether **Best-of-N** selection rescued the final score, and flags tasks where the candidate arm dropped below the baseline arm.
 - **Declarative CI Quality Gate (`GatePolicy`)**: Load policies from JSON (`parse_gate_policy_json` / `--policy`) and optionally override thresholds via CLI flags (`min_pass_rate`, `min_task_pass_rate`, `max_regressions`, `max_overfit_tasks`, `max_runtime_error_rate`, `max_p95_latency_sec`, `max_parse_errors`, `min_net_case_delta`), with standard exit codes (`0` = PASS, `2` = FAIL, `1` = usage/config/IO/strict parse error).
 - **Multi-Format Renderers**: Publication-ready **Markdown** (with Token/Cost and failure triage samples), canonical **JSON**, compact **Terminal Text**, RFC 4180 **CSV** (`render_csv`, `render_comparison_csv`, `render_samples_csv`), XML 1.0 **JUnit XML** (`render_junit_xml`) for CI test reporters, and **Offline Interactive HTML + Inline SVG** (`render_html`) with light/dark theme, print styles, 95% Wilson CI bar charts, E1–E6 stacked bars, diverging ablation diffs, and client-side sample filtering (zero external CDN/JS/CSS).
+- **100% Offline Browser Playground (`js_api/` + `docs/`)**: Compiles the core library directly to a zero-Node-dependency ES module via `moon build --target js --release` (thin `js_api/` bridge, zero npm/bundler) powering the static GitHub Pages workbench with dual presets, drag-and-drop local JSONL analysis, live `--rules` JSON editing, interactive CI gate sliders, and 7-format export.
 
 ---
 
@@ -226,6 +227,26 @@ moon run --target js cmd/main -- audit fixtures/sample_ablation.jsonl \
 
 ```json
 {"id": "Q01", "model": "agent-v2", "success": false, "error": "Execution timed out after 20s", "latency_ms": 20015}
+```
+
+---
+
+## Offline Interactive Playground (Browser / GitHub Pages)
+
+Try `evaltrace` directly in your browser with zero installation and zero data upload (100% executed locally by the MoonBit-compiled JS engine `docs/evaltrace-engine.mjs`):
+
+- **Online**: https://whr7721.github.io/evaltrace/
+- **Run locally**:
+
+```bash
+# Rebuild and sync docs/evaltrace-engine.mjs + presets from MoonBit source
+node scripts/sync_docs.mjs
+
+# Verify zero-Node browser purity, dual presets, and engine parity
+node scripts/smoke_js_api.mjs
+
+# Serve locally (ES modules require HTTP rather than file://)
+python3 -m http.server -d docs 8000
 ```
 
 ---

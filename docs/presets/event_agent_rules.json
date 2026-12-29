@@ -1,0 +1,61 @@
+{
+  "extends_default": true,
+  "rules": [
+    {
+      "name": "chat_hol_blocking",
+      "category": "E5_TOOL_OR_TIMEOUT",
+      "field": "error",
+      "op": "contains",
+      "pattern": "chat_head_of_line_blocked",
+      "priority": 15
+    },
+    {
+      "name": "urgent_latency_sla",
+      "category": "E5_TOOL_OR_TIMEOUT",
+      "field": "error",
+      "op": "contains",
+      "pattern": "urgent_p95_exceeded",
+      "priority": 16
+    },
+    {
+      "name": "token_budget_miss",
+      "category": "E5_TOOL_OR_TIMEOUT",
+      "field": "error",
+      "op": "contains",
+      "pattern": "token_reduction_below_target",
+      "priority": 17
+    },
+    {
+      "name": "false_interrupt_overnotify",
+      "category": "E3_LOGIC_OR_BOUNDARY",
+      "field": "error",
+      "op": "contains",
+      "pattern": "excessive_false_interrupts",
+      "priority": 18
+    },
+    {
+      "name": "missed_urgent_recall",
+      "category": "E3_LOGIC_OR_BOUNDARY",
+      "field": "error",
+      "op": "contains",
+      "pattern": "missed_urgent_events",
+      "priority": 19
+    },
+    {
+      "name": "digest_fact_drop",
+      "category": "E3_LOGIC_OR_BOUNDARY",
+      "field": "error",
+      "op": "contains",
+      "pattern": "digest_facts_lost",
+      "priority": 20
+    },
+    {
+      "name": "policy_rule_drift",
+      "category": "E3_LOGIC_OR_BOUNDARY",
+      "field": "error",
+      "op": "contains",
+      "pattern": "policy_rule_not_applied",
+      "priority": 21
+    }
+  ]
+}
