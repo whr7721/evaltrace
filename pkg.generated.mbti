@@ -45,6 +45,8 @@ pub fn render_comparison_csv(ArmComparison) -> String
 
 pub fn render_csv(AuditReport, verdict? : GateVerdict?) -> String
 
+pub fn render_html(AuditReport, verdict? : GateVerdict?, title? : String) -> String
+
 pub fn render_json(AuditReport, verdict? : GateVerdict?) -> String
 
 pub fn render_junit_xml(AuditReport, verdict? : GateVerdict?, suite_name? : String) -> String

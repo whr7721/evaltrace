@@ -53,12 +53,13 @@
 
 CLI 门禁命令返回标准退出码：`0`（通过）、`2`（门禁失败）、`1`（参数/配置校验/文件/严格解析错误），可直接接入 GitHub Actions / GitLab CI。
 
-### 5. 多格式确定性报告渲染与 CI 导出（`render.mbt` & `export.mbt`）
+### 5. 多格式确定性报告渲染与 CI 导出（`render.mbt`、`export.mbt` & `render_html.mbt`）
 - **Markdown**：含 Token/Cost 汇总与失败样本排错表，可直接贴入 PR 评论或实验报告
 - **JSON**：结构化可机读输出（通过 `@json.valid` 严格校验）
 - **Text**：适合终端快速浏览的紧凑摘要与失败样本明细
 - **CSV（RFC 4180）**：支持实验臂汇总（`render_csv`）、逐任务消融对比（`render_comparison_csv`）与失败样本表（`render_samples_csv`）
 - **JUnit XML（XML 1.0）**：标准 `<testsuites>` / `<testsuite>` / `<testcase>` / `<properties>` 输出（`render_junit_xml`），自动过滤非法控制字符，可直接接入 GitHub Actions / GitLab CI / Jenkins 测试面板
+- **离线交互 HTML + 内联 SVG（`render_html.mbt`）**：零外部 CDN/JS/CSS 依赖、支持明/暗主题切换与打印导出，内置 95% Wilson CI 误差棒条形图、E1–E6 错因堆叠图、双臂发散 Delta 图、门禁红绿灯与零 `innerHTML` 失败样本交互筛选表
 
 ---
 
@@ -67,14 +68,22 @@ CLI 门禁命令返回标准退出码：`0`（通过）、`2`（门禁失败）�
 内置多臂消融示例数据与 JSON 配置样例，零配置即可运行：
 
 ```bash
-# 运行内置示例（支持 md / text / json / csv / junit）
+# 运行内置示例（支持 md / text / json / csv / junit / html）
 moon run cmd/main -- demo --format md
 moon run cmd/main -- demo --format csv
 moon run cmd/main -- demo --format junit
+moon run cmd/main -- demo --format html --out demo_report.html
 
 # 加载自定义 JSON 归因规则审计本地轨迹文件（可通过 --max-samples N 控制每臂样本上限，默认 8）
 moon run cmd/main -- audit fixtures/sample_ablation.jsonl \
   --rules fixtures/custom_rules.json --max-samples 12 --format md
+
+# 跨领域案例：60 条事件驱动 Agent 3 臂消融轨迹（372 用例），不改一行代码换 --rules 直出离线 HTML+SVG 报告
+# 说明：policy_shift_2h 场景中的 elapsed_sec 为 2 小时仿真回放窗口时长。
+moon run cmd/main -- audit fixtures/event_agent_ablation.jsonl \
+  --rules fixtures/event_agent_rules.json \
+  --baseline direct_push --candidate dual_lane_router \
+  --format html --out event_agent_report.html
 
 # 指定基线臂与候选臂做消融对比（--format csv 可导出逐任务对比表）
 moon run cmd/main -- compare fixtures/sample_ablation.jsonl \
@@ -151,6 +160,7 @@ evaltrace/
 ├── gate.mbt                       # 声明式 CI 质量门禁评估器
 ├── render.mbt                     # Markdown / JSON / Text 报告渲染器
 ├── export.mbt                     # RFC 4180 CSV 与 XML 1.0 JUnit XML 导出器
+├── render_html.mbt                # 零外链离线交互 HTML5 + 内联 SVG 可视化报告渲染器
 ├── sample.mbt                     # 内置可复现多臂消融示例数据集
 ├── evaltrace.mbt                  # 顶层门面 API
 ├── *_test.mbt / *_wbtest.mbt      # 黑盒与白盒高覆盖单元测试套件
