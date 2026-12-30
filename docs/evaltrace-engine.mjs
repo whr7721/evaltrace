@@ -11415,7 +11415,7 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
   const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
   const _p$3 = "    <span class=\"brand-pill\">evaltrace v";
   _string_builder.val = `${_string_builder.val}${_p$3}`;
-  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27whr77219evaltrace12escape__html("0.1.0"));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27whr77219evaltrace12escape__html("0.2.0"));
   const _p$4 = "</span>\n";
   _string_builder.val = `${_string_builder.val}${_p$4}`;
   const _p$5 = _string_builder.val;
@@ -12399,7 +12399,7 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
   const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
   const _p$50 = "<footer class=\"footer\">Generated offline by <strong>evaltrace v";
   _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
-  _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html("0.1.0"));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html("0.2.0"));
   const _p$51 = "</strong> (pure MoonBit, zero external dependencies).</footer>\n";
   _string_builder$10.val = `${_string_builder$10.val}${_p$51}`;
   const _p$52 = _string_builder$10.val;
@@ -17756,7 +17756,7 @@ function _M0FP37whr77219evaltrace7js__api17make__error__json(stage, message) {
   _M0MPB3Map3setGsRPC14json4JsonE(root, "ok", _M0DTPC14json4Json5False__);
   _M0MPB3Map3setGsRPC14json4JsonE(root, "error_stage", new _M0DTPC14json4Json6String(stage));
   _M0MPB3Map3setGsRPC14json4JsonE(root, "error", new _M0DTPC14json4Json6String(message));
-  const _p = "0.1.0";
+  const _p = "0.2.0";
   _M0MPB3Map3setGsRPC14json4JsonE(root, "version", new _M0DTPC14json4Json6String(_p));
   return _M0MPC14json4Json17stringify_2einner(new _M0DTPC14json4Json6Object(root), false, 0, undefined);
 }
@@ -17854,7 +17854,7 @@ function _M0FP37whr77219evaltrace7js__api22get__opt__max__samples(obj) {
   return _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5202;
 }
 function _M0FP37whr77219evaltrace7js__api18evaltrace__version() {
-  return "0.1.0";
+  return "0.2.0";
 }
 function _M0FP37whr77219evaltrace7js__api32evaltrace__sample__coding__jsonl() {
   return _M0FP27whr77219evaltrace23sample__ablation__jsonl();
@@ -18258,7 +18258,7 @@ function _M0FP37whr77219evaltrace7js__api20evaltrace__run__json(request_json) {
   const _bind$19 = [];
   const out = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$19, 0, 0), undefined);
   _M0MPB3Map3setGsRPC14json4JsonE(out, "ok", _M0DTPC14json4Json4True__);
-  const _p$15 = "0.1.0";
+  const _p$15 = "0.2.0";
   _M0MPB3Map3setGsRPC14json4JsonE(out, "version", new _M0DTPC14json4Json6String(_p$15));
   _M0MPB3Map3setGsRPC14json4JsonE(out, "format", new _M0DTPC14json4Json6String(fmt));
   _M0MPB3Map3setGsRPC14json4JsonE(out, "arms", new _M0DTPC14json4Json5Array(arm_names));

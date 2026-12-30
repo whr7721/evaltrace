@@ -1,13 +1,15 @@
 # evaltrace
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![MoonBit](https://img.shields.io/badge/MoonBit-1.0--rc-purple.svg)](https://www.moonbitlang.com/)
+[![CI](https://github.com/whr7721/evaltrace/actions/workflows/stable_check.yml/badge.svg)](https://github.com/whr7721/evaltrace/actions/workflows/stable_check.yml)
+[![mooncakes.io](https://img.shields.io/badge/mooncakes.io-whr7721%2Fevaltrace-orange.svg)](https://mooncakes.io/docs/whr7721/evaltrace)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/whr7721/evaltrace/blob/main/LICENSE)
+[![MoonBit](https://img.shields.io/badge/MoonBit-1.0--rc3-purple.svg)](https://www.moonbitlang.com/)
 
-[中文文档 (Chinese README)](README.zh-CN.md) | [**Live Offline Playground (Pure MoonBit JS Engine)**](https://whr7721.github.io/evaltrace/)
+[中文文档 (Chinese README)](https://github.com/whr7721/evaltrace/blob/main/README.zh-CN.md) | [**Live Offline Playground**](https://whr7721.github.io/evaltrace/) | [**Package Docs (mooncakes.io)**](https://mooncakes.io/docs/whr7721/evaltrace)
 
 **Deterministic AI Agent JSONL Trace Attribution, Multi-Arm Ablation Diff, and CI Regression Gate in Pure MoonBit.**
 
-`evaltrace` is a zero-LLM, benchmark-agnostic, cross-target (`wasm`, `wasm-gc`, `js`, `native`) MoonBit library and CLI for offline AI Agent evaluation analytics. Given JSONL benchmark or session evaluation traces, it deterministically classifies failure root causes using generic + JSON-configurable rules, detects self-test fixture overfitting and multi-round self-repair regressions, computes statistical confidence bounds (95% Wilson CI, P50/P95 latency, continuity-corrected McNemar $\chi^2$), and enforces declarative CI quality gates.
+`evaltrace` is a zero-LLM, benchmark-agnostic, cross-target (`wasm`, `wasm-gc`, `js`, `native`) MoonBit library and CLI for offline AI Agent evaluation analytics. Given JSONL benchmark or session evaluation traces, it deterministically classifies failure root causes using generic + JSON-configurable rules, detects self-test fixture overfitting and multi-round self-repair regressions, computes statistical confidence bounds (95% Wilson CI, P50/P95 latency, continuity-corrected McNemar χ²), and enforces declarative CI quality gates.
 
 ---
 
@@ -35,7 +37,7 @@ Evaluating coding and tool-use AI Agents produces hundreds of JSONL trace record
 - **Statistical Rigor (Pure MoonBit)**:
   - Exact **95% Wilson Score Confidence Intervals** for binomial pass rates
   - Linear-interpolated **P50 / P95 latency** percentiles + token/cost rollups
-  - **Pairwise Ablation Diff** (`Improved` / `Regressed` / `Unchanged`) with paired-case **continuity-corrected McNemar $\chi^2$**
+  - **Pairwise Ablation Diff** (`Improved` / `Regressed` / `Unchanged`) with paired-case **continuity-corrected McNemar χ²**
 - **Self-Repair Loop & Overfit Auditor**: Detects multi-round score degradation (`round[k+1] < round[k]`), verifies whether **Best-of-N** selection rescued the final score, and flags tasks where the candidate arm dropped below the baseline arm.
 - **Declarative CI Quality Gate (`GatePolicy`)**: Load policies from JSON (`parse_gate_policy_json` / `--policy`) and optionally override thresholds via CLI flags (`min_pass_rate`, `min_task_pass_rate`, `max_regressions`, `max_overfit_tasks`, `max_runtime_error_rate`, `max_p95_latency_sec`, `max_parse_errors`, `min_net_case_delta`), with standard exit codes (`0` = PASS, `2` = FAIL, `1` = usage/config/IO/strict parse error).
 - **Multi-Format Renderers**: Publication-ready **Markdown** (with Token/Cost and failure triage samples), canonical **JSON**, compact **Terminal Text**, RFC 4180 **CSV** (`render_csv`, `render_comparison_csv`, `render_samples_csv`), XML 1.0 **JUnit XML** (`render_junit_xml`) for CI test reporters, and **Offline Interactive HTML + Inline SVG** (`render_html`) with light/dark theme, print styles, 95% Wilson CI bar charts, E1–E6 stacked bars, diverging ablation diffs, and client-side sample filtering (zero external CDN/JS/CSS).
@@ -258,8 +260,9 @@ python3 -m http.server -d docs 8000
 moon fmt
 moon info
 
-# Zero-warning static check across all backends
+# Zero-warning static check & release build across all backends
 moon check --deny-warn --target all
+moon build --deny-warn --target all --release
 
 # Run unit tests + README doc-tests
 moon test --deny-warn --target wasm
@@ -267,15 +270,16 @@ moon test --deny-warn --target wasm-gc
 moon test --deny-warn --target js
 moon test --deny-warn --target wasm --release
 
-# Coverage analysis
+# Documentation & coverage analysis
+moon doc
 moon test --target wasm --enable-coverage
 moon coverage report -f summary
 ```
 
-> Note: On Windows, compiling the `native` target requires MSVC (`cl.exe`). The `wasm`, `wasm-gc`, and `js` targets work out of the box on Windows, macOS, and Linux, and CI verifies `--target all` across all three operating systems.
+> Note: On Windows, compiling the `native` target requires MSVC (`cl.exe`). The `wasm`, `wasm-gc`, and `js` targets work out of the box on Windows, macOS, and Linux. GitHub Actions `.github/workflows/stable_check.yml` verifies `check`, `build`, `test`, `doc`, and package preflight across all backends on Linux & Windows for every push and PR, with a dedicated `.github/workflows/macos_compat.yml` workflow for macOS compatibility checks.
 
 ---
 
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under the [Apache License, Version 2.0](https://github.com/whr7721/evaltrace/blob/main/LICENSE).

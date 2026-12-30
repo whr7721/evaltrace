@@ -330,5 +330,5 @@ test "comparison-based CI gate fails cleanly when comparison or shared tasks are
 
 ///|
 test "version string is non-empty semantic version" {
-  assert_eq(@evaltrace.version(), "0.1.0")
+  assert_eq(@evaltrace.version(), "0.2.0")
 }

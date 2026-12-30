@@ -1,9 +1,11 @@
 # evaltrace
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![MoonBit](https://img.shields.io/badge/MoonBit-1.0--rc-purple.svg)](https://www.moonbitlang.com/)
+[![CI](https://github.com/whr7721/evaltrace/actions/workflows/stable_check.yml/badge.svg)](https://github.com/whr7721/evaltrace/actions/workflows/stable_check.yml)
+[![mooncakes.io](https://img.shields.io/badge/mooncakes.io-whr7721%2Fevaltrace-orange.svg)](https://mooncakes.io/docs/whr7721/evaltrace)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/whr7721/evaltrace/blob/main/LICENSE)
+[![MoonBit](https://img.shields.io/badge/MoonBit-1.0--rc3-purple.svg)](https://www.moonbitlang.com/)
 
-[English README](README.md) | [**在线体验（纯浏览器离线工作台）**](https://whr7721.github.io/evaltrace/)
+[English README](https://github.com/whr7721/evaltrace/blob/main/README.md) | [**在线体验（纯浏览器离线工作台）**](https://whr7721.github.io/evaltrace/) | [**mooncakes.io 包文档**](https://mooncakes.io/docs/whr7721/evaltrace)
 
 **纯 MoonBit 实现的 AI Agent JSONL 评测轨迹确定性失败归因、多臂消融回归对比与 CI 质量门禁引擎。**
 
@@ -39,7 +41,7 @@
 ### 3. 统计严谨的多臂消融与回归审计（`stats.mbt` & `analyzer.mbt`）
 - **95% Wilson Score 置信区间**：避免小样本基准只看点估计导致误判。
 - **线性插值延迟分位数与成本汇总**：自动计算各实验组平均耗时、`P50` / `P95` 耗时、平均 LLM 调用次数、总 Token 与费用。
-- **双臂配对差异矩阵（`compare_arms`）**：输出逐任务 `improved` / `regressed` / `unchanged`、净增用例数、通过率变化，以及基于配对用例 `(task_id, case_id)` 的 **连续性校正 McNemar $\chi^2$ 检验统计量**。
+- **双臂配对差异矩阵（`compare_arms`）**：输出逐任务 `improved` / `regressed` / `unchanged`、净增用例数、通过率变化，以及基于配对用例 `(task_id, case_id)` 的 **连续性校正 McNemar χ² 检验统计量**。
 - **多轮自修复退化与 Best-of-N 追踪**：自动识别 `round[k+1] < round[k]` 的回灌退化事件，判断 `chosen_round` 是否成功通过 Best-of-N 策略保底，并列出候选组低于基线组的过拟合/回退任务。
 
 ### 4. 声明式 CI 质量门禁（`gate.mbt` & `config.mbt`）
@@ -142,7 +144,7 @@ let (report, verdict) = @evaltrace.gate_jsonl(
 let markdown = @evaltrace.render_markdown(report, verdict=Some(verdict))
 ```
 
-完整可运行文档测试见 [README.mbt.md](README.mbt.md)。
+完整可运行文档测试见 [README.mbt.md](https://github.com/whr7721/evaltrace/blob/main/README.mbt.md)。
 
 ---
 
@@ -154,15 +156,17 @@ let markdown = @evaltrace.render_markdown(report, verdict=Some(verdict))
 moon fmt
 moon info
 moon check --deny-warn --target all
+moon build --deny-warn --target all --release
 moon test --deny-warn --target wasm
 moon test --deny-warn --target wasm-gc
 moon test --deny-warn --target js
 moon test --deny-warn --target wasm --release
+moon doc
 moon test --target wasm --enable-coverage
 moon coverage report -f summary
 ```
 
-> 说明：Windows 本地编译 `native` 后端需 MSVC (`cl.exe`) 环境；`wasm`、`wasm-gc` 与 `js` 后端在 Windows / macOS / Linux 上均可开箱运行，GitHub Actions 工作流 `.github/workflows/stable_check.yml` 会在三平台执行全后端测试。
+> 说明：Windows 本地编译 `native` 后端需 MSVC (`cl.exe`) 环境；`wasm`、`wasm-gc` 与 `js` 后端在 Windows / macOS / Linux 上均可开箱运行。GitHub Actions 主门禁 `.github/workflows/stable_check.yml` 会在每次 Push / PR 上覆盖 Linux 与 Windows 的全后端 `check` / `build` / `test` / `doc` 与打包预检，另配有独立 `.github/workflows/macos_compat.yml` 用于 macOS 兼容性校验。
 
 ---
 
@@ -197,4 +201,4 @@ evaltrace/
 
 ## 开源协议
 
-本项目采用 [Apache-2.0](LICENSE) 开源协议，全部代码使用纯 MoonBit 原创设计与实现。
+本项目采用 [Apache-2.0](https://github.com/whr7721/evaltrace/blob/main/LICENSE) 开源协议，全部代码使用纯 MoonBit 原创设计与实现。
