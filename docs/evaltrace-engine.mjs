@@ -910,12 +910,12 @@ var _M0FPC14json17int__pow10__table = [1n, 10n, 100n, 1000n, 10000n, 100000n, 10
 var _M0FPC14json12pow10__table = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 100000000000, 1e+012, 1e+013, 1e+014, 1e+015, 1e+016, 1e+017, 1e+018, 1e+019, 1e+020, 1e+021, 1e+022, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 var _M0FPC14json12checked__mulN6constrS2550 = 0n;
 var _M0FP27whr77219evaltrace12wilson__ci95N6recordS3055 = new _M0TP27whr77219evaltrace14WilsonInterval(0, 0);
-var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4229 = new _M0DTPC16option6OptionGdE4Some(0.8);
-var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4230 = 2;
-var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4231 = new _M0DTPC16option6OptionGdE4Some(0.05);
-var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4232 = 0;
+var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4257 = new _M0DTPC16option6OptionGdE4Some(0.8);
+var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4258 = 2;
+var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4259 = new _M0DTPC16option6OptionGdE4Some(0.05);
+var _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4260 = 0;
 var _M0FP27whr77219evaltrace23sample__ablation__jsonlN6recordS3120 = new _M0TPC16string10StringView("\n", 0, 1);
-var _M0FP27whr77219evaltrace14evaluate__gateN6recordS4260 = new _M0TP27whr77219evaltrace13GateViolation("dataset_non_empty", "0 arms", ">= 1 arm", "cannot verify arm-level gate thresholds on an empty trace dataset");
+var _M0FP27whr77219evaltrace14evaluate__gateN6recordS4288 = new _M0TP27whr77219evaltrace13GateViolation("dataset_non_empty", "0 arms", ">= 1 arm", "cannot verify arm-level gate thresholds on an empty trace dataset");
 var _M0FPC28internal7strconv17parse__scientificN8exp__numS2128 = 0n;
 var _M0FPB4seed = _M0FPB12random__seed();
 var _M0MP27whr77219evaltrace7RuleSet7defaultN6constrS3169 = 10;
@@ -958,52 +958,52 @@ var _M0MP27whr77219evaltrace7RuleSet7defaultN6constrS3205 = "missing_file";
 var _M0MP27whr77219evaltrace7RuleSet7defaultN6constrS3206 = "missing_file";
 var _M0MP27whr77219evaltrace7RuleSet7defaultN6constrS3207 = 60;
 var _M0MPC16string6String4trimN6recordS1186 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4852 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(0);
-var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4853 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(1);
-var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4854 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(2);
-var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4855 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(3);
-var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4859 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(0);
-var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4860 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(1);
-var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4861 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(2);
-var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4862 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(3);
-var _M0FP27whr77219evaltrace20parse__category__strN6constrS4843 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(0);
-var _M0FP27whr77219evaltrace20parse__category__strN6constrS4844 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(1);
-var _M0FP27whr77219evaltrace20parse__category__strN6constrS4845 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(2);
-var _M0FP27whr77219evaltrace20parse__category__strN6constrS4846 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(3);
-var _M0FP27whr77219evaltrace20parse__category__strN6constrS4847 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(4);
-var _M0FP27whr77219evaltrace20parse__category__strN6constrS4848 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(5);
-var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4974 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("rules config root must be a JSON object");
-var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4975 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("field `extends_default` must be a boolean");
-var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4976 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("field `detect_peer_overfit` must be a boolean");
-var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4977 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("field `rules` must be an array of rule objects");
-var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5202 = new _M0DTPB6ResultGisE2Ok(8);
-var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5203 = new _M0DTPB6ResultGisE3Err("field `max_samples` must be an integer");
-var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5204 = new _M0DTPB6ResultGisE3Err("field `max_samples` must be in [0, 1000]");
-var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5205 = new _M0DTPB6ResultGisE3Err("field `max_samples` must be an integer");
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5166 = "html";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5167 = "md";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5168 = "json";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5169 = "text";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5170 = "csv";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5171 = "comparison_csv";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5172 = "samples_csv";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5173 = "junit";
-var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5174 = "none";
-var _M0FP27whr77219evaltrace15json__get__boolN6constrS4035 = true;
-var _M0FP27whr77219evaltrace15json__get__boolN6constrS4036 = false;
-var _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4076 = true;
-var _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4077 = false;
-var _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4050 = 0n;
-var _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4051 = 2147483647n;
-var _M0FP27whr77219evaltrace21parse__record__objectN6constrS4126 = new _M0DTPB6ResultGRP27whr77219evaltrace11TraceRecordsE3Err("missing required string field `task_id` (or `id`)");
+var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4880 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(0);
+var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4881 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(1);
+var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4882 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(2);
+var _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4883 = new _M0DTPB6ResultGRP27whr77219evaltrace9RuleFieldsE2Ok(3);
+var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4887 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(0);
+var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4888 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(1);
+var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4889 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(2);
+var _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4890 = new _M0DTPB6ResultGRP27whr77219evaltrace7MatchOpsE2Ok(3);
+var _M0FP27whr77219evaltrace20parse__category__strN6constrS4871 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(0);
+var _M0FP27whr77219evaltrace20parse__category__strN6constrS4872 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(1);
+var _M0FP27whr77219evaltrace20parse__category__strN6constrS4873 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(2);
+var _M0FP27whr77219evaltrace20parse__category__strN6constrS4874 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(3);
+var _M0FP27whr77219evaltrace20parse__category__strN6constrS4875 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(4);
+var _M0FP27whr77219evaltrace20parse__category__strN6constrS4876 = new _M0DTPB6ResultGRP27whr77219evaltrace15FailureCategorysE2Ok(5);
+var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5002 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("rules config root must be a JSON object");
+var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5003 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("field `extends_default` must be a boolean");
+var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5004 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("field `detect_peer_overfit` must be a boolean");
+var _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5005 = new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE3Err("field `rules` must be an array of rule objects");
+var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5230 = new _M0DTPB6ResultGisE2Ok(8);
+var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5231 = new _M0DTPB6ResultGisE3Err("field `max_samples` must be an integer");
+var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5232 = new _M0DTPB6ResultGisE3Err("field `max_samples` must be in [0, 1000]");
+var _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5233 = new _M0DTPB6ResultGisE3Err("field `max_samples` must be an integer");
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5194 = "html";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5195 = "md";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5196 = "json";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5197 = "text";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5198 = "csv";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5199 = "comparison_csv";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5200 = "samples_csv";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5201 = "junit";
+var _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5202 = "none";
+var _M0FP27whr77219evaltrace15json__get__boolN6constrS4069 = true;
+var _M0FP27whr77219evaltrace15json__get__boolN6constrS4070 = false;
+var _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4110 = true;
+var _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4111 = false;
+var _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4084 = 0n;
+var _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4085 = 2147483647n;
+var _M0FP27whr77219evaltrace21parse__record__objectN6constrS4157 = new _M0DTPB6ResultGRP27whr77219evaltrace11TraceRecordsE3Err("missing required identifier field `task_id` (or `instance_id` / `id`)");
 var _M0MPC16string10StringView4findN6constrS814 = 0;
 var _M0FP27whr77219evaltrace39explain__classification__sorted_2einnerN5tupleS3235 = { _0: 1, _1: "peer_drop_path_overfit" };
 var _M0FP27whr77219evaltrace39explain__classification__sorted_2einnerN5tupleS3236 = { _0: 3, _1: "unhandled_error" };
 var _M0FP27whr77219evaltrace39explain__classification__sorted_2einnerN5tupleS3237 = { _0: 2, _1: "default_logic_or_boundary" };
-var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5069 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("gate policy config root must be a JSON object");
-var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5070 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("field `base` must be a string");
-var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5071 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("field `target_arm` must be a non-empty string or null");
-var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5072 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("field `max_p95_latency_sec` must be >= 0.0");
+var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5097 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("gate policy config root must be a JSON object");
+var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5098 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("field `base` must be a string");
+var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5099 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("field `target_arm` must be a non-empty string or null");
+var _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5100 = new _M0DTPB6ResultGRP27whr77219evaltrace10GatePolicysE3Err("field `max_p95_latency_sec` must be >= 0.0");
 var _M0FP27whr77219evaltrace20slice__rule__patternN6recordS3310 = new _M0TPC16string10StringView("...", 0, 3);
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
@@ -9609,45 +9609,45 @@ function _M0MPC14json4Json17stringify_2einner(self, escape_slash, indent, replac
   }
   return buf.val;
 }
-function _M0IP27whr77219evaltrace15FailureCategoryPB2Eq5equal(_x_1083, _x_1084) {
-  switch (_x_1083) {
+function _M0IP27whr77219evaltrace15FailureCategoryPB2Eq5equal(_x_1096, _x_1097) {
+  switch (_x_1096) {
     case 0: {
-      if (_x_1084 === 0) {
+      if (_x_1097 === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      if (_x_1084 === 1) {
+      if (_x_1097 === 1) {
         return true;
       } else {
         return false;
       }
     }
     case 2: {
-      if (_x_1084 === 2) {
+      if (_x_1097 === 2) {
         return true;
       } else {
         return false;
       }
     }
     case 3: {
-      if (_x_1084 === 3) {
+      if (_x_1097 === 3) {
         return true;
       } else {
         return false;
       }
     }
     case 4: {
-      if (_x_1084 === 4) {
+      if (_x_1097 === 4) {
         return true;
       } else {
         return false;
       }
     }
     default: {
-      if (_x_1084 === 5) {
+      if (_x_1097 === 5) {
         return true;
       } else {
         return false;
@@ -10789,25 +10789,32 @@ function _M0FP27whr77219evaltrace24render__svg__attribution(arms, overall_catego
     if (_ < _bind) {
       const item = _bind$2[_];
       const color = _M0FP27whr77219evaltrace15category__color(item.category);
+      const code = _M0MP27whr77219evaltrace15FailureCategory4code(item.category);
       const short_name = _M0FP27whr77219evaltrace21category__short__name(item.category);
       const pct = _M0FP27whr77219evaltrace13format__fixed(_M0FP27whr77219evaltrace18is__finite__double(item.share_pct) && item.share_pct >= 0 ? item.share_pct : 0, 1);
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$2 = "  <span class=\"legend-item\"><span class=\"swatch\" style=\"background:";
+      const _p$2 = "  <span class=\"legend-item\" role=\"button\" tabindex=\"0\" data-filter-cat=\"";
       _string_builder.val = `${_string_builder.val}${_p$2}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder, color);
-      const _p$3 = "\"></span>";
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, code);
+      const _p$3 = "\" title=\"Click to filter failure samples by ";
       _string_builder.val = `${_string_builder.val}${_p$3}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder, short_name);
-      const _p$4 = ": <strong>";
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, code);
+      const _p$4 = "\"><span class=\"swatch\" style=\"background:";
       _string_builder.val = `${_string_builder.val}${_p$4}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder, item.count);
-      const _p$5 = "</strong> (";
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, color);
+      const _p$5 = "\"></span>";
       _string_builder.val = `${_string_builder.val}${_p$5}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder, pct);
-      const _p$6 = "%)</span>\n";
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, short_name);
+      const _p$6 = ": <strong>";
       _string_builder.val = `${_string_builder.val}${_p$6}`;
-      const _p$7 = _string_builder.val;
-      buf.val = `${buf.val}${_p$7}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, item.count);
+      const _p$7 = "</strong> (";
+      _string_builder.val = `${_string_builder.val}${_p$7}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, pct);
+      const _p$8 = "%)</span>\n";
+      _string_builder.val = `${_string_builder.val}${_p$8}`;
+      const _p$9 = _string_builder.val;
+      buf.val = `${buf.val}${_p$9}`;
       _tmp = _ + 1 | 0;
       continue;
     } else {
@@ -11415,7 +11422,7 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
   const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
   const _p$3 = "    <span class=\"brand-pill\">evaltrace v";
   _string_builder.val = `${_string_builder.val}${_p$3}`;
-  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27whr77219evaltrace12escape__html("0.1.0"));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27whr77219evaltrace12escape__html("0.2.0"));
   const _p$4 = "</span>\n";
   _string_builder.val = `${_string_builder.val}${_p$4}`;
   const _p$5 = _string_builder.val;
@@ -11582,38 +11589,78 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
   _string_builder$5.val = `${_string_builder$5.val}${_p$26}`;
   const _p$27 = _string_builder$5.val;
   buf.val = `${buf.val}${_p$27}`;
-  const err_cls = report.parse_error_count > 0 ? "kpi-value text-danger" : "kpi-value";
-  const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-  const _p$28 = "  <div class=\"kpi-card\"><div class=\"kpi-label\">Parse Errors</div><div class=\"";
-  _string_builder$6.val = `${_string_builder$6.val}${_p$28}`;
-  _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, err_cls);
-  const _p$29 = "\">";
-  _string_builder$6.val = `${_string_builder$6.val}${_p$29}`;
-  _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, report.parse_error_count);
-  const _p$30 = "</div><div class=\"kpi-sub\">Malformed JSONL lines</div></div>\n";
-  _string_builder$6.val = `${_string_builder$6.val}${_p$30}`;
-  const _p$31 = _string_builder$6.val;
-  buf.val = `${buf.val}${_p$31}`;
-  const _p$32 = "</section>\n\n";
-  buf.val = `${buf.val}${_p$32}`;
+  _L: {
+    _L$2: {
+      const _bind = report.parse_error_count === 0;
+      const _bind$2 = report.comparison;
+      if (_bind === true) {
+        if (_bind$2 === undefined) {
+          break _L$2;
+        } else {
+          const _Some = _bind$2;
+          const _cmp = _Some;
+          const delta_val_cls = _cmp.net_case_delta > 0 ? "kpi-value text-good" : _cmp.net_case_delta < 0 ? "kpi-value text-danger" : "kpi-value";
+          const base_lbl = _M0FP27whr77219evaltrace12escape__html(_M0FP27whr77219evaltrace15truncate__label(_cmp.baseline_arm, 14));
+          const cand_lbl = _M0FP27whr77219evaltrace12escape__html(_M0FP27whr77219evaltrace15truncate__label(_cmp.candidate_arm, 14));
+          const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p$28 = "  <div class=\"kpi-card\"><div class=\"kpi-label\">Ablation Net Delta</div><div class=\"";
+          _string_builder$6.val = `${_string_builder$6.val}${_p$28}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, delta_val_cls);
+          const _p$29 = "\">";
+          _string_builder$6.val = `${_string_builder$6.val}${_p$29}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, _M0FP27whr77219evaltrace19format__signed__int(_cmp.net_case_delta));
+          const _p$30 = "</div><div class=\"kpi-sub\">";
+          _string_builder$6.val = `${_string_builder$6.val}${_p$30}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, _M0FP27whr77219evaltrace19format__signed__pct(_cmp.pass_rate_delta_pct));
+          const _p$31 = " (";
+          _string_builder$6.val = `${_string_builder$6.val}${_p$31}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, base_lbl);
+          const _p$32 = " &rarr; ";
+          _string_builder$6.val = `${_string_builder$6.val}${_p$32}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, cand_lbl);
+          const _p$33 = ")</div></div>\n";
+          _string_builder$6.val = `${_string_builder$6.val}${_p$33}`;
+          const _p$34 = _string_builder$6.val;
+          buf.val = `${buf.val}${_p$34}`;
+        }
+      } else {
+        break _L$2;
+      }
+      break _L;
+    }
+    const err_cls = report.parse_error_count > 0 ? "kpi-value text-danger" : "kpi-value";
+    const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$28 = "  <div class=\"kpi-card\"><div class=\"kpi-label\">Parse Errors</div><div class=\"";
+    _string_builder$6.val = `${_string_builder$6.val}${_p$28}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, err_cls);
+    const _p$29 = "\">";
+    _string_builder$6.val = `${_string_builder$6.val}${_p$29}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, report.parse_error_count);
+    const _p$30 = "</div><div class=\"kpi-sub\">Malformed JSONL lines</div></div>\n";
+    _string_builder$6.val = `${_string_builder$6.val}${_p$30}`;
+    const _p$31 = _string_builder$6.val;
+    buf.val = `${buf.val}${_p$31}`;
+  }
+  const _p$28 = "</section>\n\n";
+  buf.val = `${buf.val}${_p$28}`;
   sec_no = sec_no + 1 | 0;
-  const _p$33 = "<section class=\"card\">\n";
+  const _p$29 = "<section class=\"card\">\n";
+  buf.val = `${buf.val}${_p$29}`;
+  const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$30 = "  <h2>";
+  _string_builder$6.val = `${_string_builder$6.val}${_p$30}`;
+  _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, sec_no);
+  const _p$31 = ". Arm Pass Rate &amp; 95% Wilson CI</h2>\n";
+  _string_builder$6.val = `${_string_builder$6.val}${_p$31}`;
+  const _p$32 = _string_builder$6.val;
+  buf.val = `${buf.val}${_p$32}`;
+  const _p$33 = _M0FP27whr77219evaltrace24render__svg__pass__rates(report.arms);
   buf.val = `${buf.val}${_p$33}`;
-  const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-  const _p$34 = "  <h2>";
-  _string_builder$7.val = `${_string_builder$7.val}${_p$34}`;
-  _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, sec_no);
-  const _p$35 = ". Arm Pass Rate &amp; 95% Wilson CI</h2>\n";
-  _string_builder$7.val = `${_string_builder$7.val}${_p$35}`;
-  const _p$36 = _string_builder$7.val;
-  buf.val = `${buf.val}${_p$36}`;
-  const _p$37 = _M0FP27whr77219evaltrace24render__svg__pass__rates(report.arms);
-  buf.val = `${buf.val}${_p$37}`;
   if (report.arms.len > 0) {
-    const _p$38 = "  <div class=\"table-wrap\">\n";
-    buf.val = `${buf.val}${_p$38}`;
-    const _p$39 = "    <table class=\"data-table\"><thead><tr><th>Arm</th><th>Cases</th><th>Pass Rate (95% CI)</th><th>Full-Pass Tasks</th><th>Avg Calls</th><th>Tokens / Cost</th><th>Avg / P50 / P95 Latency</th></tr></thead><tbody>\n";
-    buf.val = `${buf.val}${_p$39}`;
+    const _p$34 = "  <div class=\"table-wrap\">\n";
+    buf.val = `${buf.val}${_p$34}`;
+    const _p$35 = "    <table class=\"data-table\"><thead><tr><th>Arm</th><th>Cases</th><th>Pass Rate (95% CI)</th><th>Full-Pass Tasks</th><th>Avg Calls</th><th>Tokens / Cost</th><th>Avg / P50 / P95 Latency</th></tr></thead><tbody>\n";
+    buf.val = `${buf.val}${_p$35}`;
     const _bind = report.arms;
     const _bind$2 = _bind.len;
     const _bind$3 = _bind.buf;
@@ -11629,93 +11676,93 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
         const task_rate = _M0FP27whr77219evaltrace11clamp__rate(arm.task_pass_rate);
         let cost_col;
         if (arm.total_tokens > 0 || _M0FP27whr77219evaltrace18is__finite__double(arm.total_cost_usd) && arm.total_cost_usd > 0) {
-          const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, arm.total_tokens);
-          const _p$40 = " / $";
-          _string_builder$8.val = `${_string_builder$8.val}${_p$40}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace13format__fixed(arm.total_cost_usd, 4));
-          cost_col = _string_builder$8.val;
+          const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, arm.total_tokens);
+          const _p$36 = " / $";
+          _string_builder$7.val = `${_string_builder$7.val}${_p$36}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace13format__fixed(arm.total_cost_usd, 4));
+          cost_col = _string_builder$7.val;
         } else {
           cost_col = "&mdash;";
         }
-        const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p$40 = "      <tr><td><code>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$40}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace12escape__html(arm.arm));
-        const _p$41 = "</code></td><td>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$41}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, arm.passed_cases);
-        const _p$42 = "/";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$42}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, arm.total_cases);
-        const _p$43 = "</td><td><strong>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$43}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace11format__pct(rate));
-        const _p$44 = "</strong> [";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$44}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace11format__pct(ci_lo));
-        const _p$45 = ", ";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$45}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace11format__pct(ci_hi));
-        const _p$46 = "]</td><td>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$46}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, arm.full_pass_tasks);
-        const _p$47 = "/";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$47}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, arm.total_tasks);
-        const _p$48 = " (";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$48}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace11format__pct(task_rate));
-        const _p$49 = ")</td><td>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$49}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace13format__fixed(arm.avg_llm_calls, 1));
-        const _p$50 = "</td><td>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$50}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, cost_col);
-        const _p$51 = "</td><td>";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$51}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace13format__fixed(arm.avg_latency_sec, 1));
-        const _p$52 = "s / ";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$52}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace13format__fixed(arm.p50_latency_sec, 1));
-        const _p$53 = "s / ";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$53}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace13format__fixed(arm.p95_latency_sec, 1));
-        const _p$54 = "s</td></tr>\n";
-        _string_builder$8.val = `${_string_builder$8.val}${_p$54}`;
-        const _p$55 = _string_builder$8.val;
-        buf.val = `${buf.val}${_p$55}`;
+        const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$36 = "      <tr><td><code>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$36}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace12escape__html(arm.arm));
+        const _p$37 = "</code></td><td>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$37}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, arm.passed_cases);
+        const _p$38 = "/";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$38}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, arm.total_cases);
+        const _p$39 = "</td><td><strong>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$39}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace11format__pct(rate));
+        const _p$40 = "</strong> [";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$40}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace11format__pct(ci_lo));
+        const _p$41 = ", ";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$41}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace11format__pct(ci_hi));
+        const _p$42 = "]</td><td>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$42}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, arm.full_pass_tasks);
+        const _p$43 = "/";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$43}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, arm.total_tasks);
+        const _p$44 = " (";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$44}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace11format__pct(task_rate));
+        const _p$45 = ")</td><td>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$45}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace13format__fixed(arm.avg_llm_calls, 1));
+        const _p$46 = "</td><td>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$46}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, cost_col);
+        const _p$47 = "</td><td>";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$47}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace13format__fixed(arm.avg_latency_sec, 1));
+        const _p$48 = "s / ";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$48}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace13format__fixed(arm.p50_latency_sec, 1));
+        const _p$49 = "s / ";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$49}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, _M0FP27whr77219evaltrace13format__fixed(arm.p95_latency_sec, 1));
+        const _p$50 = "s</td></tr>\n";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$50}`;
+        const _p$51 = _string_builder$7.val;
+        buf.val = `${buf.val}${_p$51}`;
         _tmp = _ + 1 | 0;
         continue;
       } else {
         break;
       }
     }
-    const _p$40 = "    </tbody></table>\n";
-    buf.val = `${buf.val}${_p$40}`;
-    const _p$41 = "  </div>\n";
-    buf.val = `${buf.val}${_p$41}`;
+    const _p$36 = "    </tbody></table>\n";
+    buf.val = `${buf.val}${_p$36}`;
+    const _p$37 = "  </div>\n";
+    buf.val = `${buf.val}${_p$37}`;
   }
-  const _p$38 = "</section>\n\n";
-  buf.val = `${buf.val}${_p$38}`;
+  const _p$34 = "</section>\n\n";
+  buf.val = `${buf.val}${_p$34}`;
   sec_no = sec_no + 1 | 0;
-  const _p$39 = "<section class=\"card\">\n";
+  const _p$35 = "<section class=\"card\">\n";
+  buf.val = `${buf.val}${_p$35}`;
+  const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$36 = "  <h2>";
+  _string_builder$7.val = `${_string_builder$7.val}${_p$36}`;
+  _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, sec_no);
+  const _p$37 = ". Deterministic Failure Attribution (E1–E6)</h2>\n";
+  _string_builder$7.val = `${_string_builder$7.val}${_p$37}`;
+  const _p$38 = _string_builder$7.val;
+  buf.val = `${buf.val}${_p$38}`;
+  const _p$39 = _M0FP27whr77219evaltrace24render__svg__attribution(report.arms, report.overall_categories);
   buf.val = `${buf.val}${_p$39}`;
-  const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-  const _p$40 = "  <h2>";
-  _string_builder$8.val = `${_string_builder$8.val}${_p$40}`;
-  _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, sec_no);
-  const _p$41 = ". Deterministic Failure Attribution (E1–E6)</h2>\n";
-  _string_builder$8.val = `${_string_builder$8.val}${_p$41}`;
-  const _p$42 = _string_builder$8.val;
-  buf.val = `${buf.val}${_p$42}`;
-  const _p$43 = _M0FP27whr77219evaltrace24render__svg__attribution(report.arms, report.overall_categories);
-  buf.val = `${buf.val}${_p$43}`;
   if (report.arms.len > 0) {
-    const _p$44 = "  <div class=\"table-wrap\">\n";
-    buf.val = `${buf.val}${_p$44}`;
-    const _p$45 = "    <table class=\"data-table\"><thead><tr><th>Arm</th><th>Failed</th><th>E1 Path/Input</th><th>E2 Overfit</th><th>E3 Logic</th><th>E4 Runtime</th><th>E5 Tool/Timeout</th><th>E6 Harness</th></tr></thead><tbody>\n";
-    buf.val = `${buf.val}${_p$45}`;
+    const _p$40 = "  <div class=\"table-wrap\">\n";
+    buf.val = `${buf.val}${_p$40}`;
+    const _p$41 = "    <table class=\"data-table\"><thead><tr><th>Arm</th><th>Failed</th><th>E1 Path/Input</th><th>E2 Overfit</th><th>E3 Logic</th><th>E4 Runtime</th><th>E5 Tool/Timeout</th><th>E6 Harness</th></tr></thead><tbody>\n";
+    buf.val = `${buf.val}${_p$41}`;
     const _bind = report.arms;
     const _bind$2 = _bind.len;
     const _bind$3 = _bind.buf;
@@ -11724,139 +11771,139 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
       const _ = _tmp;
       if (_ < _bind$2) {
         const arm = _bind$3[_];
-        const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p$46 = "      <tr><td><code>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace12escape__html(arm.arm));
-        const _p$47 = "</code></td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, arm.failed_cases);
+        const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$42 = "      <tr><td><code>";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$42}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace12escape__html(arm.arm));
+        const _p$43 = "</code></td><td>";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$43}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, arm.failed_cases);
+        const _p$44 = "</td><td>";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$44}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 0));
+        const _p$45 = "</td><td>";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$45}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 1));
+        const _p$46 = "</td><td>";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$46}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 2));
+        const _p$47 = "</td><td>";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$47}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 3));
         const _p$48 = "</td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$48}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 0));
+        _string_builder$8.val = `${_string_builder$8.val}${_p$48}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 4));
         const _p$49 = "</td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$49}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 1));
-        const _p$50 = "</td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$50}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 2));
-        const _p$51 = "</td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$51}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 3));
-        const _p$52 = "</td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$52}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 4));
-        const _p$53 = "</td><td>";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$53}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 5));
-        const _p$54 = "</td></tr>\n";
-        _string_builder$9.val = `${_string_builder$9.val}${_p$54}`;
-        const _p$55 = _string_builder$9.val;
-        buf.val = `${buf.val}${_p$55}`;
+        _string_builder$8.val = `${_string_builder$8.val}${_p$49}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, _M0FP27whr77219evaltrace19category__count__of(arm.category_counts, 5));
+        const _p$50 = "</td></tr>\n";
+        _string_builder$8.val = `${_string_builder$8.val}${_p$50}`;
+        const _p$51 = _string_builder$8.val;
+        buf.val = `${buf.val}${_p$51}`;
         _tmp = _ + 1 | 0;
         continue;
       } else {
         break;
       }
     }
-    const _p$46 = "    </tbody></table>\n";
-    buf.val = `${buf.val}${_p$46}`;
-    const _p$47 = "  </div>\n";
-    buf.val = `${buf.val}${_p$47}`;
+    const _p$42 = "    </tbody></table>\n";
+    buf.val = `${buf.val}${_p$42}`;
+    const _p$43 = "  </div>\n";
+    buf.val = `${buf.val}${_p$43}`;
   }
-  const _p$44 = "</section>\n\n";
-  buf.val = `${buf.val}${_p$44}`;
+  const _p$40 = "</section>\n\n";
+  buf.val = `${buf.val}${_p$40}`;
   const _bind = report.comparison;
   if (_bind === undefined) {
   } else {
     const _Some = _bind;
     const _cmp = _Some;
     sec_no = sec_no + 1 | 0;
-    const _p$45 = "<section class=\"card\">\n";
-    buf.val = `${buf.val}${_p$45}`;
-    const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$46 = "  <h2>";
-    _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, sec_no);
-    const _p$47 = ". Pairwise Ablation Diff (<code>";
-    _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
-    _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace12escape__html(_cmp.baseline_arm));
-    const _p$48 = "</code> &rarr; <code>";
-    _string_builder$9.val = `${_string_builder$9.val}${_p$48}`;
-    _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace12escape__html(_cmp.candidate_arm));
-    const _p$49 = "</code>)</h2>\n";
-    _string_builder$9.val = `${_string_builder$9.val}${_p$49}`;
-    const _p$50 = _string_builder$9.val;
-    buf.val = `${buf.val}${_p$50}`;
+    const _p$41 = "<section class=\"card\">\n";
+    buf.val = `${buf.val}${_p$41}`;
+    const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$42 = "  <h2>";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$42}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, sec_no);
+    const _p$43 = ". Pairwise Ablation Diff (<code>";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$43}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace12escape__html(_cmp.baseline_arm));
+    const _p$44 = "</code> &rarr; <code>";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$44}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27whr77219evaltrace12escape__html(_cmp.candidate_arm));
+    const _p$45 = "</code>)</h2>\n";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$45}`;
+    const _p$46 = _string_builder$8.val;
+    buf.val = `${buf.val}${_p$46}`;
     const delta_cls = _cmp.net_case_delta > 0 ? "pill pill-good" : _cmp.net_case_delta < 0 ? "pill pill-bad" : "pill";
     const chi2_val = _M0FP27whr77219evaltrace18is__finite__double(_cmp.mcnemar_chi2_cc) && _cmp.mcnemar_chi2_cc >= 0 ? _cmp.mcnemar_chi2_cc : 0;
-    const chi2_hint = chi2_val >= 3.84 ? " (&ge; 3.84)" : "";
-    const _p$51 = "  <div class=\"stat-pills\">\n";
-    buf.val = `${buf.val}${_p$51}`;
+    const chi2_hint = chi2_val >= 6.63 ? " (p &lt; 0.01)" : chi2_val >= 3.84 ? " (p &lt; 0.05)" : " (ns)";
+    const _p$47 = "  <div class=\"stat-pills\">\n";
+    buf.val = `${buf.val}${_p$47}`;
+    const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$48 = "    <span class=\"";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$48}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, delta_cls);
+    const _p$49 = "\">Net Delta: ";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$49}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace19format__signed__int(_cmp.net_case_delta));
+    const _p$50 = " (";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$50}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace19format__signed__pct(_cmp.pass_rate_delta_pct));
+    const _p$51 = ")</span>\n";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$51}`;
+    const _p$52 = _string_builder$9.val;
+    buf.val = `${buf.val}${_p$52}`;
     const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$52 = "    <span class=\"";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$52}`;
-    _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, delta_cls);
-    const _p$53 = "\">Net Delta: ";
+    const _p$53 = "    <span class=\"pill pill-good\">Improved: ";
     _string_builder$10.val = `${_string_builder$10.val}${_p$53}`;
-    _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace19format__signed__int(_cmp.net_case_delta));
-    const _p$54 = " (";
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, _cmp.improved_tasks);
+    const _p$54 = "</span>\n";
     _string_builder$10.val = `${_string_builder$10.val}${_p$54}`;
-    _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace19format__signed__pct(_cmp.pass_rate_delta_pct));
-    const _p$55 = ")</span>\n";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$55}`;
-    const _p$56 = _string_builder$10.val;
-    buf.val = `${buf.val}${_p$56}`;
+    const _p$55 = _string_builder$10.val;
+    buf.val = `${buf.val}${_p$55}`;
     const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$57 = "    <span class=\"pill pill-good\">Improved: ";
+    const _p$56 = "    <span class=\"pill pill-bad\">Regressed: ";
+    _string_builder$11.val = `${_string_builder$11.val}${_p$56}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, _cmp.regressed_tasks);
+    const _p$57 = "</span>\n";
     _string_builder$11.val = `${_string_builder$11.val}${_p$57}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, _cmp.improved_tasks);
-    const _p$58 = "</span>\n";
-    _string_builder$11.val = `${_string_builder$11.val}${_p$58}`;
-    const _p$59 = _string_builder$11.val;
-    buf.val = `${buf.val}${_p$59}`;
+    const _p$58 = _string_builder$11.val;
+    buf.val = `${buf.val}${_p$58}`;
     const _string_builder$12 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$60 = "    <span class=\"pill pill-bad\">Regressed: ";
+    const _p$59 = "    <span class=\"pill\">Unchanged: ";
+    _string_builder$12.val = `${_string_builder$12.val}${_p$59}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, _cmp.unchanged_tasks);
+    const _p$60 = "</span>\n";
     _string_builder$12.val = `${_string_builder$12.val}${_p$60}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, _cmp.regressed_tasks);
-    const _p$61 = "</span>\n";
-    _string_builder$12.val = `${_string_builder$12.val}${_p$61}`;
-    const _p$62 = _string_builder$12.val;
-    buf.val = `${buf.val}${_p$62}`;
-    const _string_builder$13 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$63 = "    <span class=\"pill\">Unchanged: ";
-    _string_builder$13.val = `${_string_builder$13.val}${_p$63}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, _cmp.unchanged_tasks);
-    const _p$64 = "</span>\n";
-    _string_builder$13.val = `${_string_builder$13.val}${_p$64}`;
-    const _p$65 = _string_builder$13.val;
-    buf.val = `${buf.val}${_p$65}`;
+    const _p$61 = _string_builder$12.val;
+    buf.val = `${buf.val}${_p$61}`;
     if (_cmp.paired_cases > 0) {
-      const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$66 = "    <span class=\"pill\">McNemar &chi;&sup2;<sub>cc</sub> = ";
-      _string_builder$14.val = `${_string_builder$14.val}${_p$66}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0FP27whr77219evaltrace13format__fixed(chi2_val, 2));
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, chi2_hint);
-      const _p$67 = " (cand-only ";
-      _string_builder$14.val = `${_string_builder$14.val}${_p$67}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, _cmp.only_candidate_pass);
-      const _p$68 = " vs base-only ";
-      _string_builder$14.val = `${_string_builder$14.val}${_p$68}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, _cmp.only_baseline_pass);
-      const _p$69 = ")</span>\n";
-      _string_builder$14.val = `${_string_builder$14.val}${_p$69}`;
-      const _p$70 = _string_builder$14.val;
-      buf.val = `${buf.val}${_p$70}`;
+      const _string_builder$13 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$62 = "    <span class=\"pill\">McNemar &chi;&sup2;<sub>cc</sub> = ";
+      _string_builder$13.val = `${_string_builder$13.val}${_p$62}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, _M0FP27whr77219evaltrace13format__fixed(chi2_val, 2));
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, chi2_hint);
+      const _p$63 = " (cand-only ";
+      _string_builder$13.val = `${_string_builder$13.val}${_p$63}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, _cmp.only_candidate_pass);
+      const _p$64 = " vs base-only ";
+      _string_builder$13.val = `${_string_builder$13.val}${_p$64}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, _cmp.only_baseline_pass);
+      const _p$65 = ")</span>\n";
+      _string_builder$13.val = `${_string_builder$13.val}${_p$65}`;
+      const _p$66 = _string_builder$13.val;
+      buf.val = `${buf.val}${_p$66}`;
     }
-    const _p$66 = "  </div>\n";
-    buf.val = `${buf.val}${_p$66}`;
-    const _p$67 = _M0FP27whr77219evaltrace23render__svg__comparison(_cmp);
-    buf.val = `${buf.val}${_p$67}`;
+    const _p$62 = "  </div>\n";
+    buf.val = `${buf.val}${_p$62}`;
+    const _p$63 = _M0FP27whr77219evaltrace23render__svg__comparison(_cmp);
+    buf.val = `${buf.val}${_p$63}`;
     if (_cmp.task_deltas.len > 0) {
-      const _p$68 = "  <div class=\"table-wrap\">\n";
-      buf.val = `${buf.val}${_p$68}`;
-      const _p$69 = "    <table class=\"data-table\"><thead><tr><th>Task</th><th>Baseline</th><th>Candidate</th><th>Delta</th><th>Status</th></tr></thead><tbody>\n";
-      buf.val = `${buf.val}${_p$69}`;
+      const _p$64 = "  <div class=\"table-wrap\">\n";
+      buf.val = `${buf.val}${_p$64}`;
+      const _p$65 = "    <table class=\"data-table\"><thead><tr><th>Task</th><th>Baseline</th><th>Candidate</th><th>Delta</th><th>Status</th></tr></thead><tbody>\n";
+      buf.val = `${buf.val}${_p$65}`;
       const _bind$2 = _cmp.task_deltas;
       const _bind$3 = _bind$2.len;
       const _bind$4 = _bind$2.buf;
@@ -11880,74 +11927,74 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
               st_cls = "pill";
             }
           }
-          const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-          const _p$70 = "      <tr><td><code>";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$70}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0FP27whr77219evaltrace12escape__html(td.task_id));
-          const _p$71 = "</code></td><td>";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$71}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, td.baseline_pass);
-          const _p$72 = "/";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$72}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, td.total_cases);
-          const _p$73 = "</td><td>";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$73}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, td.candidate_pass);
-          const _p$74 = "/";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$74}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, td.total_cases);
-          const _p$75 = "</td><td>";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$75}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0FP27whr77219evaltrace19format__signed__int(td.delta));
-          const _p$76 = "</td><td><span class=\"";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$76}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, st_cls);
-          const _p$77 = "\">";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$77}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0MP27whr77219evaltrace11DeltaStatus7as__str(td.status));
-          const _p$78 = "</span></td></tr>\n";
-          _string_builder$14.val = `${_string_builder$14.val}${_p$78}`;
-          const _p$79 = _string_builder$14.val;
-          buf.val = `${buf.val}${_p$79}`;
+          const _string_builder$13 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p$66 = "      <tr><td><code>";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$66}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, _M0FP27whr77219evaltrace12escape__html(td.task_id));
+          const _p$67 = "</code></td><td>";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$67}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, td.baseline_pass);
+          const _p$68 = "/";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$68}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, td.total_cases);
+          const _p$69 = "</td><td>";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$69}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, td.candidate_pass);
+          const _p$70 = "/";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$70}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, td.total_cases);
+          const _p$71 = "</td><td>";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$71}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, _M0FP27whr77219evaltrace19format__signed__int(td.delta));
+          const _p$72 = "</td><td><span class=\"";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$72}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, st_cls);
+          const _p$73 = "\">";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$73}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, _M0MP27whr77219evaltrace11DeltaStatus7as__str(td.status));
+          const _p$74 = "</span></td></tr>\n";
+          _string_builder$13.val = `${_string_builder$13.val}${_p$74}`;
+          const _p$75 = _string_builder$13.val;
+          buf.val = `${buf.val}${_p$75}`;
           _tmp = _ + 1 | 0;
           continue;
         } else {
           break;
         }
       }
-      const _p$70 = "    </tbody></table>\n";
-      buf.val = `${buf.val}${_p$70}`;
-      const _p$71 = "  </div>\n";
-      buf.val = `${buf.val}${_p$71}`;
+      const _p$66 = "    </tbody></table>\n";
+      buf.val = `${buf.val}${_p$66}`;
+      const _p$67 = "  </div>\n";
+      buf.val = `${buf.val}${_p$67}`;
     }
-    const _p$68 = "</section>\n\n";
-    buf.val = `${buf.val}${_p$68}`;
+    const _p$64 = "</section>\n\n";
+    buf.val = `${buf.val}${_p$64}`;
   }
   if (report.self_repair_regressions.len > 0 || report.overfit_tasks.len > 0) {
     sec_no = sec_no + 1 | 0;
-    const _p$45 = "<section class=\"card\">\n";
-    buf.val = `${buf.val}${_p$45}`;
-    const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$46 = "  <h2>";
-    _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, sec_no);
-    const _p$47 = ". Self-Repair Regression &amp; Overfit Audit</h2>\n";
-    _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
-    const _p$48 = _string_builder$9.val;
-    buf.val = `${buf.val}${_p$48}`;
+    const _p$41 = "<section class=\"card\">\n";
+    buf.val = `${buf.val}${_p$41}`;
+    const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$42 = "  <h2>";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$42}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, sec_no);
+    const _p$43 = ". Self-Repair Regression &amp; Overfit Audit</h2>\n";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$43}`;
+    const _p$44 = _string_builder$8.val;
+    buf.val = `${buf.val}${_p$44}`;
     if (report.self_repair_regressions.len > 0) {
-      const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$49 = "  <h3>Multi-Round Self-Repair Degradations (";
-      _string_builder$10.val = `${_string_builder$10.val}${_p$49}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, report.self_repair_regressions.len);
-      const _p$50 = ")</h3>\n";
-      _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
-      const _p$51 = _string_builder$10.val;
-      buf.val = `${buf.val}${_p$51}`;
-      const _p$52 = "  <div class=\"table-wrap\">\n";
-      buf.val = `${buf.val}${_p$52}`;
-      const _p$53 = "    <table class=\"data-table\"><thead><tr><th>Arm</th><th>Task</th><th>Degradation</th><th>Chosen Round</th><th>Best-of-N Rescue</th><th>Final</th></tr></thead><tbody>\n";
-      buf.val = `${buf.val}${_p$53}`;
+      const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$45 = "  <h3>Multi-Round Self-Repair Degradations (";
+      _string_builder$9.val = `${_string_builder$9.val}${_p$45}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, report.self_repair_regressions.len);
+      const _p$46 = ")</h3>\n";
+      _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
+      const _p$47 = _string_builder$9.val;
+      buf.val = `${buf.val}${_p$47}`;
+      const _p$48 = "  <div class=\"table-wrap\">\n";
+      buf.val = `${buf.val}${_p$48}`;
+      const _p$49 = "    <table class=\"data-table\"><thead><tr><th>Arm</th><th>Task</th><th>Degradation</th><th>Chosen Round</th><th>Best-of-N Rescue</th><th>Final</th></tr></thead><tbody>\n";
+      buf.val = `${buf.val}${_p$49}`;
       const _bind$2 = report.self_repair_regressions;
       const _bind$3 = _bind$2.len;
       const _bind$4 = _bind$2.buf;
@@ -11963,70 +12010,70 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
           } else {
             const _Some = _bind$5;
             const _r = _Some;
-            const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$54 = "R";
-            _string_builder$11.val = `${_string_builder$11.val}${_p$54}`;
-            _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, _r);
-            cr = _string_builder$11.val;
+            const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$50 = "R";
+            _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, _r);
+            cr = _string_builder$10.val;
           }
           const rescue_html = ev.rescued_by_best_of_n ? "<span class=\"pill pill-good\">Rescued</span>" : "<span class=\"pill pill-bad\">Unrescued</span>";
-          const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-          const _p$54 = "      <tr><td><code>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$54}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(ev.arm));
-          const _p$55 = "</code></td><td><code>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$55}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(ev.task_id));
-          const _p$56 = "</code></td><td>R";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$56}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ev.from_round);
-          const _p$57 = "(";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$57}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ev.from_pass);
-          const _p$58 = ") &rarr; R";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$58}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ev.to_round);
-          const _p$59 = "(";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$59}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ev.to_pass);
-          const _p$60 = ")</td><td>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$60}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, cr);
-          const _p$61 = "</td><td>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$61}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, rescue_html);
-          const _p$62 = "</td><td>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$62}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ev.final_pass);
-          const _p$63 = "/";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$63}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ev.final_total);
-          const _p$64 = "</td></tr>\n";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$64}`;
-          const _p$65 = _string_builder$11.val;
-          buf.val = `${buf.val}${_p$65}`;
+          const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p$50 = "      <tr><td><code>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(ev.arm));
+          const _p$51 = "</code></td><td><code>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$51}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(ev.task_id));
+          const _p$52 = "</code></td><td>R";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$52}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ev.from_round);
+          const _p$53 = "(";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$53}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ev.from_pass);
+          const _p$54 = ") &rarr; R";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$54}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ev.to_round);
+          const _p$55 = "(";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$55}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ev.to_pass);
+          const _p$56 = ")</td><td>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$56}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, cr);
+          const _p$57 = "</td><td>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$57}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, rescue_html);
+          const _p$58 = "</td><td>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$58}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ev.final_pass);
+          const _p$59 = "/";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$59}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ev.final_total);
+          const _p$60 = "</td></tr>\n";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$60}`;
+          const _p$61 = _string_builder$10.val;
+          buf.val = `${buf.val}${_p$61}`;
           _tmp = _ + 1 | 0;
           continue;
         } else {
           break;
         }
       }
-      const _p$54 = "    </tbody></table>\n";
-      buf.val = `${buf.val}${_p$54}`;
-      const _p$55 = "  </div>\n";
-      buf.val = `${buf.val}${_p$55}`;
+      const _p$50 = "    </tbody></table>\n";
+      buf.val = `${buf.val}${_p$50}`;
+      const _p$51 = "  </div>\n";
+      buf.val = `${buf.val}${_p$51}`;
     }
     if (report.overfit_tasks.len > 0) {
-      const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$49 = "  <h3>Candidate Drops vs Baseline (";
-      _string_builder$10.val = `${_string_builder$10.val}${_p$49}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, report.overfit_tasks.len);
-      const _p$50 = ")</h3>\n";
-      _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
-      const _p$51 = _string_builder$10.val;
-      buf.val = `${buf.val}${_p$51}`;
-      const _p$52 = "  <ul class=\"diag-list\">\n";
-      buf.val = `${buf.val}${_p$52}`;
+      const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$45 = "  <h3>Candidate Drops vs Baseline (";
+      _string_builder$9.val = `${_string_builder$9.val}${_p$45}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, report.overfit_tasks.len);
+      const _p$46 = ")</h3>\n";
+      _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
+      const _p$47 = _string_builder$9.val;
+      buf.val = `${buf.val}${_p$47}`;
+      const _p$48 = "  <ul class=\"diag-list\">\n";
+      buf.val = `${buf.val}${_p$48}`;
       const _bind$2 = report.overfit_tasks;
       const _bind$3 = _bind$2.len;
       const _bind$4 = _bind$2.buf;
@@ -12035,43 +12082,43 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
         const _ = _tmp;
         if (_ < _bind$3) {
           const ov = _bind$4[_];
-          const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-          const _p$53 = "    <li><code>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$53}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(ov.task_id));
-          const _p$54 = "</code>: <code>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$54}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(ov.baseline_arm));
-          const _p$55 = "</code> ";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$55}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ov.baseline_pass);
-          const _p$56 = "/";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$56}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ov.total_cases);
-          const _p$57 = " &rarr; <code>";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$57}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(ov.candidate_arm));
-          const _p$58 = "</code> ";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$58}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ov.candidate_pass);
-          const _p$59 = "/";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$59}`;
-          _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, ov.total_cases);
-          const _p$60 = "</li>\n";
-          _string_builder$11.val = `${_string_builder$11.val}${_p$60}`;
-          const _p$61 = _string_builder$11.val;
-          buf.val = `${buf.val}${_p$61}`;
+          const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p$49 = "    <li><code>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$49}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(ov.task_id));
+          const _p$50 = "</code>: <code>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(ov.baseline_arm));
+          const _p$51 = "</code> ";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$51}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ov.baseline_pass);
+          const _p$52 = "/";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$52}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ov.total_cases);
+          const _p$53 = " &rarr; <code>";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$53}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(ov.candidate_arm));
+          const _p$54 = "</code> ";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$54}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ov.candidate_pass);
+          const _p$55 = "/";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$55}`;
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, ov.total_cases);
+          const _p$56 = "</li>\n";
+          _string_builder$10.val = `${_string_builder$10.val}${_p$56}`;
+          const _p$57 = _string_builder$10.val;
+          buf.val = `${buf.val}${_p$57}`;
           _tmp = _ + 1 | 0;
           continue;
         } else {
           break;
         }
       }
-      const _p$53 = "  </ul>\n";
-      buf.val = `${buf.val}${_p$53}`;
+      const _p$49 = "  </ul>\n";
+      buf.val = `${buf.val}${_p$49}`;
     }
-    const _p$49 = "</section>\n\n";
-    buf.val = `${buf.val}${_p$49}`;
+    const _p$45 = "</section>\n\n";
+    buf.val = `${buf.val}${_p$45}`;
   }
   let total_samples = 0;
   let total_omitted = 0;
@@ -12094,39 +12141,39 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
     }
   }
   sec_no = sec_no + 1 | 0;
-  const _p$45 = "<section class=\"card\">\n";
-  buf.val = `${buf.val}${_p$45}`;
-  const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-  const _p$46 = "  <h2>";
-  _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
-  _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, sec_no);
-  const _p$47 = ". Failure Triage Samples</h2>\n";
-  _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
-  const _p$48 = _string_builder$9.val;
-  buf.val = `${buf.val}${_p$48}`;
+  const _p$41 = "<section class=\"card\">\n";
+  buf.val = `${buf.val}${_p$41}`;
+  const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$42 = "  <h2>";
+  _string_builder$8.val = `${_string_builder$8.val}${_p$42}`;
+  _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, sec_no);
+  const _p$43 = ". Failure Triage Samples</h2>\n";
+  _string_builder$8.val = `${_string_builder$8.val}${_p$43}`;
+  const _p$44 = _string_builder$8.val;
+  buf.val = `${buf.val}${_p$44}`;
   if (total_omitted > 0) {
-    const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$49 = "  <div class=\"notice-banner\">Showing ";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$49}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, total_samples);
-    const _p$50 = " representative failure sample(s); ";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, total_omitted);
-    const _p$51 = " additional failure(s) were omitted by <code>max_samples_per_arm</code>. Pass <code>--max-samples</code> to adjust.</div>\n";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$51}`;
-    const _p$52 = _string_builder$10.val;
-    buf.val = `${buf.val}${_p$52}`;
+    const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$45 = "  <div class=\"notice-banner\">Showing ";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$45}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, total_samples);
+    const _p$46 = " representative failure sample(s); ";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, total_omitted);
+    const _p$47 = " additional failure(s) were omitted by <code>max_samples_per_arm</code>. Pass <code>--max-samples</code> to adjust.</div>\n";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
+    const _p$48 = _string_builder$9.val;
+    buf.val = `${buf.val}${_p$48}`;
   }
   if (total_samples === 0) {
-    const _p$49 = "  <div class=\"empty-state\">No failure samples captured.</div>\n";
-    buf.val = `${buf.val}${_p$49}`;
+    const _p$45 = "  <div class=\"empty-state\">No failure samples captured.</div>\n";
+    buf.val = `${buf.val}${_p$45}`;
   } else {
-    const _p$49 = "  <div class=\"filter-bar no-print\">\n";
-    buf.val = `${buf.val}${_p$49}`;
-    const _p$50 = "    <label>Arm <select id=\"filter-arm\">\n";
-    buf.val = `${buf.val}${_p$50}`;
-    const _p$51 = "      <option value=\"\">All arms</option>\n";
-    buf.val = `${buf.val}${_p$51}`;
+    const _p$45 = "  <div class=\"filter-bar no-print\">\n";
+    buf.val = `${buf.val}${_p$45}`;
+    const _p$46 = "    <label>Arm <select id=\"filter-arm\">\n";
+    buf.val = `${buf.val}${_p$46}`;
+    const _p$47 = "      <option value=\"\">All arms</option>\n";
+    buf.val = `${buf.val}${_p$47}`;
     const _bind$5 = report.arms;
     const _bind$6 = _bind$5.len;
     const _bind$7 = _bind$5.buf;
@@ -12137,17 +12184,17 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
         const arm = _bind$7[_];
         if (arm.samples.len > 0) {
           const a_esc = _M0FP27whr77219evaltrace12escape__html(arm.arm);
-          const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-          const _p$52 = "      <option value=\"";
-          _string_builder$10.val = `${_string_builder$10.val}${_p$52}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, a_esc);
-          const _p$53 = "\">";
-          _string_builder$10.val = `${_string_builder$10.val}${_p$53}`;
-          _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, a_esc);
-          const _p$54 = "</option>\n";
-          _string_builder$10.val = `${_string_builder$10.val}${_p$54}`;
-          const _p$55 = _string_builder$10.val;
-          buf.val = `${buf.val}${_p$55}`;
+          const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p$48 = "      <option value=\"";
+          _string_builder$9.val = `${_string_builder$9.val}${_p$48}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, a_esc);
+          const _p$49 = "\">";
+          _string_builder$9.val = `${_string_builder$9.val}${_p$49}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, a_esc);
+          const _p$50 = "</option>\n";
+          _string_builder$9.val = `${_string_builder$9.val}${_p$50}`;
+          const _p$51 = _string_builder$9.val;
+          buf.val = `${buf.val}${_p$51}`;
         }
         _tmp$2 = _ + 1 | 0;
         continue;
@@ -12155,12 +12202,12 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
         break;
       }
     }
-    const _p$52 = "    </select></label>\n";
-    buf.val = `${buf.val}${_p$52}`;
-    const _p$53 = "    <label>Category <select id=\"filter-cat\">\n";
-    buf.val = `${buf.val}${_p$53}`;
-    const _p$54 = "      <option value=\"\">All categories</option>\n";
-    buf.val = `${buf.val}${_p$54}`;
+    const _p$48 = "    </select></label>\n";
+    buf.val = `${buf.val}${_p$48}`;
+    const _p$49 = "    <label>Category <select id=\"filter-cat\">\n";
+    buf.val = `${buf.val}${_p$49}`;
+    const _p$50 = "      <option value=\"\">All categories</option>\n";
+    buf.val = `${buf.val}${_p$50}`;
     const _bind$8 = _M0MP27whr77219evaltrace15FailureCategory3all();
     const _bind$9 = _bind$8.len;
     const _bind$10 = _bind$8.buf;
@@ -12170,44 +12217,44 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
       if (_ < _bind$9) {
         const cat = _bind$10[_];
         const code = _M0MP27whr77219evaltrace15FailureCategory4code(cat);
-        const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p$55 = "      <option value=\"";
-        _string_builder$10.val = `${_string_builder$10.val}${_p$55}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, code);
-        const _p$56 = "\">";
-        _string_builder$10.val = `${_string_builder$10.val}${_p$56}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace21category__short__name(cat));
-        const _p$57 = "</option>\n";
-        _string_builder$10.val = `${_string_builder$10.val}${_p$57}`;
-        const _p$58 = _string_builder$10.val;
-        buf.val = `${buf.val}${_p$58}`;
+        const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$51 = "      <option value=\"";
+        _string_builder$9.val = `${_string_builder$9.val}${_p$51}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, code);
+        const _p$52 = "\">";
+        _string_builder$9.val = `${_string_builder$9.val}${_p$52}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace21category__short__name(cat));
+        const _p$53 = "</option>\n";
+        _string_builder$9.val = `${_string_builder$9.val}${_p$53}`;
+        const _p$54 = _string_builder$9.val;
+        buf.val = `${buf.val}${_p$54}`;
         _tmp$3 = _ + 1 | 0;
         continue;
       } else {
         break;
       }
     }
-    const _p$55 = "    </select></label>\n";
-    buf.val = `${buf.val}${_p$55}`;
-    const _p$56 = "    <label class=\"grow\">Search <input id=\"filter-q\" type=\"search\" placeholder=\"Filter by task, case, rule, or excerpt...\"/></label>\n";
+    const _p$51 = "    </select></label>\n";
+    buf.val = `${buf.val}${_p$51}`;
+    const _p$52 = "    <label class=\"grow\">Search <input id=\"filter-q\" type=\"search\" placeholder=\"Filter by task, case, rule, or excerpt...\"/></label>\n";
+    buf.val = `${buf.val}${_p$52}`;
+    const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$53 = "    <span id=\"sample-counter\" class=\"counter\" aria-live=\"polite\">Showing ";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$53}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, total_samples);
+    const _p$54 = " / ";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$54}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, total_samples);
+    const _p$55 = "</span>\n";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$55}`;
+    const _p$56 = _string_builder$9.val;
     buf.val = `${buf.val}${_p$56}`;
-    const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$57 = "    <span id=\"sample-counter\" class=\"counter\" aria-live=\"polite\">Showing ";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$57}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, total_samples);
-    const _p$58 = " / ";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$58}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, total_samples);
-    const _p$59 = "</span>\n";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$59}`;
-    const _p$60 = _string_builder$10.val;
-    buf.val = `${buf.val}${_p$60}`;
-    const _p$61 = "  </div>\n";
-    buf.val = `${buf.val}${_p$61}`;
-    const _p$62 = "  <div class=\"table-wrap\">\n";
-    buf.val = `${buf.val}${_p$62}`;
-    const _p$63 = "    <table class=\"data-table\" id=\"samples-table\"><thead><tr><th>Line</th><th>Arm</th><th>Task / Case</th><th>Category</th><th>Matched Rule</th><th>Excerpt</th><th class=\"no-print\">Actions</th></tr></thead><tbody>\n";
-    buf.val = `${buf.val}${_p$63}`;
+    const _p$57 = "  </div>\n";
+    buf.val = `${buf.val}${_p$57}`;
+    const _p$58 = "  <div class=\"table-wrap\">\n";
+    buf.val = `${buf.val}${_p$58}`;
+    const _p$59 = "    <table class=\"data-table\" id=\"samples-table\"><thead><tr><th>Line</th><th>Arm</th><th>Task / Case</th><th>Category</th><th>Matched Rule</th><th>Excerpt</th><th class=\"no-print\">Actions</th></tr></thead><tbody>\n";
+    buf.val = `${buf.val}${_p$59}`;
     const _bind$11 = report.arms;
     const _bind$12 = _bind$11.len;
     const _bind$13 = _bind$11.buf;
@@ -12224,109 +12271,109 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
           const _$2 = _tmp$5;
           if (_$2 < _bind$15) {
             const s = _bind$16[_$2];
-            const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, s.arm);
+            const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, s.arm);
+            const _p$60 = " ";
+            _string_builder$10.val = `${_string_builder$10.val}${_p$60}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, s.task_id);
+            const _p$61 = " ";
+            _string_builder$10.val = `${_string_builder$10.val}${_p$61}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, s.case_id);
+            const _p$62 = " ";
+            _string_builder$10.val = `${_string_builder$10.val}${_p$62}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0MP27whr77219evaltrace15FailureCategory4code(s.category));
+            const _p$63 = " ";
+            _string_builder$10.val = `${_string_builder$10.val}${_p$63}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, s.matched_rule);
             const _p$64 = " ";
-            _string_builder$11.val = `${_string_builder$11.val}${_p$64}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, s.task_id);
-            const _p$65 = " ";
-            _string_builder$11.val = `${_string_builder$11.val}${_p$65}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, s.case_id);
-            const _p$66 = " ";
-            _string_builder$11.val = `${_string_builder$11.val}${_p$66}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0MP27whr77219evaltrace15FailureCategory4code(s.category));
-            const _p$67 = " ";
-            _string_builder$11.val = `${_string_builder$11.val}${_p$67}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, s.matched_rule);
-            const _p$68 = " ";
-            _string_builder$11.val = `${_string_builder$11.val}${_p$68}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, s.excerpt);
-            const search_raw = _M0FP27whr77219evaltrace12ascii__lower(_string_builder$11.val);
+            _string_builder$10.val = `${_string_builder$10.val}${_p$64}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, s.excerpt);
+            const search_raw = _M0FP27whr77219evaltrace12ascii__lower(_string_builder$10.val);
             const copy_json = _M0FP27whr77219evaltrace12escape__html(_M0FP27whr77219evaltrace22sample__to__copy__json(s));
             const rule_json = _M0FP27whr77219evaltrace12escape__html(_M0FP27whr77219evaltrace31sample__to__rule__snippet__json(s));
             const cat_code = _M0MP27whr77219evaltrace15FailureCategory4code(s.category);
             const color = _M0FP27whr77219evaltrace15category__color(s.category);
+            const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$65 = "      <tr data-arm=\"";
+            _string_builder$11.val = `${_string_builder$11.val}${_p$65}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(s.arm));
+            const _p$66 = "\" data-category=\"";
+            _string_builder$11.val = `${_string_builder$11.val}${_p$66}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, cat_code);
+            const _p$67 = "\" data-search=\"";
+            _string_builder$11.val = `${_string_builder$11.val}${_p$67}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(search_raw));
+            const _p$68 = "\">";
+            _string_builder$11.val = `${_string_builder$11.val}${_p$68}`;
+            const _p$69 = _string_builder$11.val;
+            buf.val = `${buf.val}${_p$69}`;
             const _string_builder$12 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$69 = "      <tr data-arm=\"";
-            _string_builder$12.val = `${_string_builder$12.val}${_p$69}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$12, _M0FP27whr77219evaltrace12escape__html(s.arm));
-            const _p$70 = "\" data-category=\"";
+            const _p$70 = "<td>L";
             _string_builder$12.val = `${_string_builder$12.val}${_p$70}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$12, cat_code);
-            const _p$71 = "\" data-search=\"";
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, s.line);
+            const _p$71 = "</td>";
             _string_builder$12.val = `${_string_builder$12.val}${_p$71}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$12, _M0FP27whr77219evaltrace12escape__html(search_raw));
-            const _p$72 = "\">";
-            _string_builder$12.val = `${_string_builder$12.val}${_p$72}`;
-            const _p$73 = _string_builder$12.val;
-            buf.val = `${buf.val}${_p$73}`;
+            const _p$72 = _string_builder$12.val;
+            buf.val = `${buf.val}${_p$72}`;
             const _string_builder$13 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$74 = "<td>L";
+            const _p$73 = "<td><code>";
+            _string_builder$13.val = `${_string_builder$13.val}${_p$73}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, _M0FP27whr77219evaltrace12escape__html(s.arm));
+            const _p$74 = "</code></td>";
             _string_builder$13.val = `${_string_builder$13.val}${_p$74}`;
-            _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, s.line);
-            const _p$75 = "</td>";
-            _string_builder$13.val = `${_string_builder$13.val}${_p$75}`;
-            const _p$76 = _string_builder$13.val;
-            buf.val = `${buf.val}${_p$76}`;
+            const _p$75 = _string_builder$13.val;
+            buf.val = `${buf.val}${_p$75}`;
             const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$77 = "<td><code>";
+            const _p$76 = "<td><code>";
+            _string_builder$14.val = `${_string_builder$14.val}${_p$76}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0FP27whr77219evaltrace12escape__html(s.task_id));
+            const _p$77 = "</code><br/><span class=\"muted\">";
             _string_builder$14.val = `${_string_builder$14.val}${_p$77}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0FP27whr77219evaltrace12escape__html(s.arm));
-            const _p$78 = "</code></td>";
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _M0FP27whr77219evaltrace12escape__html(s.case_id));
+            const _p$78 = "</span></td>";
             _string_builder$14.val = `${_string_builder$14.val}${_p$78}`;
             const _p$79 = _string_builder$14.val;
             buf.val = `${buf.val}${_p$79}`;
             const _string_builder$15 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$80 = "<td><code>";
+            const _p$80 = "<td><span class=\"cat-badge\" style=\"background:";
             _string_builder$15.val = `${_string_builder$15.val}${_p$80}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$15, _M0FP27whr77219evaltrace12escape__html(s.task_id));
-            const _p$81 = "</code><br/><span class=\"muted\">";
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$15, color);
+            const _p$81 = "\">";
             _string_builder$15.val = `${_string_builder$15.val}${_p$81}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$15, _M0FP27whr77219evaltrace12escape__html(s.case_id));
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$15, cat_code);
             const _p$82 = "</span></td>";
             _string_builder$15.val = `${_string_builder$15.val}${_p$82}`;
             const _p$83 = _string_builder$15.val;
             buf.val = `${buf.val}${_p$83}`;
             const _string_builder$16 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$84 = "<td><span class=\"cat-badge\" style=\"background:";
+            const _p$84 = "<td><code>";
             _string_builder$16.val = `${_string_builder$16.val}${_p$84}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$16, color);
-            const _p$85 = "\">";
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$16, _M0FP27whr77219evaltrace12escape__html(s.matched_rule));
+            const _p$85 = "</code></td>";
             _string_builder$16.val = `${_string_builder$16.val}${_p$85}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$16, cat_code);
-            const _p$86 = "</span></td>";
-            _string_builder$16.val = `${_string_builder$16.val}${_p$86}`;
-            const _p$87 = _string_builder$16.val;
-            buf.val = `${buf.val}${_p$87}`;
+            const _p$86 = _string_builder$16.val;
+            buf.val = `${buf.val}${_p$86}`;
             const _string_builder$17 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$88 = "<td><code>";
+            const _p$87 = "<td class=\"excerpt-cell\">";
+            _string_builder$17.val = `${_string_builder$17.val}${_p$87}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$17, _M0FP27whr77219evaltrace12escape__html(s.excerpt));
+            const _p$88 = "</td>";
             _string_builder$17.val = `${_string_builder$17.val}${_p$88}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$17, _M0FP27whr77219evaltrace12escape__html(s.matched_rule));
-            const _p$89 = "</code></td>";
-            _string_builder$17.val = `${_string_builder$17.val}${_p$89}`;
-            const _p$90 = _string_builder$17.val;
-            buf.val = `${buf.val}${_p$90}`;
+            const _p$89 = _string_builder$17.val;
+            buf.val = `${buf.val}${_p$89}`;
             const _string_builder$18 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$91 = "<td class=\"excerpt-cell\">";
+            const _p$90 = "<td class=\"no-print actions-cell\"><button type=\"button\" class=\"btn-sm copy-btn\" data-label=\"Copy\" data-copy=\"";
+            _string_builder$18.val = `${_string_builder$18.val}${_p$90}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$18, copy_json);
+            const _p$91 = "\" title=\"Copy failure sample JSON\" aria-label=\"Copy failure sample JSON\">Copy</button> <button type=\"button\" class=\"btn-sm copy-btn\" data-action=\"add-rule\" data-label=\"+Rule\" data-copy=\"";
             _string_builder$18.val = `${_string_builder$18.val}${_p$91}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$18, _M0FP27whr77219evaltrace12escape__html(s.excerpt));
-            const _p$92 = "</td>";
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$18, rule_json);
+            const _p$92 = "\" title=\"Copy or inject custom --rules JSON snippet\" aria-label=\"Copy or inject custom rules JSON snippet\">+Rule</button></td>";
             _string_builder$18.val = `${_string_builder$18.val}${_p$92}`;
             const _p$93 = _string_builder$18.val;
             buf.val = `${buf.val}${_p$93}`;
-            const _string_builder$19 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-            const _p$94 = "<td class=\"no-print actions-cell\"><button type=\"button\" class=\"btn-sm copy-btn\" data-label=\"Copy\" data-copy=\"";
-            _string_builder$19.val = `${_string_builder$19.val}${_p$94}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$19, copy_json);
-            const _p$95 = "\" title=\"Copy failure sample JSON\" aria-label=\"Copy failure sample JSON\">Copy</button> <button type=\"button\" class=\"btn-sm copy-btn\" data-label=\"+Rule\" data-copy=\"";
-            _string_builder$19.val = `${_string_builder$19.val}${_p$95}`;
-            _M0MPB13StringBuilder13write__objectGsE(_string_builder$19, rule_json);
-            const _p$96 = "\" title=\"Copy custom --rules JSON snippet\" aria-label=\"Copy custom rules JSON snippet\">+Rule</button></td>";
-            _string_builder$19.val = `${_string_builder$19.val}${_p$96}`;
-            const _p$97 = _string_builder$19.val;
-            buf.val = `${buf.val}${_p$97}`;
-            const _p$98 = "</tr>\n";
-            buf.val = `${buf.val}${_p$98}`;
+            const _p$94 = "</tr>\n";
+            buf.val = `${buf.val}${_p$94}`;
             _tmp$5 = _$2 + 1 | 0;
             continue;
           } else {
@@ -12339,30 +12386,30 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
         break;
       }
     }
-    const _p$64 = "    </tbody></table>\n";
-    buf.val = `${buf.val}${_p$64}`;
-    const _p$65 = "  </div>\n";
-    buf.val = `${buf.val}${_p$65}`;
+    const _p$60 = "    </tbody></table>\n";
+    buf.val = `${buf.val}${_p$60}`;
+    const _p$61 = "  </div>\n";
+    buf.val = `${buf.val}${_p$61}`;
   }
-  const _p$49 = "</section>\n\n";
-  buf.val = `${buf.val}${_p$49}`;
+  const _p$45 = "</section>\n\n";
+  buf.val = `${buf.val}${_p$45}`;
   if (report.diagnostics.len > 0) {
     sec_no = sec_no + 1 | 0;
-    const _p$50 = "<section class=\"card card-warn\">\n";
+    const _p$46 = "<section class=\"card card-warn\">\n";
+    buf.val = `${buf.val}${_p$46}`;
+    const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$47 = "  <h2>";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, sec_no);
+    const _p$48 = ". Parse Diagnostics (";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$48}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, report.diagnostics.len);
+    const _p$49 = ")</h2>\n";
+    _string_builder$9.val = `${_string_builder$9.val}${_p$49}`;
+    const _p$50 = _string_builder$9.val;
     buf.val = `${buf.val}${_p$50}`;
-    const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$51 = "  <h2>";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$51}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, sec_no);
-    const _p$52 = ". Parse Diagnostics (";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$52}`;
-    _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, report.diagnostics.len);
-    const _p$53 = ")</h2>\n";
-    _string_builder$10.val = `${_string_builder$10.val}${_p$53}`;
-    const _p$54 = _string_builder$10.val;
-    buf.val = `${buf.val}${_p$54}`;
-    const _p$55 = "  <ul class=\"diag-list\">\n";
-    buf.val = `${buf.val}${_p$55}`;
+    const _p$51 = "  <ul class=\"diag-list\">\n";
+    buf.val = `${buf.val}${_p$51}`;
     const _bind$5 = report.diagnostics;
     const _bind$6 = _bind$5.len;
     const _bind$7 = _bind$5.buf;
@@ -12371,39 +12418,39 @@ function _M0FP27whr77219evaltrace18render__html__body(report, verdict, effective
       const _ = _tmp$2;
       if (_ < _bind$6) {
         const d = _bind$7[_];
-        const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p$56 = "    <li><strong>Line ";
-        _string_builder$11.val = `${_string_builder$11.val}${_p$56}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, d.line);
-        const _p$57 = "</strong>: ";
-        _string_builder$11.val = `${_string_builder$11.val}${_p$57}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(d.message));
-        const _p$58 = " &mdash; <code>";
-        _string_builder$11.val = `${_string_builder$11.val}${_p$58}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _M0FP27whr77219evaltrace12escape__html(d.raw_excerpt));
-        const _p$59 = "</code></li>\n";
-        _string_builder$11.val = `${_string_builder$11.val}${_p$59}`;
-        const _p$60 = _string_builder$11.val;
-        buf.val = `${buf.val}${_p$60}`;
+        const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$52 = "    <li><strong>Line ";
+        _string_builder$10.val = `${_string_builder$10.val}${_p$52}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, d.line);
+        const _p$53 = "</strong>: ";
+        _string_builder$10.val = `${_string_builder$10.val}${_p$53}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(d.message));
+        const _p$54 = " &mdash; <code>";
+        _string_builder$10.val = `${_string_builder$10.val}${_p$54}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html(d.raw_excerpt));
+        const _p$55 = "</code></li>\n";
+        _string_builder$10.val = `${_string_builder$10.val}${_p$55}`;
+        const _p$56 = _string_builder$10.val;
+        buf.val = `${buf.val}${_p$56}`;
         _tmp$2 = _ + 1 | 0;
         continue;
       } else {
         break;
       }
     }
-    const _p$56 = "  </ul>\n";
-    buf.val = `${buf.val}${_p$56}`;
-    const _p$57 = "</section>\n\n";
-    buf.val = `${buf.val}${_p$57}`;
+    const _p$52 = "  </ul>\n";
+    buf.val = `${buf.val}${_p$52}`;
+    const _p$53 = "</section>\n\n";
+    buf.val = `${buf.val}${_p$53}`;
   }
-  const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-  const _p$50 = "<footer class=\"footer\">Generated offline by <strong>evaltrace v";
-  _string_builder$10.val = `${_string_builder$10.val}${_p$50}`;
-  _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _M0FP27whr77219evaltrace12escape__html("0.1.0"));
-  const _p$51 = "</strong> (pure MoonBit, zero external dependencies).</footer>\n";
-  _string_builder$10.val = `${_string_builder$10.val}${_p$51}`;
-  const _p$52 = _string_builder$10.val;
-  buf.val = `${buf.val}${_p$52}`;
+  const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$46 = "<footer class=\"footer\">Generated offline by <strong>evaltrace v";
+  _string_builder$9.val = `${_string_builder$9.val}${_p$46}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$9, _M0FP27whr77219evaltrace12escape__html("0.2.0"));
+  const _p$47 = "</strong> (pure MoonBit, zero external dependencies).</footer>\n";
+  _string_builder$9.val = `${_string_builder$9.val}${_p$47}`;
+  const _p$48 = _string_builder$9.val;
+  buf.val = `${buf.val}${_p$48}`;
   return buf.val;
 }
 function _M0FP27whr77219evaltrace20render__html_2einner(report, verdict, title) {
@@ -12431,7 +12478,7 @@ function _M0FP27whr77219evaltrace20render__html_2einner(report, verdict, title) 
   buf.val = `${buf.val}${_p$6}`;
   const _p$7 = "  <style>\n";
   buf.val = `${buf.val}${_p$7}`;
-  const _p$8 = ":root {\n  --bg: #f8fafc;\n  --surface: #ffffff;\n  --surface-alt: #f1f5f9;\n  --text: #0f172a;\n  --muted: #475569;\n  --border: #e2e8f0;\n  --accent: #2563eb;\n  --good-bg: #dcfce7;\n  --good-fg: #166534;\n  --bad-bg: #fee2e2;\n  --bad-fg: #991b1b;\n  --warn-bg: #fef3c7;\n  --warn-fg: #92400e;\n  --track: #e2e8f0;\n  --grid: #cbd5e1;\n  --whisker: #0f172a;\n}\n@media screen and (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {\n    --bg: #0b1120;\n    --surface: #111827;\n    --surface-alt: #1e293b;\n    --text: #f1f5f9;\n    --muted: #94a3b8;\n    --border: #334155;\n    --accent: #60a5fa;\n    --good-bg: #052e16;\n    --good-fg: #86efac;\n    --bad-bg: #450a0a;\n    --bad-fg: #fca5a5;\n    --warn-bg: #451a03;\n    --warn-fg: #fcd34d;\n    --track: #1e293b;\n    --grid: #334155;\n    --whisker: #e2e8f0;\n  }\n}\n[data-theme=\"dark\"] {\n  --bg: #0b1120;\n  --surface: #111827;\n  --surface-alt: #1e293b;\n  --text: #f1f5f9;\n  --muted: #94a3b8;\n  --border: #334155;\n  --accent: #60a5fa;\n  --good-bg: #052e16;\n  --good-fg: #86efac;\n  --bad-bg: #450a0a;\n  --bad-fg: #fca5a5;\n  --warn-bg: #451a03;\n  --warn-fg: #fcd34d;\n  --track: #1e293b;\n  --grid: #334155;\n  --whisker: #e2e8f0;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  padding: 24px 16px 48px;\n  background: var(--bg);\n  color: var(--text);\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n  line-height: 1.5;\n}\n.container { max-width: 1120px; margin: 0 auto; }\ncode {\n  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n  font-size: 0.9em;\n  background: var(--surface-alt);\n  padding: 1px 5px;\n  border-radius: 4px;\n}\n.topbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n  margin-bottom: 20px;\n}\n.topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n.topbar h1 { margin: 0; font-size: 1.5rem; }\n.brand-pill {\n  background: var(--accent);\n  color: #ffffff;\n  font-size: 0.78rem;\n  font-weight: 700;\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.btn, .btn-sm {\n  background: var(--surface);\n  color: var(--text);\n  border: 1px solid var(--border);\n  border-radius: 6px;\n  cursor: pointer;\n  font-size: 0.85rem;\n  padding: 6px 12px;\n}\n.btn-sm { font-size: 0.76rem; padding: 3px 8px; }\n.btn:hover, .btn-sm:hover { border-color: var(--accent); color: var(--accent); }\n.gate-banner {\n  border-radius: 10px;\n  padding: 14px 18px;\n  margin-bottom: 18px;\n  border: 1px solid var(--border);\n}\n.gate-pass { background: var(--good-bg); color: var(--good-fg); border-color: #22c55e; }\n.gate-fail { background: var(--bad-bg); color: var(--bad-fg); border-color: #ef4444; }\n.gate-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n.gate-badge { font-weight: 800; letter-spacing: 0.04em; font-size: 0.95rem; }\n.gate-meta { font-size: 0.9rem; }\n.gate-note { margin: 8px 0 0; font-size: 0.9rem; }\n.kpi-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));\n  gap: 12px;\n  margin-bottom: 20px;\n}\n.kpi-card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  padding: 14px 16px;\n}\n.kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }\n.kpi-value { font-size: 1.65rem; font-weight: 700; margin: 4px 0; }\n.kpi-sub { font-size: 0.82rem; color: var(--muted); }\n.text-danger { color: #dc2626; }\n.card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  padding: 18px 20px;\n  margin-bottom: 18px;\n}\n.card-warn { border-color: #f59e0b; }\n.card h2 { margin: 0 0 14px; font-size: 1.15rem; }\n.card h3 { margin: 16px 0 10px; font-size: 0.98rem; color: var(--muted); }\n.chart-svg { width: 100%; height: auto; display: block; margin-bottom: 14px; }\n.grid-line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 3 3; }\n.zero-axis { stroke: var(--whisker); stroke-width: 1.5; }\n.axis-label { fill: var(--muted); font-size: 11px; }\n.row-label { fill: var(--text); font-size: 12px; font-weight: 600; }\n.val-label { fill: var(--text); font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }\n.bar-track { fill: var(--track); }\n.ci-whisker { stroke: var(--whisker); stroke-width: 1.8; }\n.ci-dot { fill: var(--surface); stroke: var(--whisker); stroke-width: 1.8; }\n.zero-fail-bar { fill: var(--good-bg); stroke: #22c55e; stroke-width: 1; }\n.zero-fail-text { fill: var(--good-fg); font-size: 11.5px; font-weight: 600; }\n.seg-label { fill: #ffffff; font-size: 11px; font-weight: 700; }\n.legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 0.82rem; color: var(--muted); }\n.legend-item { display: inline-flex; align-items: center; gap: 5px; }\n.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }\n.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }\n.pill {\n  display: inline-block;\n  padding: 3px 9px;\n  border-radius: 999px;\n  font-size: 0.8rem;\n  font-weight: 600;\n  background: var(--surface-alt);\n  color: var(--text);\n}\n.pill-good { background: var(--good-bg); color: var(--good-fg); }\n.pill-bad { background: var(--bad-bg); color: var(--bad-fg); }\n.cat-badge {\n  display: inline-block;\n  color: #ffffff;\n  font-size: 0.72rem;\n  font-weight: 700;\n  padding: 2px 7px;\n  border-radius: 4px;\n  white-space: nowrap;\n}\n.table-wrap { overflow-x: auto; }\n.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }\n.data-table th, .data-table td {\n  text-align: left;\n  padding: 8px 10px;\n  border-bottom: 1px solid var(--border);\n  vertical-align: top;\n}\n.data-table th { background: var(--surface-alt); font-weight: 600; white-space: nowrap; }\n.excerpt-cell { max-width: 340px; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }\n.actions-cell { white-space: nowrap; }\n.muted { color: var(--muted); font-size: 0.82rem; }\n.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }\n.filter-bar label { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--muted); }\n.filter-bar label.grow { flex: 1 1 220px; }\n.filter-bar select, .filter-bar input {\n  background: var(--surface);\n  color: var(--text);\n  border: 1px solid var(--border);\n  border-radius: 6px;\n  padding: 5px 8px;\n  font-size: 0.84rem;\n}\n.filter-bar input { width: 100%; }\n.counter { font-size: 0.82rem; color: var(--muted); margin-left: auto; }\n.notice-banner {\n  background: var(--warn-bg);\n  color: var(--warn-fg);\n  border-radius: 8px;\n  padding: 10px 14px;\n  margin-bottom: 12px;\n  font-size: 0.86rem;\n}\n.hint-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 8px; }\n.empty-state { padding: 18px; text-align: center; color: var(--muted); background: var(--surface-alt); border-radius: 8px; }\n.diag-list { margin: 8px 0 0; padding-left: 20px; font-size: 0.88rem; }\n.diag-list li { margin-bottom: 4px; }\n.footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 24px; }\n@media print {\n  :root, :root[data-theme=\"dark\"], :root:not([data-theme=\"light\"]) {\n    --bg: #ffffff;\n    --surface: #ffffff;\n    --surface-alt: #f8fafc;\n    --text: #0f172a;\n    --muted: #475569;\n    --border: #cbd5e1;\n    --accent: #2563eb;\n    --good-bg: #dcfce7;\n    --good-fg: #166534;\n    --bad-bg: #fee2e2;\n    --bad-fg: #991b1b;\n    --warn-bg: #fef3c7;\n    --warn-fg: #92400e;\n    --track: #e2e8f0;\n    --grid: #cbd5e1;\n    --whisker: #0f172a;\n  }\n  body { padding: 0; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n  .no-print { display: none !important; }\n  .kpi-card, .gate-banner, .chart-svg, tr { break-inside: avoid; }\n}";
+  const _p$8 = ":root {\n  --bg: #f8fafc;\n  --surface: #ffffff;\n  --surface-alt: #f1f5f9;\n  --text: #0f172a;\n  --muted: #475569;\n  --border: #e2e8f0;\n  --accent: #2563eb;\n  --good-bg: #dcfce7;\n  --good-fg: #166534;\n  --bad-bg: #fee2e2;\n  --bad-fg: #991b1b;\n  --warn-bg: #fef3c7;\n  --warn-fg: #92400e;\n  --track: #e2e8f0;\n  --grid: #cbd5e1;\n  --whisker: #0f172a;\n}\n@media screen and (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {\n    --bg: #0b1120;\n    --surface: #111827;\n    --surface-alt: #1e293b;\n    --text: #f1f5f9;\n    --muted: #94a3b8;\n    --border: #334155;\n    --accent: #60a5fa;\n    --good-bg: #052e16;\n    --good-fg: #86efac;\n    --bad-bg: #450a0a;\n    --bad-fg: #fca5a5;\n    --warn-bg: #451a03;\n    --warn-fg: #fcd34d;\n    --track: #1e293b;\n    --grid: #334155;\n    --whisker: #e2e8f0;\n  }\n}\n[data-theme=\"dark\"] {\n  --bg: #0b1120;\n  --surface: #111827;\n  --surface-alt: #1e293b;\n  --text: #f1f5f9;\n  --muted: #94a3b8;\n  --border: #334155;\n  --accent: #60a5fa;\n  --good-bg: #052e16;\n  --good-fg: #86efac;\n  --bad-bg: #450a0a;\n  --bad-fg: #fca5a5;\n  --warn-bg: #451a03;\n  --warn-fg: #fcd34d;\n  --track: #1e293b;\n  --grid: #334155;\n  --whisker: #e2e8f0;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  padding: 24px 16px 48px;\n  background: var(--bg);\n  color: var(--text);\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n  line-height: 1.5;\n}\n.container { max-width: 1120px; margin: 0 auto; }\ncode {\n  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n  font-size: 0.9em;\n  background: var(--surface-alt);\n  padding: 1px 5px;\n  border-radius: 4px;\n}\n.topbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n  margin-bottom: 20px;\n}\n.topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n.topbar h1 { margin: 0; font-size: 1.5rem; }\n.brand-pill {\n  background: var(--accent);\n  color: #ffffff;\n  font-size: 0.78rem;\n  font-weight: 700;\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.btn, .btn-sm {\n  background: var(--surface);\n  color: var(--text);\n  border: 1px solid var(--border);\n  border-radius: 6px;\n  cursor: pointer;\n  font-size: 0.85rem;\n  padding: 6px 12px;\n}\n.btn-sm { font-size: 0.76rem; padding: 3px 8px; }\n.btn:hover, .btn-sm:hover { border-color: var(--accent); color: var(--accent); }\n.gate-banner {\n  border-radius: 10px;\n  padding: 14px 18px;\n  margin-bottom: 18px;\n  border: 1px solid var(--border);\n}\n.gate-pass { background: var(--good-bg); color: var(--good-fg); border-color: #22c55e; }\n.gate-fail { background: var(--bad-bg); color: var(--bad-fg); border-color: #ef4444; }\n.gate-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n.gate-badge { font-weight: 800; letter-spacing: 0.04em; font-size: 0.95rem; }\n.gate-meta { font-size: 0.9rem; }\n.gate-note { margin: 8px 0 0; font-size: 0.9rem; }\n.kpi-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));\n  gap: 12px;\n  margin-bottom: 20px;\n}\n.kpi-card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  padding: 14px 16px;\n}\n.kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }\n.kpi-value { font-size: 1.65rem; font-weight: 700; margin: 4px 0; }\n.kpi-sub { font-size: 0.82rem; color: var(--muted); }\n.text-danger { color: #dc2626; }\n.text-good { color: var(--good-fg); }\n.card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  padding: 18px 20px;\n  margin-bottom: 18px;\n}\n.card-warn { border-color: #f59e0b; }\n.card h2 { margin: 0 0 14px; font-size: 1.15rem; }\n.card h3 { margin: 16px 0 10px; font-size: 0.98rem; color: var(--muted); }\n.chart-svg { width: 100%; height: auto; display: block; margin-bottom: 14px; }\n.grid-line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 3 3; }\n.zero-axis { stroke: var(--whisker); stroke-width: 1.5; }\n.axis-label { fill: var(--muted); font-size: 11px; }\n.row-label { fill: var(--text); font-size: 12px; font-weight: 600; }\n.val-label { fill: var(--text); font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }\n.bar-track { fill: var(--track); }\n.ci-whisker { stroke: var(--whisker); stroke-width: 1.8; }\n.ci-dot { fill: var(--surface); stroke: var(--whisker); stroke-width: 1.8; }\n.zero-fail-bar { fill: var(--good-bg); stroke: #22c55e; stroke-width: 1; }\n.zero-fail-text { fill: var(--good-fg); font-size: 11.5px; font-weight: 600; }\n.seg-label { fill: #ffffff; font-size: 11px; font-weight: 700; }\n.legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.82rem; color: var(--muted); }\n.legend-item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; user-select: none; }\n.legend-item:hover, .legend-item.is-active { border-color: var(--accent); color: var(--text); background: var(--surface-alt); }\n.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }\n.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }\n.pill {\n  display: inline-block;\n  padding: 3px 9px;\n  border-radius: 999px;\n  font-size: 0.8rem;\n  font-weight: 600;\n  background: var(--surface-alt);\n  color: var(--text);\n}\n.pill-good { background: var(--good-bg); color: var(--good-fg); }\n.pill-bad { background: var(--bad-bg); color: var(--bad-fg); }\n.cat-badge {\n  display: inline-block;\n  color: #ffffff;\n  font-size: 0.72rem;\n  font-weight: 700;\n  padding: 2px 7px;\n  border-radius: 4px;\n  white-space: nowrap;\n}\n.table-wrap { overflow-x: auto; }\n.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }\n.data-table th, .data-table td {\n  text-align: left;\n  padding: 8px 10px;\n  border-bottom: 1px solid var(--border);\n  vertical-align: top;\n}\n.data-table th { background: var(--surface-alt); font-weight: 600; white-space: nowrap; }\n.excerpt-cell { max-width: 340px; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }\n.actions-cell { white-space: nowrap; }\n.muted { color: var(--muted); font-size: 0.82rem; }\n.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }\n.filter-bar label { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--muted); }\n.filter-bar label.grow { flex: 1 1 220px; }\n.filter-bar select, .filter-bar input {\n  background: var(--surface);\n  color: var(--text);\n  border: 1px solid var(--border);\n  border-radius: 6px;\n  padding: 5px 8px;\n  font-size: 0.84rem;\n}\n.filter-bar input { width: 100%; }\n.counter { font-size: 0.82rem; color: var(--muted); margin-left: auto; }\n.notice-banner {\n  background: var(--warn-bg);\n  color: var(--warn-fg);\n  border-radius: 8px;\n  padding: 10px 14px;\n  margin-bottom: 12px;\n  font-size: 0.86rem;\n}\n.hint-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 8px; }\n.empty-state { padding: 18px; text-align: center; color: var(--muted); background: var(--surface-alt); border-radius: 8px; }\n.diag-list { margin: 8px 0 0; padding-left: 20px; font-size: 0.88rem; }\n.diag-list li { margin-bottom: 4px; }\n.footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 24px; }\n@media print {\n  :root, :root[data-theme=\"dark\"], :root:not([data-theme=\"light\"]) {\n    --bg: #ffffff;\n    --surface: #ffffff;\n    --surface-alt: #f8fafc;\n    --text: #0f172a;\n    --muted: #475569;\n    --border: #cbd5e1;\n    --accent: #2563eb;\n    --good-bg: #dcfce7;\n    --good-fg: #166534;\n    --bad-bg: #fee2e2;\n    --bad-fg: #991b1b;\n    --warn-bg: #fef3c7;\n    --warn-fg: #92400e;\n    --track: #e2e8f0;\n    --grid: #cbd5e1;\n    --whisker: #0f172a;\n  }\n  body { padding: 0; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n  .no-print { display: none !important; }\n  .kpi-card, .gate-banner, .chart-svg, tr { break-inside: avoid; }\n}";
   buf.val = `${buf.val}${_p$8}`;
   const _p$9 = "\n  </style>\n</head>\n<body>\n<main class=\"container\">\n";
   buf.val = `${buf.val}${_p$9}`;
@@ -12439,7 +12486,7 @@ function _M0FP27whr77219evaltrace20render__html_2einner(report, verdict, title) 
   buf.val = `${buf.val}${_p$10}`;
   const _p$11 = "</main>\n<script>\n";
   buf.val = `${buf.val}${_p$11}`;
-  const _p$12 = "(function () {\n  var root = document.documentElement;\n  try {\n    var saved = localStorage.getItem(\"evaltrace-theme\");\n    if (saved === \"dark\" || saved === \"light\") {\n      root.setAttribute(\"data-theme\", saved);\n    }\n  } catch (_) {}\n  var toggle = document.getElementById(\"theme-toggle\");\n  var syncToggle = function () {\n    if (!toggle) return;\n    var current = root.getAttribute(\"data-theme\");\n    var prefersDark = window.matchMedia && window.matchMedia(\"(prefers-color-scheme: dark)\").matches;\n    var isDark = current ? current === \"dark\" : prefersDark;\n    toggle.setAttribute(\"aria-pressed\", isDark ? \"true\" : \"false\");\n  };\n  syncToggle();\n  window.addEventListener(\"message\", function (ev) {\n    var data = ev && ev.data;\n    if (data && data.type === \"evaltrace-set-theme\" && (data.theme === \"light\" || data.theme === \"dark\")) {\n      root.setAttribute(\"data-theme\", data.theme);\n      syncToggle();\n    }\n  });\n  if (toggle) {\n    toggle.addEventListener(\"click\", function () {\n      var current = root.getAttribute(\"data-theme\");\n      var prefersDark = window.matchMedia && window.matchMedia(\"(prefers-color-scheme: dark)\").matches;\n      var isDark = current ? current === \"dark\" : prefersDark;\n      var next = isDark ? \"light\" : \"dark\";\n      root.setAttribute(\"data-theme\", next);\n      try { localStorage.setItem(\"evaltrace-theme\", next); } catch (_) {}\n      syncToggle();\n    });\n  }\n  var armSel = document.getElementById(\"filter-arm\");\n  var catSel = document.getElementById(\"filter-cat\");\n  var qInput = document.getElementById(\"filter-q\");\n  var counter = document.getElementById(\"sample-counter\");\n  var table = document.getElementById(\"samples-table\");\n  if (table && armSel && catSel && qInput) {\n    var rows = Array.prototype.slice.call(table.querySelectorAll(\"tbody tr\"));\n    var applyFilter = function () {\n      var a = armSel.value;\n      var c = catSel.value;\n      var q = qInput.value.trim().toLowerCase();\n      var shown = 0;\n      for (var i = 0; i < rows.length; i++) {\n        var tr = rows[i];\n        var okA = !a || tr.getAttribute(\"data-arm\") === a;\n        var okC = !c || tr.getAttribute(\"data-category\") === c;\n        var okQ = !q || (tr.getAttribute(\"data-search\") || \"\").toLowerCase().indexOf(q) !== -1;\n        var visible = okA && okC && okQ;\n        tr.hidden = !visible;\n        if (visible) shown++;\n      }\n      if (counter) counter.textContent = \"Showing \" + shown + \" / \" + rows.length;\n    };\n    armSel.addEventListener(\"change\", applyFilter);\n    catSel.addEventListener(\"change\", applyFilter);\n    qInput.addEventListener(\"input\", applyFilter);\n  }\n  function fallbackCopy(text, done) {\n    try {\n      var ta = document.createElement(\"textarea\");\n      ta.value = text;\n      ta.style.position = \"fixed\";\n      ta.style.opacity = \"0\";\n      document.body.appendChild(ta);\n      ta.select();\n      var ok = document.execCommand(\"copy\");\n      document.body.removeChild(ta);\n      done(ok);\n    } catch (_) {\n      done(false);\n    }\n  }\n  function copyText(text, btn) {\n    var orig = btn.getAttribute(\"data-label\") || \"Copy\";\n    if (btn._copyTimer) {\n      window.clearTimeout(btn._copyTimer);\n    }\n    var done = function (ok) {\n      btn.textContent = ok ? \"Copied\" : \"Failed\";\n      btn._copyTimer = window.setTimeout(function () {\n        btn.textContent = orig;\n        btn._copyTimer = null;\n      }, 1200);\n    };\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });\n      return;\n    }\n    fallbackCopy(text, done);\n  }\n  var buttons = document.querySelectorAll(\".copy-btn\");\n  for (var j = 0; j < buttons.length; j++) {\n    buttons[j].addEventListener(\"click\", function () {\n      var payload = this.getAttribute(\"data-copy\") || \"\";\n      copyText(payload, this);\n    });\n  }\n})();";
+  const _p$12 = "(function () {\n  var root = document.documentElement;\n  try {\n    var saved = localStorage.getItem(\"evaltrace-theme\");\n    if (saved === \"dark\" || saved === \"light\") {\n      root.setAttribute(\"data-theme\", saved);\n    }\n  } catch (_) {}\n  var toggle = document.getElementById(\"theme-toggle\");\n  var isEmbedded = false;\n  try { isEmbedded = window.self !== window.top; } catch (_) { isEmbedded = true; }\n  if (isEmbedded && toggle) { toggle.hidden = true; }\n  var syncToggle = function () {\n    if (!toggle) return;\n    var current = root.getAttribute(\"data-theme\");\n    var prefersDark = window.matchMedia && window.matchMedia(\"(prefers-color-scheme: dark)\").matches;\n    var isDark = current ? current === \"dark\" : prefersDark;\n    toggle.setAttribute(\"aria-pressed\", isDark ? \"true\" : \"false\");\n  };\n  syncToggle();\n  window.addEventListener(\"message\", function (ev) {\n    var data = ev && ev.data;\n    if (data && data.type === \"evaltrace-set-theme\" && (data.theme === \"light\" || data.theme === \"dark\")) {\n      root.setAttribute(\"data-theme\", data.theme);\n      syncToggle();\n    }\n  });\n  if (toggle) {\n    toggle.addEventListener(\"click\", function () {\n      var current = root.getAttribute(\"data-theme\");\n      var prefersDark = window.matchMedia && window.matchMedia(\"(prefers-color-scheme: dark)\").matches;\n      var isDark = current ? current === \"dark\" : prefersDark;\n      var next = isDark ? \"light\" : \"dark\";\n      root.setAttribute(\"data-theme\", next);\n      try { localStorage.setItem(\"evaltrace-theme\", next); } catch (_) {}\n      syncToggle();\n    });\n  }\n  var armSel = document.getElementById(\"filter-arm\");\n  var catSel = document.getElementById(\"filter-cat\");\n  var qInput = document.getElementById(\"filter-q\");\n  var counter = document.getElementById(\"sample-counter\");\n  var table = document.getElementById(\"samples-table\");\n  if (table && armSel && catSel && qInput) {\n    var rows = Array.prototype.slice.call(table.querySelectorAll(\"tbody tr\"));\n    var applyFilter = function () {\n      var a = armSel.value;\n      var c = catSel.value;\n      var q = qInput.value.trim().toLowerCase();\n      var shown = 0;\n      for (var i = 0; i < rows.length; i++) {\n        var tr = rows[i];\n        var okA = !a || tr.getAttribute(\"data-arm\") === a;\n        var okC = !c || tr.getAttribute(\"data-category\") === c;\n        var okQ = !q || (tr.getAttribute(\"data-search\") || \"\").toLowerCase().indexOf(q) !== -1;\n        var visible = okA && okC && okQ;\n        tr.hidden = !visible;\n        if (visible) shown++;\n      }\n      if (counter) counter.textContent = \"Showing \" + shown + \" / \" + rows.length;\n    };\n    var syncLegendActive = function () {\n      var legends = document.querySelectorAll(\".legend-item[data-filter-cat]\");\n      for (var k = 0; k < legends.length; k++) {\n        var code = legends[k].getAttribute(\"data-filter-cat\");\n        if (catSel.value && catSel.value === code) {\n          legends[k].classList.add(\"is-active\");\n        } else {\n          legends[k].classList.remove(\"is-active\");\n        }\n      }\n    };\n    var origApply = applyFilter;\n    applyFilter = function () {\n      origApply();\n      syncLegendActive();\n    };\n    armSel.addEventListener(\"change\", applyFilter);\n    catSel.addEventListener(\"change\", applyFilter);\n    qInput.addEventListener(\"input\", applyFilter);\n    var legends = document.querySelectorAll(\".legend-item[data-filter-cat]\");\n    for (var m = 0; m < legends.length; m++) {\n      (function (item) {\n        var activate = function () {\n          var code = item.getAttribute(\"data-filter-cat\") || \"\";\n          catSel.value = (catSel.value === code) ? \"\" : code;\n          applyFilter();\n          table.scrollIntoView({ behavior: \"smooth\", block: \"nearest\" });\n        };\n        item.addEventListener(\"click\", activate);\n        item.addEventListener(\"keydown\", function (ev) {\n          if (ev.key === \"Enter\" || ev.key === \" \") {\n            ev.preventDefault();\n            activate();\n          }\n        });\n      })(legends[m]);\n    }\n  }\n  function fallbackCopy(text, done) {\n    try {\n      var ta = document.createElement(\"textarea\");\n      ta.value = text;\n      ta.style.position = \"fixed\";\n      ta.style.opacity = \"0\";\n      document.body.appendChild(ta);\n      ta.select();\n      var ok = document.execCommand(\"copy\");\n      document.body.removeChild(ta);\n      done(ok);\n    } catch (_) {\n      done(false);\n    }\n  }\n  function copyText(text, btn) {\n    var orig = btn.getAttribute(\"data-label\") || \"Copy\";\n    if (btn._copyTimer) {\n      window.clearTimeout(btn._copyTimer);\n    }\n    var done = function (ok) {\n      btn.textContent = ok ? \"Copied\" : \"Failed\";\n      btn._copyTimer = window.setTimeout(function () {\n        btn.textContent = orig;\n        btn._copyTimer = null;\n      }, 1200);\n    };\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });\n      return;\n    }\n    fallbackCopy(text, done);\n  }\n  var buttons = document.querySelectorAll(\".copy-btn\");\n  for (var j = 0; j < buttons.length; j++) {\n    buttons[j].addEventListener(\"click\", function () {\n      var payload = this.getAttribute(\"data-copy\") || \"\";\n      var isAddRule = this.getAttribute(\"data-action\") === \"add-rule\";\n      if (isEmbedded && isAddRule) {\n        try {\n          window.parent.postMessage({ type: \"evaltrace-add-rule\", ruleJson: payload }, \"*\");\n        } catch (_) {}\n      }\n      copyText(payload, this);\n    });\n  }\n})();";
   buf.val = `${buf.val}${_p$12}`;
   const _p$13 = "\n</script>\n</body>\n</html>\n";
   buf.val = `${buf.val}${_p$13}`;
@@ -13815,8 +13862,32 @@ function _M0FP27whr77219evaltrace24report__to__json_2einner(report, verdict) {
     const _ = _tmp$4;
     if (_ < _bind$11) {
       const ov = _bind$12[_];
-      const _bind$13 = [];
-      const om = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$13, 0, 0), undefined);
+      const sr_arr = new _M0TPB5ArrayGRPC14json4JsonE([], 0);
+      const _bind$13 = ov.self_rounds;
+      const _bind$14 = _bind$13.len;
+      const _bind$15 = _bind$13.buf;
+      let _tmp$5 = 0;
+      while (true) {
+        const _$2 = _tmp$5;
+        if (_$2 < _bind$14) {
+          const rs = _bind$15[_$2];
+          const _bind$16 = [];
+          const rm = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$16, 0, 0), undefined);
+          const _p = rs.round + 0;
+          const _p$2 = undefined;
+          _M0MPB3Map3setGsRPC14json4JsonE(rm, "round", new _M0DTPC14json4Json6Number(_p, _p$2));
+          const _p$3 = rs.passed + 0;
+          const _p$4 = undefined;
+          _M0MPB3Map3setGsRPC14json4JsonE(rm, "passed", new _M0DTPC14json4Json6Number(_p$3, _p$4));
+          _M0MPC15array5Array4pushGRP27whr77219evaltrace9TaskDeltaE(sr_arr, new _M0DTPC14json4Json6Object(rm));
+          _tmp$5 = _$2 + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const _bind$16 = [];
+      const om = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$16, 0, 0), undefined);
       const _p = ov.task_id;
       _M0MPB3Map3setGsRPC14json4JsonE(om, "task_id", new _M0DTPC14json4Json6String(_p));
       const _p$2 = ov.baseline_arm;
@@ -13832,6 +13903,7 @@ function _M0FP27whr77219evaltrace24report__to__json_2einner(report, verdict) {
       const _p$8 = ov.total_cases + 0;
       const _p$9 = undefined;
       _M0MPB3Map3setGsRPC14json4JsonE(om, "total_cases", new _M0DTPC14json4Json6Number(_p$8, _p$9));
+      _M0MPB3Map3setGsRPC14json4JsonE(om, "self_rounds", new _M0DTPC14json4Json5Array(sr_arr));
       _M0MPC15array5Array4pushGRP27whr77219evaltrace9TaskDeltaE(ov_arr, new _M0DTPC14json4Json6Object(om));
       _tmp$4 = _ + 1 | 0;
       continue;
@@ -14034,6 +14106,51 @@ function _M0FP27whr77219evaltrace17json__get__string(obj, keys) {
   }
   return undefined;
 }
+function _M0FP27whr77219evaltrace21json__get__id__string(obj, keys) {
+  const _bind = keys.len;
+  const _bind$2 = keys.buf;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind) {
+      const key = _bind$2[_];
+      const _bind$3 = _M0MPB3Map3getGsRPC14json4JsonE(obj, key);
+      if (_bind$3 === undefined) {
+      } else {
+        const _Some = _bind$3;
+        const _x = _Some;
+        switch (_x.$tag) {
+          case 4: {
+            const _String = _x;
+            const _s = _String._0;
+            const _bind$4 = _M0MPC16string6String4trim(_s, undefined);
+            if ((_bind$4.end - _bind$4.start | 0) > 0) {
+              return _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(_s, undefined));
+            }
+            break;
+          }
+          case 3: {
+            const _Number = _x;
+            const _n = _Number._0;
+            if (_M0FP27whr77219evaltrace18is__finite__double(_n)) {
+              if (_M0MPC16double6Double5floor(_n) === _n && (_n >= -9007199254740991 && _n <= 9007199254740991)) {
+                return _M0MPC15int645Int6418to__string_2einner($i64_trunc_f64(_n), 10);
+              } else {
+                return String(_n);
+              }
+            }
+            break;
+          }
+        }
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return undefined;
+}
 function _M0FP27whr77219evaltrace27json__get__optional__string(obj, keys) {
   const _bind = keys.len;
   const _bind$2 = keys.buf;
@@ -14142,10 +14259,10 @@ function _M0FP27whr77219evaltrace15json__get__bool(obj, keys) {
         const _x = _Some;
         switch (_x.$tag) {
           case 1: {
-            return _M0FP27whr77219evaltrace15json__get__boolN6constrS4035;
+            return _M0FP27whr77219evaltrace15json__get__boolN6constrS4069;
           }
           case 2: {
-            return _M0FP27whr77219evaltrace15json__get__boolN6constrS4036;
+            return _M0FP27whr77219evaltrace15json__get__boolN6constrS4070;
           }
         }
       }
@@ -14178,10 +14295,10 @@ function _M0FP27whr77219evaltrace24json__get__nonneg__int64(obj, keys) {
           const _Number = _x;
           const _n = _Number._0;
           if (!_M0FP27whr77219evaltrace18is__finite__double(_n) || _n <= 0) {
-            return _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4050;
+            return _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4084;
           } else {
             if (_n >= 2147483647) {
-              return _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4051;
+              return _M0FP27whr77219evaltrace24json__get__nonneg__int64N6constrS4085;
             } else {
               return $i64_trunc_f64(_n);
             }
@@ -14228,7 +14345,7 @@ function _M0FP27whr77219evaltrace21json__extract__tokens(obj) {
   }
 }
 function _M0FP27whr77219evaltrace23json__get__pass__status(obj) {
-  const _bind = _M0FP27whr77219evaltrace15json__get__bool(obj, new _M0TPB5ArrayGsE(["pass", "passed", "ok", "success"], 4));
+  const _bind = _M0FP27whr77219evaltrace15json__get__bool(obj, new _M0TPB5ArrayGsE(["pass", "passed", "ok", "success", "resolved", "correct"], 6));
   if (_bind === -1) {
     const _bind$2 = _M0FP27whr77219evaltrace17json__get__string(obj, new _M0TPB5ArrayGsE(["status", "outcome", "result"], 3));
     if (_bind$2 === undefined) {
@@ -14237,7 +14354,7 @@ function _M0FP27whr77219evaltrace23json__get__pass__status(obj) {
       const _Some = _bind$2;
       const _raw = _Some;
       const key = _M0FP27whr77219evaltrace12ascii__lower(_M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(_raw, undefined)));
-      return key === "pass" || (key === "passed" || (key === "ok" || (key === "success" || (key === "succeeded" || key === "resolved")))) ? _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4076 : key === "fail" || (key === "failed" || (key === "error" || (key === "timeout" || (key === "timed_out" || key === "unresolved")))) ? _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4077 : -1;
+      return key === "pass" || (key === "passed" || (key === "ok" || (key === "success" || (key === "succeeded" || (key === "resolved" || key === "correct"))))) ? _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4110 : key === "fail" || (key === "failed" || (key === "error" || (key === "timeout" || (key === "timed_out" || (key === "unresolved" || key === "incorrect"))))) ? _M0FP27whr77219evaltrace23json__get__pass__statusN6constrS4111 : -1;
     }
   } else {
     const _Some = _bind;
@@ -14249,37 +14366,25 @@ function _M0FP27whr77219evaltrace20parse__case__outcome(item, idx) {
   if (item.$tag === 6) {
     const _Object = item;
     const _obj = _Object._0;
+    const _bind = _M0FP27whr77219evaltrace21json__get__id__string(_obj, new _M0TPB5ArrayGsE(["case", "case_id", "name", "id"], 4));
     let case_id;
-    _L: {
-      _L$2: {
-        const _bind = _M0FP27whr77219evaltrace17json__get__string(_obj, new _M0TPB5ArrayGsE(["case", "case_id", "name", "id"], 4));
-        if (_bind === undefined) {
-          break _L$2;
-        } else {
-          const _Some = _bind;
-          const _s = _Some;
-          const _bind$2 = _M0MPC16string6String4trim(_s, undefined);
-          if ((_bind$2.end - _bind$2.start | 0) > 0) {
-            case_id = _s;
-          } else {
-            break _L$2;
-          }
-        }
-        break _L;
-      }
+    if (_bind === undefined) {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       const _p = "case_";
       _string_builder.val = `${_string_builder.val}${_p}`;
       _M0MPB13StringBuilder13write__objectGiE(_string_builder, idx + 1 | 0);
       case_id = _string_builder.val;
-    }
-    const passed = _M0MPC16option6Option10unwrap__orGbE(_M0FP27whr77219evaltrace23json__get__pass__status(_obj), false);
-    const _bind = _M0FP27whr77219evaltrace27json__get__optional__string(_obj, new _M0TPB5ArrayGsE(["out", "output", "response", "actual"], 4));
-    let output;
-    if (_bind === undefined) {
-      output = "";
     } else {
       const _Some = _bind;
+      case_id = _Some;
+    }
+    const passed = _M0MPC16option6Option10unwrap__orGbE(_M0FP27whr77219evaltrace23json__get__pass__status(_obj), false);
+    const _bind$2 = _M0FP27whr77219evaltrace27json__get__optional__string(_obj, new _M0TPB5ArrayGsE(["out", "output", "response", "actual"], 4));
+    let output;
+    if (_bind$2 === undefined) {
+      output = "";
+    } else {
+      const _Some = _bind$2;
       output = _Some;
     }
     const error = _M0FP27whr77219evaltrace27json__get__optional__string(_obj, new _M0TPB5ArrayGsE(["error", "err", "exception"], 3));
@@ -14344,35 +14449,23 @@ function _M0FP27whr77219evaltrace19parse__self__rounds(obj) {
   return rounds;
 }
 function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
+  const _bind = _M0FP27whr77219evaltrace21json__get__id__string(obj, new _M0TPB5ArrayGsE(["task_id", "instance_id", "sample_id", "task", "id", "name"], 6));
   let task_id;
-  _L: {
-    _L$2: {
-      const _bind = _M0FP27whr77219evaltrace17json__get__string(obj, new _M0TPB5ArrayGsE(["task_id", "task", "id", "name"], 4));
-      if (_bind === undefined) {
-        break _L$2;
-      } else {
-        const _Some = _bind;
-        const _s = _Some;
-        const _bind$2 = _M0MPC16string6String4trim(_s, undefined);
-        if ((_bind$2.end - _bind$2.start | 0) > 0) {
-          task_id = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(_s, undefined));
-        } else {
-          break _L$2;
-        }
-      }
-      break _L;
-    }
-    return _M0FP27whr77219evaltrace21parse__record__objectN6constrS4126;
-  }
-  const _bind = _M0FP27whr77219evaltrace17json__get__string(obj, new _M0TPB5ArrayGsE(["arm", "variant", "model", "config", "system"], 5));
-  let arm;
   if (_bind === undefined) {
-    arm = "default";
+    return _M0FP27whr77219evaltrace21parse__record__objectN6constrS4157;
   } else {
     const _Some = _bind;
+    task_id = _Some;
+  }
+  const _bind$2 = _M0FP27whr77219evaltrace17json__get__string(obj, new _M0TPB5ArrayGsE(["arm", "variant", "model", "config", "system", "agent"], 6));
+  let arm;
+  if (_bind$2 === undefined) {
+    arm = "default";
+  } else {
+    const _Some = _bind$2;
     const _s = _Some;
-    const _bind$2 = _M0MPC16string6String4trim(_s, undefined);
-    if ((_bind$2.end - _bind$2.start | 0) > 0) {
+    const _bind$3 = _M0MPC16string6String4trim(_s, undefined);
+    if ((_bind$3.end - _bind$3.start | 0) > 0) {
       arm = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(_s, undefined));
     } else {
       arm = "default";
@@ -14381,30 +14474,30 @@ function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
   const error = _M0FP27whr77219evaltrace27json__get__optional__string(obj, new _M0TPB5ArrayGsE(["error", "err", "exception"], 3));
   const raw_calls = _M0MPC16option6Option10unwrap__orGiE(_M0FP27whr77219evaltrace14json__get__int(obj, new _M0TPB5ArrayGsE(["llm_calls", "calls", "steps"], 3)), 0);
   const llm_calls = raw_calls < 0 ? 0 : raw_calls;
-  const _bind$2 = _M0FP27whr77219evaltrace17json__get__double(obj, new _M0TPB5ArrayGsE(["elapsed_sec", "latency_sec", "duration_sec"], 3));
+  const _bind$3 = _M0FP27whr77219evaltrace17json__get__double(obj, new _M0TPB5ArrayGsE(["elapsed_sec", "latency_sec", "duration_sec"], 3));
   let elapsed_sec;
-  if (_bind$2.$tag === 1) {
-    const _Some = _bind$2;
+  if (_bind$3.$tag === 1) {
+    const _Some = _bind$3;
     const _s = _Some._0;
     elapsed_sec = !_M0FP27whr77219evaltrace18is__finite__double(_s) || _s < 0 ? 0 : _s;
   } else {
-    const _bind$3 = _M0FP27whr77219evaltrace17json__get__double(obj, new _M0TPB5ArrayGsE(["elapsed_ms", "latency_ms", "duration_ms"], 3));
-    if (_bind$3.$tag === 1) {
-      const _Some = _bind$3;
+    const _bind$4 = _M0FP27whr77219evaltrace17json__get__double(obj, new _M0TPB5ArrayGsE(["elapsed_ms", "latency_ms", "duration_ms"], 3));
+    if (_bind$4.$tag === 1) {
+      const _Some = _bind$4;
       const _ms = _Some._0;
       elapsed_sec = !_M0FP27whr77219evaltrace18is__finite__double(_ms) || _ms < 0 ? 0 : _ms / 1000;
     } else {
       elapsed_sec = 0;
     }
   }
-  const _bind$3 = _M0FP27whr77219evaltrace21json__extract__tokens(obj);
+  const _bind$4 = _M0FP27whr77219evaltrace21json__extract__tokens(obj);
   let total_tokens;
-  if (_bind$3 === undefined) {
-    const _bind$4 = _M0MPB3Map3getGsRPC14json4JsonE(obj, "usage");
-    if (_bind$4 === undefined) {
+  if (_bind$4 === undefined) {
+    const _bind$5 = _M0MPB3Map3getGsRPC14json4JsonE(obj, "usage");
+    if (_bind$5 === undefined) {
       total_tokens = 0;
     } else {
-      const _Some = _bind$4;
+      const _Some = _bind$5;
       const _x = _Some;
       if (_x.$tag === 6) {
         const _Object = _x;
@@ -14415,28 +14508,28 @@ function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
       }
     }
   } else {
-    const _Some = _bind$3;
+    const _Some = _bind$4;
     total_tokens = _Some;
   }
-  const _bind$4 = _M0FP27whr77219evaltrace17json__get__double(obj, new _M0TPB5ArrayGsE(["cost_usd", "cost", "total_cost"], 3));
+  const _bind$5 = _M0FP27whr77219evaltrace17json__get__double(obj, new _M0TPB5ArrayGsE(["cost_usd", "cost", "total_cost"], 3));
   let cost_usd;
-  if (_bind$4.$tag === 1) {
-    const _Some = _bind$4;
+  if (_bind$5.$tag === 1) {
+    const _Some = _bind$5;
     const _c = _Some._0;
     cost_usd = !_M0FP27whr77219evaltrace18is__finite__double(_c) || _c < 0 ? 0 : _c;
   } else {
-    const _bind$5 = _M0MPB3Map3getGsRPC14json4JsonE(obj, "usage");
-    if (_bind$5 === undefined) {
+    const _bind$6 = _M0MPB3Map3getGsRPC14json4JsonE(obj, "usage");
+    if (_bind$6 === undefined) {
       cost_usd = 0;
     } else {
-      const _Some = _bind$5;
+      const _Some = _bind$6;
       const _x = _Some;
       if (_x.$tag === 6) {
         const _Object = _x;
         const _usage = _Object._0;
-        const _bind$6 = _M0FP27whr77219evaltrace17json__get__double(_usage, new _M0TPB5ArrayGsE(["cost_usd", "cost", "total_cost"], 3));
-        if (_bind$6.$tag === 1) {
-          const _Some$2 = _bind$6;
+        const _bind$7 = _M0FP27whr77219evaltrace17json__get__double(_usage, new _M0TPB5ArrayGsE(["cost_usd", "cost", "total_cost"], 3));
+        if (_bind$7.$tag === 1) {
+          const _Some$2 = _bind$7;
           const _c = _Some$2._0;
           cost_usd = !_M0FP27whr77219evaltrace18is__finite__double(_c) || _c < 0 ? 0 : _c;
         } else {
@@ -14450,12 +14543,12 @@ function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
   const chosen_round = _M0FP27whr77219evaltrace14json__get__int(obj, new _M0TPB5ArrayGsE(["chosen_round", "selected_round"], 2));
   const self_rounds = _M0FP27whr77219evaltrace19parse__self__rounds(obj);
   const details = new _M0TPB5ArrayGRP27whr77219evaltrace11CaseOutcomeE([], 0);
-  const _bind$5 = _M0MPB3Map3getGsRPC14json4JsonE(obj, "details");
+  const _bind$6 = _M0MPB3Map3getGsRPC14json4JsonE(obj, "details");
   let details_field;
-  if (_bind$5 === undefined) {
+  if (_bind$6 === undefined) {
     details_field = _M0MPB3Map3getGsRPC14json4JsonE(obj, "cases");
   } else {
-    const _Some = _bind$5;
+    const _Some = _bind$6;
     const _v = _Some;
     details_field = _v;
   }
@@ -14466,17 +14559,17 @@ function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
     if (_x.$tag === 5) {
       const _Array = _x;
       const _arr = _Array._0;
-      const _bind$6 = _arr.len;
-      const _bind$7 = _arr.buf;
+      const _bind$7 = _arr.len;
+      const _bind$8 = _arr.buf;
       let _tmp = 0;
       while (true) {
         const idx = _tmp;
-        if (idx < _bind$6) {
-          const item = _bind$7[idx];
-          const _bind$8 = _M0FP27whr77219evaltrace20parse__case__outcome(item, idx);
-          if (_bind$8 === undefined) {
+        if (idx < _bind$7) {
+          const item = _bind$8[idx];
+          const _bind$9 = _M0FP27whr77219evaltrace20parse__case__outcome(item, idx);
+          if (_bind$9 === undefined) {
           } else {
-            const _Some$2 = _bind$8;
+            const _Some$2 = _bind$9;
             const _c = _Some$2;
             _M0MPC15array5Array4pushGRP27whr77219evaltrace9TaskDeltaE(details, _c);
           }
@@ -14492,13 +14585,13 @@ function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
   let total_cases = 0;
   if (details.len > 0) {
     let counted_pass = 0;
-    const _bind$6 = details.len;
-    const _bind$7 = details.buf;
+    const _bind$7 = details.len;
+    const _bind$8 = details.buf;
     let _tmp = 0;
     while (true) {
       const _ = _tmp;
-      if (_ < _bind$6) {
-        const c = _bind$7[_];
+      if (_ < _bind$7) {
+        const c = _bind$8[_];
         if (c.passed) {
           counted_pass = counted_pass + 1 | 0;
         }
@@ -14511,12 +14604,12 @@ function _M0FP27whr77219evaltrace21parse__record__object(obj, line_no) {
     passed_cases = _M0MPC16option6Option10unwrap__orGiE(_M0FP27whr77219evaltrace14json__get__int(obj, new _M0TPB5ArrayGsE(["hidden_pass", "passed", "pass_count"], 3)), counted_pass);
     total_cases = _M0MPC16option6Option10unwrap__orGiE(_M0FP27whr77219evaltrace14json__get__int(obj, new _M0TPB5ArrayGsE(["hidden_total", "total", "total_cases"], 3)), details.len);
   } else {
-    const _bind$6 = _M0FP27whr77219evaltrace23json__get__pass__status(obj);
-    if (_bind$6 === -1) {
+    const _bind$7 = _M0FP27whr77219evaltrace23json__get__pass__status(obj);
+    if (_bind$7 === -1) {
       passed_cases = _M0MPC16option6Option10unwrap__orGiE(_M0FP27whr77219evaltrace14json__get__int(obj, new _M0TPB5ArrayGsE(["hidden_pass", "passed", "pass_count"], 3)), 0);
       total_cases = _M0MPC16option6Option10unwrap__orGiE(_M0FP27whr77219evaltrace14json__get__int(obj, new _M0TPB5ArrayGsE(["hidden_total", "total", "total_cases"], 3)), error === undefined ? 0 : 1);
     } else {
-      const _Some = _bind$6;
+      const _Some = _bind$7;
       const _ok = _Some;
       const out = _M0MPC16option6Option10unwrap__orGsE(_M0FP27whr77219evaltrace27json__get__optional__string(obj, new _M0TPB5ArrayGsE(["out", "output", "response"], 3)), "");
       _M0MPC15array5Array4pushGRP27whr77219evaltrace9TaskDeltaE(details, new _M0TP27whr77219evaltrace11CaseOutcome("default", _ok, out, error));
@@ -14609,7 +14702,7 @@ function _M0MP27whr77219evaltrace10GatePolicy5empty() {
   return new _M0TP27whr77219evaltrace10GatePolicy(undefined, _M0DTPC16option6OptionGdE4None__, _M0DTPC16option6OptionGdE4None__, undefined, undefined, _M0DTPC16option6OptionGdE4None__, _M0DTPC16option6OptionGdE4None__, undefined, undefined);
 }
 function _M0MP27whr77219evaltrace10GatePolicy19recommended_2einner(target_arm) {
-  return new _M0TP27whr77219evaltrace10GatePolicy(target_arm, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4229, _M0DTPC16option6OptionGdE4None__, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4230, undefined, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4231, _M0DTPC16option6OptionGdE4None__, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4232, undefined);
+  return new _M0TP27whr77219evaltrace10GatePolicy(target_arm, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4257, _M0DTPC16option6OptionGdE4None__, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4258, undefined, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4259, _M0DTPC16option6OptionGdE4None__, _M0MP27whr77219evaltrace10GatePolicy19recommended_2einnerN6constrS4260, undefined);
 }
 function _M0MP27whr77219evaltrace10GatePolicy11recommended(target_arm$46$opt) {
   let target_arm;
@@ -14769,7 +14862,7 @@ function _M0FP27whr77219evaltrace14evaluate__gate(report, policy) {
       const _bind$4 = policy.target_arm;
       if (_bind$4 === undefined) {
         checked_rules = checked_rules + 1 | 0;
-        _M0MPC15array5Array4pushGRP27whr77219evaltrace9TaskDeltaE(violations, _M0FP27whr77219evaltrace14evaluate__gateN6recordS4260);
+        _M0MPC15array5Array4pushGRP27whr77219evaltrace9TaskDeltaE(violations, _M0FP27whr77219evaltrace14evaluate__gateN6recordS4288);
       }
     }
   } else {
@@ -16639,22 +16732,22 @@ function _M0FP27whr77219evaltrace22analyze__jsonl_2einner(input, rules, baseline
 function _M0FP27whr77219evaltrace20parse__category__str(raw) {
   const key = _M0FP27whr77219evaltrace12ascii__lower(_M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(raw, undefined)));
   if (key === "e1_path_or_input" || (key === "e1" || key === "path_or_input")) {
-    return _M0FP27whr77219evaltrace20parse__category__strN6constrS4843;
+    return _M0FP27whr77219evaltrace20parse__category__strN6constrS4871;
   } else {
     if (key === "e2_fixture_overfit" || (key === "e2" || key === "fixture_overfit")) {
-      return _M0FP27whr77219evaltrace20parse__category__strN6constrS4844;
+      return _M0FP27whr77219evaltrace20parse__category__strN6constrS4872;
     } else {
       if (key === "e3_logic_or_boundary" || (key === "e3" || key === "logic_or_boundary")) {
-        return _M0FP27whr77219evaltrace20parse__category__strN6constrS4845;
+        return _M0FP27whr77219evaltrace20parse__category__strN6constrS4873;
       } else {
         if (key === "e4_runtime_or_syntax" || (key === "e4" || key === "runtime_or_syntax")) {
-          return _M0FP27whr77219evaltrace20parse__category__strN6constrS4846;
+          return _M0FP27whr77219evaltrace20parse__category__strN6constrS4874;
         } else {
           if (key === "e5_tool_or_timeout" || (key === "e5" || key === "tool_or_timeout")) {
-            return _M0FP27whr77219evaltrace20parse__category__strN6constrS4847;
+            return _M0FP27whr77219evaltrace20parse__category__strN6constrS4875;
           } else {
             if (key === "e6_checker_or_harness" || (key === "e6" || key === "checker_or_harness")) {
-              return _M0FP27whr77219evaltrace20parse__category__strN6constrS4848;
+              return _M0FP27whr77219evaltrace20parse__category__strN6constrS4876;
             } else {
               const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
               const _p = "unknown failure category `";
@@ -16673,16 +16766,16 @@ function _M0FP27whr77219evaltrace20parse__category__str(raw) {
 function _M0FP27whr77219evaltrace23parse__rule__field__str(raw) {
   const key = _M0FP27whr77219evaltrace12ascii__lower(_M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(raw, undefined)));
   if (key === "output") {
-    return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4852;
+    return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4880;
   } else {
     if (key === "error" || (key === "error_text" || key === "errortext")) {
-      return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4853;
+      return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4881;
     } else {
       if (key === "case_id" || (key === "caseid" || key === "case")) {
-        return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4854;
+        return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4882;
       } else {
         if (key === "any" || (key === "any_text" || key === "anytext")) {
-          return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4855;
+          return _M0FP27whr77219evaltrace23parse__rule__field__strN6constrS4883;
         } else {
           const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
           const _p = "unknown rule field `";
@@ -16699,16 +16792,16 @@ function _M0FP27whr77219evaltrace23parse__rule__field__str(raw) {
 function _M0FP27whr77219evaltrace21parse__match__op__str(raw) {
   const key = _M0FP27whr77219evaltrace12ascii__lower(_M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(raw, undefined)));
   if (key === "contains") {
-    return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4859;
+    return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4887;
   } else {
     if (key === "starts_with" || key === "startswith") {
-      return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4860;
+      return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4888;
     } else {
       if (key === "ends_with" || key === "endswith") {
-        return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4861;
+        return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4889;
       } else {
         if (key === "equals" || key === "eq") {
-          return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4862;
+          return _M0FP27whr77219evaltrace21parse__match__op__strN6constrS4890;
         } else {
           const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
           const _p = "unknown match operator `";
@@ -17134,7 +17227,7 @@ function _M0FP27whr77219evaltrace20parse__ruleset__json(input) {
       const _Object = _x;
       root = _Object._0;
     } else {
-      return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4974;
+      return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5002;
     }
   } else {
     const _Err = parsed;
@@ -17212,7 +17305,7 @@ function _M0FP27whr77219evaltrace20parse__ruleset__json(input) {
         break;
       }
       default: {
-        return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4975;
+        return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5003;
       }
     }
   }
@@ -17232,7 +17325,7 @@ function _M0FP27whr77219evaltrace20parse__ruleset__json(input) {
         break;
       }
       default: {
-        return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4976;
+        return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5004;
       }
     }
   }
@@ -17326,7 +17419,7 @@ function _M0FP27whr77219evaltrace20parse__ruleset__json(input) {
         }
       }
     } else {
-      return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS4977;
+      return _M0FP27whr77219evaltrace20parse__ruleset__jsonN6constrS5005;
     }
   }
   return new _M0DTPB6ResultGRP27whr77219evaltrace7RuleSetsE2Ok(ruleset);
@@ -17425,7 +17518,7 @@ function _M0FP27whr77219evaltrace25parse__gate__policy__json(input) {
       const _Object = _x;
       root = _Object._0;
     } else {
-      return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5069;
+      return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5097;
     }
   } else {
     const _Err = parsed;
@@ -17548,7 +17641,7 @@ function _M0FP27whr77219evaltrace25parse__gate__policy__json(input) {
         }
       }
     } else {
-      return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5070;
+      return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5098;
     }
   }
   let target_arm;
@@ -17583,7 +17676,7 @@ function _M0FP27whr77219evaltrace25parse__gate__policy__json(input) {
       }
       break _L$2;
     }
-    return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5071;
+    return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5099;
   }
   const _bind$2 = _M0FP27whr77219evaltrace16parse__rate__opt(root, "min_pass_rate", base_policy.min_pass_rate);
   let min_pass_rate;
@@ -17662,7 +17755,7 @@ function _M0FP27whr77219evaltrace25parse__gate__policy__json(input) {
         if (_d >= 0) {
           max_p95_latency_sec = new _M0DTPC16option6OptionGdE4Some(_d);
         } else {
-          return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5072;
+          return _M0FP27whr77219evaltrace25parse__gate__policy__jsonN6constrS5100;
         }
       } else {
         const _Err = _bind$9;
@@ -17745,7 +17838,7 @@ function _M0FP37whr77219evaltrace7js__api12ascii__lower(s) {
 }
 function _M0FP37whr77219evaltrace7js__api17normalize__format(raw) {
   const key = _M0FP37whr77219evaltrace7js__api12ascii__lower(raw);
-  return key === "html" || key === "htm" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5166 : key === "md" || key === "markdown" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5167 : key === "json" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5168 : key === "text" || key === "txt" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5169 : key === "csv" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5170 : key === "comparison_csv" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5171 : key === "samples_csv" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5172 : key === "junit" || (key === "junit-xml" || key === "xml") ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5173 : key === "none" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5174 : undefined;
+  return key === "html" || key === "htm" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5194 : key === "md" || key === "markdown" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5195 : key === "json" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5196 : key === "text" || key === "txt" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5197 : key === "csv" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5198 : key === "comparison_csv" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5199 : key === "samples_csv" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5200 : key === "junit" || (key === "junit-xml" || key === "xml") ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5201 : key === "none" ? _M0FP37whr77219evaltrace7js__api17normalize__formatN6constrS5202 : undefined;
 }
 function _M0FP37whr77219evaltrace7js__api23is__known__request__key(k) {
   return k === "jsonl" || (k === "rules_json" || (k === "policy_json" || (k === "baseline_arm" || (k === "candidate_arm" || (k === "max_samples" || (k === "title" || (k === "suite_name" || k === "format")))))));
@@ -17756,7 +17849,7 @@ function _M0FP37whr77219evaltrace7js__api17make__error__json(stage, message) {
   _M0MPB3Map3setGsRPC14json4JsonE(root, "ok", _M0DTPC14json4Json5False__);
   _M0MPB3Map3setGsRPC14json4JsonE(root, "error_stage", new _M0DTPC14json4Json6String(stage));
   _M0MPB3Map3setGsRPC14json4JsonE(root, "error", new _M0DTPC14json4Json6String(message));
-  const _p = "0.1.0";
+  const _p = "0.2.0";
   _M0MPB3Map3setGsRPC14json4JsonE(root, "version", new _M0DTPC14json4Json6String(_p));
   return _M0MPC14json4Json17stringify_2einner(new _M0DTPC14json4Json6Object(root), false, 0, undefined);
 }
@@ -17843,18 +17936,18 @@ function _M0FP37whr77219evaltrace7js__api22get__opt__max__samples(obj) {
         case 3: {
           const _Number = _x;
           const _n = _Number._0;
-          return _n !== _n || (_n > _M0FPB18double__max__value || _n < _M0FPB18double__min__value || _M0MPC16double6Double5floor(_n) !== _n) ? _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5203 : _n < 0 || _n > 1000 ? _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5204 : new _M0DTPB6ResultGisE2Ok(_M0MPC16double6Double7to__int(_n));
+          return _n !== _n || (_n > _M0FPB18double__max__value || _n < _M0FPB18double__min__value || _M0MPC16double6Double5floor(_n) !== _n) ? _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5231 : _n < 0 || _n > 1000 ? _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5232 : new _M0DTPB6ResultGisE2Ok(_M0MPC16double6Double7to__int(_n));
         }
         default: {
-          return _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5205;
+          return _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5233;
         }
       }
     }
   }
-  return _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5202;
+  return _M0FP37whr77219evaltrace7js__api22get__opt__max__samplesN6constrS5230;
 }
 function _M0FP37whr77219evaltrace7js__api18evaltrace__version() {
-  return "0.1.0";
+  return "0.2.0";
 }
 function _M0FP37whr77219evaltrace7js__api32evaltrace__sample__coding__jsonl() {
   return _M0FP27whr77219evaltrace23sample__ablation__jsonl();
@@ -18258,7 +18351,7 @@ function _M0FP37whr77219evaltrace7js__api20evaltrace__run__json(request_json) {
   const _bind$19 = [];
   const out = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$19, 0, 0), undefined);
   _M0MPB3Map3setGsRPC14json4JsonE(out, "ok", _M0DTPC14json4Json4True__);
-  const _p$15 = "0.1.0";
+  const _p$15 = "0.2.0";
   _M0MPB3Map3setGsRPC14json4JsonE(out, "version", new _M0DTPC14json4Json6String(_p$15));
   _M0MPB3Map3setGsRPC14json4JsonE(out, "format", new _M0DTPC14json4Json6String(fmt));
   _M0MPB3Map3setGsRPC14json4JsonE(out, "arms", new _M0DTPC14json4Json5Array(arm_names));

@@ -24,9 +24,22 @@ const CATEGORIES = [
   { code: "E6_CHECKER_OR_HARNESS", label: "E6 Harness", color: "#475569" },
 ];
 
+const MIXED_FRAMEWORK_PRESET_JSONL = [
+  '{"instance_id":"django__django-11099","model":"agent_v1","resolved":false,"latency_ms":18400,"usage":{"prompt_tokens":4100,"completion_tokens":820,"cost_usd":0.015},"error":"FileNotFoundError: No such file or directory: \'fixture_patch.diff\'"}',
+  '{"instance_id":"django__django-11099","model":"agent_v2","resolved":true,"latency_ms":11200,"usage":{"prompt_tokens":3400,"completion_tokens":610,"cost_usd":0.012},"output":"All 4 pytest assertions passed"}',
+  '{"id":101,"model":"agent_v1","correct":false,"latency_ms":2450,"usage":{"total_tokens":1450,"total_cost":0.004},"output":"Expected JSON array, got malformed trailing comma"}',
+  '{"id":101,"model":"agent_v2","correct":true,"latency_ms":1890,"usage":{"total_tokens":1280,"total_cost":0.0035},"output":"[1, 2, 3]"}',
+  '{"sample_id":204,"model":"agent_v1","outcome":"timeout","duration_ms":30012,"usage":{"total_tokens":6200,"cost":0.021},"error":"HTTP 429 Too Many Requests: upstream rate limit"}',
+  '{"sample_id":204,"model":"agent_v2","outcome":"passed","duration_ms":4320,"usage":{"total_tokens":2100,"cost":0.007},"output":"retried with backoff and succeeded"}',
+  '{corrupted_jsonl_chunk_truncated_by_worker_crash',
+  '{"instance_id":"sympy__sympy-18057","model":"agent_v1","resolved":false,"latency_ms":9500,"usage":{"total_tokens":2900,"cost_usd":0.009},"error":"TypeError: cannot unpack non-iterable NoneType object"}',
+  '{"instance_id":"sympy__sympy-18057","model":"agent_v2","resolved":false,"latency_ms":8900,"usage":{"total_tokens":2750,"cost_usd":0.0085},"output":"AssertionError: simplify(expr) != 0 on boundary x=0"}',
+].join("\n");
+
 const FORMAT_META = {
   html: { ext: "html", mime: "text/html;charset=utf-8", filename: "evaltrace-report.html" },
   md: { ext: "md", mime: "text/markdown;charset=utf-8", filename: "evaltrace-report.md" },
+  text: { ext: "txt", mime: "text/plain;charset=utf-8", filename: "evaltrace-report.txt" },
   json: { ext: "json", mime: "application/json;charset=utf-8", filename: "evaltrace-report.json" },
   csv: { ext: "csv", mime: "text/csv;charset=utf-8", filename: "evaltrace-arms.csv" },
   comparison_csv: { ext: "csv", mime: "text/csv;charset=utf-8", filename: "evaltrace-diff.csv" },
@@ -43,6 +56,7 @@ const el = {
   globalError: document.getElementById("global-error"),
   presetCoding: document.getElementById("preset-coding"),
   presetEvent: document.getElementById("preset-event"),
+  presetMixed: document.getElementById("preset-mixed"),
   applyRulesToggle: document.getElementById("apply-rules-toggle"),
   categoryStrip: document.getElementById("category-strip"),
   dropzone: document.getElementById("dropzone"),
@@ -82,8 +96,10 @@ const el = {
   minNetDelta: document.getElementById("min-net-delta"),
   maxSamples: document.getElementById("max-samples"),
   policyError: document.getElementById("policy-error"),
+  copyCliBtn: document.getElementById("copy-cli-btn"),
   copyPolicyBtn: document.getElementById("copy-policy-btn"),
   formatTabs: document.getElementById("format-tabs"),
+  openHtmlBtn: document.getElementById("open-html-btn"),
   copyOutputBtn: document.getElementById("copy-output-btn"),
   downloadOutputBtn: document.getElementById("download-output-btn"),
   htmlPreview: document.getElementById("html-preview"),
@@ -452,6 +468,10 @@ function displayResult(resp, elapsedMs, fromCache) {
   state.lastRenderedText = resp.rendered || "";
   el.downloadOutputBtn.disabled = state.lastRenderedText.length === 0;
   el.copyOutputBtn.disabled = state.lastRenderedText.length === 0;
+  if (el.openHtmlBtn) {
+    el.openHtmlBtn.hidden = fmt !== "html";
+    el.openHtmlBtn.disabled = fmt !== "html" || state.lastRenderedText.length === 0;
+  }
 
   if (fmt === "html") {
     el.htmlPreview.hidden = false;
@@ -484,6 +504,173 @@ function setPresetButtonActive(name) {
   state.activePreset = name;
   el.presetCoding.classList.toggle("active", name === "coding");
   el.presetEvent.classList.toggle("active", name === "event");
+  if (el.presetMixed) {
+    el.presetMixed.classList.toggle("active", name === "mixed");
+  }
+}
+
+function loadMixedPreset() {
+  cancelPendingAnalysis();
+  state.loadToken += 1;
+  setPresetButtonActive("mixed");
+  setBanner(el.globalWarning, "");
+  setBanner(el.globalError, "");
+  state.debounceMs = 200;
+  state.reportTitle = "EvalTrace Audit Report — Multi-Framework & Fault-Tolerant";
+  setJsonlContent(
+    MIXED_FRAMEWORK_PRESET_JSONL,
+    "Preset: SWE-bench + OpenAI/GSM8K + Inspect + 1 dirty line",
+  );
+
+  state.rulesBackup = DEFAULT_RULES_JSON;
+  el.rulesInput.value = DEFAULT_RULES_JSON;
+  el.applyRulesToggle.checked = true;
+
+  el.gateEnabled.checked = true;
+  el.gateControls.hidden = false;
+  el.useMinPass.checked = true;
+  el.minPassRate.value = "70";
+  el.minPassVal.textContent = "70%";
+  el.useMaxReg.checked = true;
+  el.maxRegressions.value = "0";
+  el.useMaxErr.checked = false;
+  el.useMaxParse.checked = true;
+  el.maxParseErrors.value = "1";
+  el.useMinTask.checked = false;
+  el.useMaxOverfit.checked = false;
+  el.useMaxP95.checked = false;
+  el.useMinDelta.checked = false;
+
+  state.knownArms = ["agent_v1", "agent_v2"];
+  populateArmSelect(el.baselineSelect, state.knownArms, "Auto (penultimate)", "agent_v1");
+  populateArmSelect(el.candidateSelect, state.knownArms, "Auto (final)", "agent_v2");
+  populateArmSelect(el.targetArmSelect, state.knownArms, "Auto (candidate/last)", "agent_v2");
+
+  runAnalysis(false);
+}
+
+function quoteCliArg(val) {
+  const s = String(val);
+  return /[\s"'\\]/.test(s) ? `"${s.replace(/(["\\])/g, "\\$1")}"` : s;
+}
+
+function buildCliCommandString() {
+  const cliFmtMap = {
+    html: "html",
+    md: "md",
+    text: "text",
+    json: "json",
+    csv: "csv",
+    comparison_csv: "diff-csv",
+    samples_csv: "samples-csv",
+    junit: "junit",
+  };
+  const traceArg =
+    state.activePreset === "event"
+      ? "fixtures/event_agent_ablation.jsonl"
+      : state.activePreset === "coding"
+        ? "fixtures/sample_ablation.jsonl"
+        : "traces.jsonl";
+  const subcmd = el.gateEnabled.checked ? "gate" : "audit";
+  const parts = ["moon run cmd/main --", subcmd, traceArg];
+  if (el.applyRulesToggle.checked && el.rulesInput.value.trim().length > 0) {
+    try {
+      const parsed = JSON.parse(el.rulesInput.value);
+      if (Array.isArray(parsed.rules) && parsed.rules.length > 0) {
+        parts.push(
+          "--rules",
+          state.activePreset === "event"
+            ? "fixtures/event_agent_rules.json"
+            : "custom_rules.json",
+        );
+      }
+    } catch (_) {}
+  }
+  if (el.baselineSelect.value) {
+    parts.push("--baseline", quoteCliArg(el.baselineSelect.value));
+  }
+  if (el.candidateSelect.value) {
+    parts.push("--candidate", quoteCliArg(el.candidateSelect.value));
+  }
+  if (el.gateEnabled.checked) {
+    if (el.targetArmSelect.value) parts.push("--arm", quoteCliArg(el.targetArmSelect.value));
+    if (el.useMinPass.checked) {
+      parts.push("--min-pass-rate", (Number(el.minPassRate.value) / 100).toFixed(2));
+    }
+    if (el.useMaxReg.checked) {
+      parts.push("--max-regressions", String(clampInt(el.maxRegressions.value, 0, 1000, 0)));
+    }
+    if (el.useMaxErr.checked) {
+      parts.push("--max-runtime-error-rate", (Number(el.maxRuntimeErr.value) / 100).toFixed(2));
+    }
+    if (el.useMaxParse.checked) {
+      parts.push("--max-parse-errors", String(clampInt(el.maxParseErrors.value, 0, 1000, 0)));
+    }
+    if (el.useMinTask.checked) {
+      parts.push("--min-task-pass-rate", (Number(el.minTaskPass.value) / 100).toFixed(2));
+    }
+    if (el.useMaxOverfit.checked) {
+      parts.push("--max-overfit", String(clampInt(el.maxOverfit.value, 0, 1000, 0)));
+    }
+    if (el.useMaxP95.checked) {
+      parts.push("--max-p95-latency", String(clampFloat(el.maxP95.value, 0, 0)));
+    }
+    if (el.useMinDelta.checked) {
+      parts.push("--min-net-delta", String(clampInt(el.minNetDelta.value, -1000000, 1000000, 0)));
+    }
+  }
+  const maxSamples = clampInt(el.maxSamples.value, 0, 200, 8);
+  if (maxSamples !== 8) {
+    parts.push("--max-samples", String(maxSamples));
+  }
+  parts.push("--format", cliFmtMap[state.activeFormat] || "html");
+  return parts.join(" ");
+}
+
+function handleIframeRuleInjection(ruleJsonStr) {
+  let newRule;
+  try {
+    newRule = JSON.parse(ruleJsonStr);
+  } catch (_) {
+    return;
+  }
+  if (!newRule || typeof newRule !== "object" || typeof newRule.pattern !== "string") {
+    return;
+  }
+  let doc;
+  try {
+    doc = JSON.parse(el.rulesInput.value);
+    if (!doc || typeof doc !== "object" || !Array.isArray(doc.rules)) {
+      doc = { extends_default: true, rules: [] };
+    }
+  } catch (_) {
+    doc = { extends_default: true, rules: [] };
+  }
+  const existingIdx = doc.rules.findIndex(
+    (r) =>
+      r &&
+      r.pattern === newRule.pattern &&
+      r.field === newRule.field &&
+      r.op === newRule.op,
+  );
+  if (existingIdx >= 0) {
+    newRule.name = doc.rules[existingIdx].name || newRule.name;
+    doc.rules[existingIdx] = newRule;
+  } else {
+    if (doc.rules.some((r) => r && r.name === newRule.name)) {
+      newRule.name = `${newRule.name}_${doc.rules.length + 1}`;
+    }
+    doc.rules.push(newRule);
+  }
+  el.rulesInput.value = JSON.stringify(doc, null, 2);
+  el.applyRulesToggle.checked = true;
+  el.rulesInput.classList.remove("has-error");
+  setBanner(el.rulesError, "");
+  setBanner(
+    el.globalWarning,
+    `Injected custom rule "${newRule.name}" (${newRule.category}) into --rules and re-evaluated report.`,
+  );
+  runAnalysis(false);
 }
 
 function loadCodingPreset() {
@@ -631,6 +818,17 @@ function wireEvents() {
   el.presetEvent.addEventListener("click", () => {
     void loadEventPreset();
   });
+  if (el.presetMixed) {
+    el.presetMixed.addEventListener("click", loadMixedPreset);
+  }
+
+  window.addEventListener("message", (ev) => {
+    if (!el.htmlPreview || ev.source !== el.htmlPreview.contentWindow) return;
+    const data = ev.data;
+    if (data && data.type === "evaltrace-add-rule" && typeof data.ruleJson === "string") {
+      handleIframeRuleInjection(data.ruleJson);
+    }
+  });
 
   el.applyRulesToggle.addEventListener("change", () => runAnalysis(false));
 
@@ -754,10 +952,27 @@ function wireEvents() {
     });
   }
 
+  if (el.copyCliBtn) {
+    el.copyCliBtn.addEventListener("click", () => {
+      copyWithFeedback(buildCliCommandString(), el.copyCliBtn);
+    });
+  }
+
   el.copyPolicyBtn.addEventListener("click", () => {
     const pol = buildPolicyObject() || { base: "empty" };
     copyWithFeedback(JSON.stringify(pol, null, 2), el.copyPolicyBtn);
   });
+
+  if (el.openHtmlBtn) {
+    el.openHtmlBtn.addEventListener("click", () => {
+      if (state.activeFormat !== "html" || !state.lastRenderedText) return;
+      const themed = injectThemeIntoHtml(state.lastRenderedText, getEffectiveTheme());
+      const blob = new Blob([themed], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener");
+      window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    });
+  }
 
   const tabButtons = Array.from(el.formatTabs.querySelectorAll(".tab-btn"));
   for (const btn of tabButtons) {

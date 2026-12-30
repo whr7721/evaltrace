@@ -467,6 +467,13 @@ pub fn report_to_json(
   }
   let ov_arr : Array[Json] = []
   for ov in report.overfit_tasks {
+    let sr_arr : Array[Json] = []
+    for rs in ov.self_rounds {
+      let rm : Map[String, Json] = Map([])
+      rm["round"] = Json::number(rs.round.to_double())
+      rm["passed"] = Json::number(rs.passed.to_double())
+      sr_arr.push(Json::object(rm))
+    }
     let om : Map[String, Json] = Map([])
     om["task_id"] = Json::string(ov.task_id)
     om["baseline_arm"] = Json::string(ov.baseline_arm)
@@ -474,6 +481,7 @@ pub fn report_to_json(
     om["baseline_pass"] = Json::number(ov.baseline_pass.to_double())
     om["candidate_pass"] = Json::number(ov.candidate_pass.to_double())
     om["total_cases"] = Json::number(ov.total_cases.to_double())
+    om["self_rounds"] = Json::array(sr_arr)
     ov_arr.push(Json::object(om))
   }
 

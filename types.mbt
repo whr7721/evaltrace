@@ -142,17 +142,29 @@ pub(all) struct RoundScore {
 pub(all) struct TraceRecord {
   /// 1-based line number in the source JSONL stream.
   line : Int32
+  /// Normalized task or benchmark instance identifier.
   task_id : String
+  /// Experiment arm, model, or harness variant name (`"default"` if omitted).
   arm : String
+  /// Number of passed evaluation cases in this record.
   passed_cases : Int32
+  /// Total number of evaluation cases in this record (>= 1).
   total_cases : Int32
+  /// Number of LLM / agent turns recorded (>= 0).
   llm_calls : Int32
+  /// End-to-end execution latency in seconds (>= 0.0).
   elapsed_sec : Double
+  /// Total prompt + completion tokens consumed (>= 0).
   total_tokens : Int32
+  /// Estimated inference cost in USD (>= 0.0).
   cost_usd : Double
+  /// Optional top-level runtime, tool, or harness error message.
   error : String?
+  /// Optional Best-of-N selected self-repair round index.
   chosen_round : Int32?
+  /// Optional per-round self-test scores across iterative self-repair steps.
   self_rounds : Array[RoundScore]
+  /// Individual case outcomes used for failure attribution and paired tests.
   details : Array[CaseOutcome]
 }
 
@@ -215,26 +227,47 @@ pub(all) struct CategoryCount {
 /// Aggregated performance and failure breakdown for a single evaluation arm.
 #derive(Eq, Debug)
 pub(all) struct ArmSummary {
+  /// Arm, model, or harness variant identifier.
   arm : String
+  /// Raw JSONL record count belonging to this arm.
   record_count : Int32
+  /// Distinct task count evaluated by this arm.
   total_tasks : Int32
+  /// Tasks where every case passed across all records for that task.
   full_pass_tasks : Int32
+  /// Fraction of tasks achieving 100% case pass (`[0.0, 1.0]`).
   task_pass_rate : Double
+  /// Total evaluation cases aggregated across all records in this arm.
   total_cases : Int32
+  /// Total passed evaluation cases in this arm.
   passed_cases : Int32
+  /// Total failed evaluation cases in this arm.
   failed_cases : Int32
+  /// Case-level pass rate (`passed_cases / total_cases`, in `[0.0, 1.0]`).
   pass_rate : Double
+  /// Exact 95% Wilson score confidence interval for `pass_rate`.
   pass_rate_ci95 : WilsonInterval
+  /// Count of records carrying a non-empty top-level `error` field.
   error_records : Int32
+  /// Combined `E4` + `E5` failure share over `total_cases` (`[0.0, 1.0]`).
   runtime_error_rate : Double
+  /// Total LLM / agent calls across all records in this arm.
   total_llm_calls : Int32
+  /// Mean LLM calls per record.
   avg_llm_calls : Double
+  /// Total tokens consumed across all records in this arm.
   total_tokens : Int32
+  /// Total estimated USD cost across all records in this arm.
   total_cost_usd : Double
+  /// Mean record latency in seconds.
   avg_latency_sec : Double
+  /// Median (P50) record latency in seconds.
   p50_latency_sec : Double
+  /// 95th-percentile (P95) record latency in seconds.
   p95_latency_sec : Double
+  /// Ordered `E1`..`E6` failure counts and percentage shares.
   category_counts : Array[CategoryCount]
+  /// Representative failed case samples captured for human triage.
   samples : Array[FailureSample]
 }
 
@@ -277,6 +310,7 @@ pub(all) enum DeltaStatus {
 }
 
 ///|
+/// Returns the lowercase canonical string (`"improved"`, `"regressed"`, or `"unchanged"`).
 pub fn DeltaStatus::as_str(self : DeltaStatus) -> String {
   match self {
     Improved => "improved"
@@ -301,25 +335,41 @@ pub(all) struct TaskDelta {
 /// Pairwise ablation comparison between a baseline arm and a candidate arm.
 #derive(Eq, Debug)
 pub(all) struct ArmComparison {
+  /// Baseline arm identifier.
   baseline_arm : String
+  /// Candidate arm identifier.
   candidate_arm : String
+  /// Number of tasks evaluated by both arms.
   shared_tasks : Int32
+  /// Shared tasks where candidate pass rate exceeded baseline pass rate.
   improved_tasks : Int32
+  /// Shared tasks where candidate pass rate dropped below baseline pass rate.
   regressed_tasks : Int32
+  /// Shared tasks where baseline and candidate pass rates tied.
   unchanged_tasks : Int32
+  /// Normalized baseline passed cases across shared tasks.
   baseline_cases_passed : Int32
+  /// Normalized candidate passed cases across shared tasks.
   candidate_cases_passed : Int32
+  /// Total normalized cases across shared tasks.
   shared_total_cases : Int32
+  /// Net case delta (`candidate_cases_passed - baseline_cases_passed`).
   net_case_delta : Int32
+  /// Percentage-point pass-rate shift (`(cand - base) * 100.0`).
   pass_rate_delta_pct : Double
   /// Case-level contingency counts on paired cases (matching task_id + case_id).
   paired_cases : Int32
+  /// Paired cases passed by both arms.
   both_pass : Int32
+  /// Paired cases passed only by the baseline arm (`b`).
   only_baseline_pass : Int32
+  /// Paired cases passed only by the candidate arm (`c`).
   only_candidate_pass : Int32
+  /// Paired cases failed by both arms.
   both_fail : Int32
   /// Continuity-corrected McNemar chi-squared statistic on paired cases.
   mcnemar_chi2_cc : Double
+  /// Per-task diff breakdown across all shared tasks.
   task_deltas : Array[TaskDelta]
 }
 
@@ -327,18 +377,31 @@ pub(all) struct ArmComparison {
 /// Complete deterministic audit report across all arms in a trace dataset.
 #derive(Eq, Debug)
 pub(all) struct AuditReport {
+  /// Non-empty lines inspected in the input JSONL stream.
   total_lines : Int32
+  /// Valid trace records parsed.
   total_records : Int32
+  /// Malformed or schema-invalid JSONL line count.
   parse_error_count : Int32
+  /// Line-numbered parse diagnostics collected in tolerant mode.
   diagnostics : Array[ParseDiagnostic]
+  /// Total evaluation cases across all parsed records.
   overall_cases : Int32
+  /// Total passed cases across all parsed records.
   overall_passed : Int32
+  /// Total failed cases across all parsed records.
   overall_failed : Int32
+  /// Overall case pass rate across all arms (`[0.0, 1.0]`).
   overall_pass_rate : Double
+  /// Dataset-wide `E1`..`E6` failure distribution.
   overall_categories : Array[CategoryCount]
+  /// Per-arm aggregated metrics and failure samples.
   arms : Array[ArmSummary]
+  /// Optional pairwise ablation diff when >= 2 arms are compared.
   comparison : ArmComparison?
+  /// Multi-round self-repair score degradations detected.
   self_repair_regressions : Array[RegressionEvent]
+  /// Tasks where candidate dropped below baseline (potential fixture overfit).
   overfit_tasks : Array[OverfitTask]
 }
 

@@ -173,6 +173,9 @@ test "render_html covers single-arm, zero-delta, truncation banner, gate states,
   )
   let pass_html = @evaltrace.render_html(report, verdict=Some(pass_verdict))
   assert_true(pass_html.contains("CI GATE PASS"))
+  assert_true(pass_html.contains("Ablation Net Delta"))
+  assert_true(pass_html.contains("data-filter-cat=\"E1_PATH_OR_INPUT\""))
+  assert_true(pass_html.contains("evaltrace-add-rule"))
   assert_true(pass_html.contains("3. Pairwise Ablation Diff"))
   assert_true(
     pass_html.contains("4. Self-Repair Regression &amp; Overfit Audit"),
@@ -296,5 +299,10 @@ test "cross-domain event-driven agent trace reclassifies cleanly via JSON rules 
   assert_true(html.contains("dual_lane_router"))
   assert_true(html.contains("false_interrupt_overnotify"))
   assert_true(html.contains("McNemar"))
+  assert_true(
+    html.contains("(p &lt; 0.01)") ||
+    html.contains("(p &lt; 0.05)") ||
+    html.contains("(ns)"),
+  )
   assert_eq(count_substring(html, "<svg "), 3)
 }

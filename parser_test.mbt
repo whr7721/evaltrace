@@ -132,3 +132,28 @@ test "parser supports nested usage tokens and string status fields from external
   assert_true(res.records[2].details[0].passed)
   assert_false(res.records[2].details[1].passed)
 }
+
+///|
+test "parser supports numeric IDs and SWE-bench / GSM8K framework field aliases" {
+  let input =
+    #|{"id":1,"agent":"qwen-coder","correct":true,"latency_ms":420,"output":"42"}
+    #|{"instance_id":"django__django-11099","model":"claude-code","resolved":false,"error":"SyntaxError: invalid syntax"}
+    #|{"sample_id":102,"variant":"v2","details":[{"id":1,"correct":true},{"id":2,"status":"incorrect","out":"wrong"}]}
+  let res = @evaltrace.parse_jsonl(input)
+  assert_eq(res.diagnostics.length(), 0)
+  assert_eq(res.records.length(), 3)
+
+  assert_eq(res.records[0].task_id, "1")
+  assert_eq(res.records[0].arm, "qwen-coder")
+  assert_eq(res.records[0].passed_cases, 1)
+
+  assert_eq(res.records[1].task_id, "django__django-11099")
+  assert_eq(res.records[1].arm, "claude-code")
+  assert_eq(res.records[1].passed_cases, 0)
+
+  assert_eq(res.records[2].task_id, "102")
+  assert_eq(res.records[2].details[0].case_id, "1")
+  assert_eq(res.records[2].details[1].case_id, "2")
+  assert_eq(res.records[2].passed_cases, 1)
+  assert_eq(res.records[2].total_cases, 2)
+}

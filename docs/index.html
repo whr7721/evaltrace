@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="100% offline pure MoonBit AI Agent JSONL evaluation trace failure attribution, multi-arm ablation diff, and CI quality gate workbench." />
   <title>EvalTrace Playground — 100% Offline Pure MoonBit Engine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 22l5-6 4 3 9-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -16,6 +18,7 @@
     </div>
     <div class="topbar-actions">
       <button type="button" id="theme-toggle" class="btn" aria-pressed="false">Toggle Theme</button>
+      <a class="btn" href="https://mooncakes.io/docs/whr7721/evaltrace" target="_blank" rel="noopener noreferrer">mooncakes.io</a>
       <a class="btn" href="https://github.com/whr7721/evaltrace" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </header>
@@ -32,12 +35,16 @@
     <div class="preset-buttons">
       <button type="button" id="preset-coding" class="btn btn-sm active">Preset 1: Coding Agent (3 Arms &middot; 12 Records)</button>
       <button type="button" id="preset-event" class="btn btn-sm">Preset 2: Event-Driven Agent (3 Arms &middot; 60 Records)</button>
+      <button type="button" id="preset-mixed" class="btn btn-sm">Preset 3: Multi-Framework + Dirty Log</button>
       <label class="toggle-label" title="Toggle custom --rules JSON to see E1-E6 attribution reclassify in real time">
         <input type="checkbox" id="apply-rules-toggle" checked />
         <span>Apply Domain Rules</span>
       </label>
     </div>
     <div class="cat-strip" id="category-strip" aria-live="polite"></div>
+    <div class="aha-hint">
+      <strong>Quick Tour:</strong> Switch to <strong>Preset 2</strong> and toggle <em>Apply Domain Rules</em> (<code>E4</code> drops <code>125 &rarr; 0</code> in &lt;3 ms), click any <strong><code>+Rule</code></strong> button in the report table to auto-inject a rule, or try <strong>Preset 3</strong> for SWE-bench / numeric-ID / malformed-line diagnostics.
+    </div>
   </section>
 
   <main class="workspace">
@@ -79,7 +86,10 @@
       <section class="panel">
         <div class="panel-head">
           <h2 class="panel-title">3. Comparison &amp; CI Gate (<code>--policy</code>)</h2>
-          <button type="button" id="copy-policy-btn" class="btn btn-sm" data-label="Copy Policy">Copy Policy</button>
+          <div>
+            <button type="button" id="copy-cli-btn" class="btn btn-sm" data-label="Copy CLI" title="Copy equivalent evaltrace CLI command">Copy CLI</button>
+            <button type="button" id="copy-policy-btn" class="btn btn-sm" data-label="Copy Policy">Copy Policy</button>
+          </div>
         </div>
 
         <div class="form-grid">
@@ -184,6 +194,7 @@
         <div class="tabs" role="tablist" id="format-tabs">
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-format="html">Interactive HTML</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="md">Markdown</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="text">Terminal Text</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="json">JSON</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="csv">Arm CSV</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="comparison_csv">Diff CSV</button>
@@ -191,6 +202,7 @@
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="junit">JUnit XML</button>
         </div>
         <div class="viewer-actions">
+          <button type="button" id="open-html-btn" class="btn btn-sm" title="Open standalone HTML report in a new tab (for fullscreen or Print to PDF)">Open / Print</button>
           <button type="button" id="copy-output-btn" class="btn btn-sm" data-label="Copy">Copy</button>
           <button type="button" id="download-output-btn" class="btn btn-sm btn-primary">Download</button>
         </div>

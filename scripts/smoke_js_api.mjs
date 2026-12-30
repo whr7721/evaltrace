@@ -142,7 +142,18 @@ for (const errReq of errorCases) {
   assert.equal(parsed.ok, false);
 }
 
-// 6. Host playground security & zero-CDN scan
+// 6. Verify numeric ID + SWE-bench field aliases via JS engine
+const mixedReq = JSON.stringify({
+  jsonl:
+    '{"instance_id":"swe-1","model":"base","resolved":false,"error":"SyntaxError"}\n{"id":42,"model":"cand","correct":true}',
+  format: "text",
+});
+const mixedResp = JSON.parse(docsMod.evaltrace_run_json(mixedReq));
+assert.equal(mixedResp.ok, true, "Mixed framework JSONL failed in JS engine");
+assert.equal(mixedResp.summary.total_records, 2);
+assert.equal(mixedResp.summary.overall_passed, 1);
+
+// 7. Host playground security & zero-CDN scan
 for (const rel of ["docs/index.html", "docs/app.js", "docs/style.css"]) {
   const text = readFileSync(resolve(root, rel), "utf8");
   assert.ok(!/\binnerHTML\b/.test(text), `Forbidden innerHTML found in ${rel}`);

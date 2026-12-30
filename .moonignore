@@ -1,0 +1,17 @@
+# Carry over non-dotfile rules from .gitignore (.moonignore replaces .gitignore; _build/ and dotfiles are always excluded by moon)
+target/
+target
+
+# Exclude GitHub Pages browser bundle, dev scripts, duplicate README, and agent notes
+docs/
+scripts/
+AGENTS.md
+README.md
+
+# Exclude local CLI / coverage scratch outputs if present
+uncovered.log
+demo_report.*
+audit_report.*
+event_agent_report.*
+evaltrace-junit.xml
+report.json
