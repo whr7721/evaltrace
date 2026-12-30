@@ -9,7 +9,11 @@
 
 **纯 MoonBit 实现的 AI Agent JSONL 评测轨迹确定性失败归因、多臂消融回归对比与 CI 质量门禁引擎。**
 
-`evaltrace` 是一个**零 LLM 依赖、基准无关（benchmark-agnostic）、跨全后端（`wasm` / `wasm-gc` / `js` / `native`）**的纯 MoonBit 开源工具库与命令行工具。核心库仅依赖 `moonbitlang/core` 标准库（零第三方依赖），可离线、毫秒级分析 AI Agent / LLM 评测产出的 JSONL 轨迹文件，通过通用默认规则 + 外部 JSON 配置完成失败根因归因、自测过拟合与多轮回灌退化检测、统计置信区间与配对检验，以及自动化 CI 质量门禁。
+`evaltrace` 是一个**零 LLM 依赖、基准无关（benchmark-agnostic）、跨全后端（`wasm` / `wasm-gc` / `js` / `native`）**的纯 MoonBit 开源工具库、命令行工具与浏览器离线工作台。**核心根包 `whr7721/evaltrace` 零外部依赖（仅依赖标准库 `moonbitlang/core/json`，仅 `cmd/main` CLI 子包使用官方 `moonbitlang/x/fs` 读写本地文件）**，可离线毫秒级分析 AI Agent / LLM 评测产出的 JSONL 轨迹文件，通过通用默认规则 + 外部 JSON 配置完成失败根因归因、自测过拟合与多轮回灌退化检测、统计置信区间与配对检验，以及自动化 CI 质量门禁。
+
+![EvalTrace 浏览器离线交互工作台](https://raw.githubusercontent.com/whr7721/evaltrace/main/docs/assets/playground-overview.png)
+
+![EvalTrace 离线交互 HTML5 + 内联 SVG 报告](https://raw.githubusercontent.com/whr7721/evaltrace/main/docs/assets/html-report-charts.png)
 
 ---
 
@@ -24,7 +28,7 @@
 ## 核心特性
 
 ### 1. 容错 & 严格双模式 JSONL 轨迹解析器（`parser.mbt`）
-- 同时兼容**多断言评测基准轨迹**（`details`/`cases`、`hidden_pass`/`hidden_total`、`self_rounds`、`chosen_round`、`llm_calls`、`elapsed_sec`/`latency_ms`、顶层或嵌套 `usage` Token 与成本字段）以及**单条扁平 Agent 评测轨迹**（`id`、`model`、布尔 `pass`/`success` 或字符串 `status`/`outcome`/`result`、`output`、`error`）。
+- 开箱免适配兼容主流评测日志：**SWE-bench**（`instance_id`、`resolved`）、**OpenAI Evals / GSM8K**（字符串或整数型 `id`/`sample_id`、`correct`、嵌套 `usage` Token/Cost）、**Inspect AI**（`outcome`/`result` 字符串状态）以及**多轮自修复消融轨迹**（`details`/`cases`、`hidden_pass`/`hidden_total`、`self_rounds`、`chosen_round`、`llm_calls`、`elapsed_sec`/`latency_ms`）。
 - 默认容错模式下自动跳过空行、按 1-based 行号收集所有格式错误与缺字段诊断（`ParseDiagnostic`），不因单行脏数据中断整份日志审计；支持 `parse_jsonl_strict` / `--strict` 严格失败模式。
 
 ### 2. 确定性 6 类失败归因 + JSON 数据驱动规则引擎（`rules.mbt` & `config.mbt`）
@@ -62,7 +66,22 @@ CLI 门禁命令返回标准退出码：`0`（通过）、`2`（门禁失败）�
 - **CSV（RFC 4180）**：支持实验臂汇总（`render_csv`）、逐任务消融对比（`render_comparison_csv`）与失败样本表（`render_samples_csv`）
 - **JUnit XML（XML 1.0）**：标准 `<testsuites>` / `<testsuite>` / `<testcase>` / `<properties>` 输出（`render_junit_xml`），自动过滤非法控制字符，可直接接入 GitHub Actions / GitLab CI / Jenkins 测试面板
 - **离线交互 HTML + 内联 SVG（`render_html.mbt`）**：零外部 CDN/JS/CSS 依赖、支持明/暗主题切换与打印导出，内置 95% Wilson CI 误差棒条形图、E1–E6 错因堆叠图、双臂发散 Delta 图、门禁红绿灯与零 `innerHTML` 失败样本交互筛选表
-- **纯浏览器离线交互工作台（`js_api/` + `docs/`）**：通过薄桥接包 `js_api/` 直接 `moon build --target js --release` 编译为零 `node:*` 依赖的纯浏览器 ESM 引擎，零 `npm` 构建即可在 GitHub Pages 上离线拖拽分析 JSONL、实时开关领域规则看 `E4` 归零、拖动门禁滑块并一键导出 7 种格式报告
+- **纯浏览器离线交互工作台（`js_api/` + `docs/`）**：通过薄桥接包 `js_api/` 直接 `moon build --target js --release` 编译为零 `node:*` 依赖的纯浏览器 ESM 引擎，零 `npm` 构建即可在 GitHub Pages 上离线拖拽分析 JSONL、实时开关领域规则看 `E4` 归零、点击失败样本 `+Rule` 一键回传规则重算图表、拖动门禁滑块并一键导出 8 种格式报告
+
+---
+
+## 实测性能与工程指标
+
+基于 MoonBit `v1.0.0-rc3`（`moon build --target js --release`，Node.js 20 预热后中位耗时）：
+
+| 测试负载 / 工程指标 | 数据规模 | 输出目标 | 实测结果 |
+| :--- | :--- | :--- | :--- |
+| **Coding Agent 3 臂消融** | 12 条记录 / 60 用例 | 完整交互 HTML + 3 张内联 SVG | **2.5 ms** |
+| **Event-Driven Agent + 7 条 JSON 规则** | 60 条记录 / 372 用例 | 完整交互 HTML + 3 张内联 SVG | **4.5 ms** |
+| **中等规模回归批次** | 1,000 条记录 / 6,200 用例 | 结构化 JSON 审计报告 | **75.5 ms** |
+| **万级流式压力测试** | 10,000 条记录 / 62,000 用例 | 终端紧凑 Text 报告 | **730.6 ms**（约 8.48 万用例/秒） |
+| **纯浏览器 JS ESM 引擎体积** | 零 `node:*` / 零 npm 依赖 | Raw / Gzip 产物体积 | **794.1 KB** raw / **111.3 KB** gzip |
+| **核心库测试与行覆盖率** | Wasm 39 项 / JS 43 项测试 | 核心 `.mbt` 模块行覆盖率 | **94.9%**（`2141 / 2255` 行） |
 
 ---
 

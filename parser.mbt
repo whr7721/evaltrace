@@ -58,6 +58,30 @@ fn json_get_string(obj : Map[String, Json], keys : Array[String]) -> String? {
 }
 
 ///|
+fn json_get_id_string(obj : Map[String, Json], keys : Array[String]) -> String? {
+  for key in keys {
+    match obj.get(key) {
+      Some(Json::String(s)) =>
+        if s.trim().length() > 0 {
+          return Some(s.trim().to_owned())
+        }
+      Some(Json::Number(n, ..)) =>
+        if is_finite_double(n) {
+          if n.floor() == n &&
+            n >= -9007199254740991.0 &&
+            n <= 9007199254740991.0 {
+            return Some(n.to_int64().to_string())
+          } else {
+            return Some(n.to_string())
+          }
+        }
+      _ => ()
+    }
+  }
+  None
+}
+
+///|
 fn json_get_optional_string(
   obj : Map[String, Json],
   keys : Array[String],
@@ -163,7 +187,10 @@ fn json_extract_tokens(obj : Map[String, Json]) -> Int32? {
 
 ///|
 fn json_get_pass_status(obj : Map[String, Json]) -> Bool? {
-  match json_get_bool(obj, ["pass", "passed", "ok", "success"]) {
+  match
+    json_get_bool(obj, [
+      "pass", "passed", "ok", "success", "resolved", "correct",
+    ]) {
     Some(b) => Some(b)
     None =>
       match json_get_string(obj, ["status", "outcome", "result"]) {
@@ -174,14 +201,16 @@ fn json_get_pass_status(obj : Map[String, Json]) -> Bool? {
             key == "ok" ||
             key == "success" ||
             key == "succeeded" ||
-            key == "resolved" {
+            key == "resolved" ||
+            key == "correct" {
             Some(true)
           } else if key == "fail" ||
             key == "failed" ||
             key == "error" ||
             key == "timeout" ||
             key == "timed_out" ||
-            key == "unresolved" {
+            key == "unresolved" ||
+            key == "incorrect" {
             Some(false)
           } else {
             None
@@ -197,9 +226,9 @@ fn parse_case_outcome(item : Json, idx : Int32) -> CaseOutcome? {
   match item {
     Json::Object(obj) => {
       let case_id = match
-        json_get_string(obj, ["case", "case_id", "name", "id"]) {
-        Some(s) if s.trim().length() > 0 => s
-        _ => "case_\{idx + 1}"
+        json_get_id_string(obj, ["case", "case_id", "name", "id"]) {
+        Some(s) => s
+        None => "case_\{idx + 1}"
       }
       let passed = json_get_pass_status(obj).unwrap_or(false)
       let output = match
@@ -245,12 +274,20 @@ fn parse_record_object(
   obj : Map[String, Json],
   line_no : Int32,
 ) -> Result[TraceRecord, String] {
-  let task_id = match json_get_string(obj, ["task_id", "task", "id", "name"]) {
-    Some(s) if s.trim().length() > 0 => s.trim().to_owned()
-    _ => return Err("missing required string field `task_id` (or `id`)")
+  let task_id = match
+    json_get_id_string(obj, [
+      "task_id", "instance_id", "sample_id", "task", "id", "name",
+    ]) {
+    Some(s) => s
+    None =>
+      return Err(
+        "missing required identifier field `task_id` (or `instance_id` / `id`)",
+      )
   }
   let arm = match
-    json_get_string(obj, ["arm", "variant", "model", "config", "system"]) {
+    json_get_string(obj, [
+      "arm", "variant", "model", "config", "system", "agent",
+    ]) {
     Some(s) if s.trim().length() > 0 => s.trim().to_owned()
     _ => "default"
   }

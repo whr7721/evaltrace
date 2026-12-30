@@ -29,26 +29,52 @@ fn cli_args() -> Array[String] {
 }
 
 ///|
+fn expand_eq_args(raw : Array[String]) -> Array[String] {
+  let out : Array[String] = []
+  for idx, arg in raw {
+    if idx > 0 && arg.has_prefix("--") && arg != "--" {
+      match arg.find("=") {
+        Some(eq_pos) if eq_pos > 2 => {
+          out.push(arg[:eq_pos].to_owned())
+          out.push(arg[eq_pos + 1:].to_owned())
+        }
+        _ => out.push(arg)
+      }
+    } else {
+      out.push(arg)
+    }
+  }
+  out
+}
+
+///|
 fn print_usage() -> Unit {
   let help =
     $|evaltrace v\{@lib.version()} - Deterministic AI Agent JSONL Trace Auditor & CI Gate
     $|
     $|Usage:
-    $|  evaltrace demo [--format md|json|text|csv|junit|html] [--max-samples N] [--out PATH]
-    $|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format md|json|text|csv|junit|html] [--baseline ARM] [--candidate ARM] [--max-samples N] [--strict] [--out PATH]
-    $|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format md|json|text|csv|junit|html] [--max-samples N] [--out PATH]
-    $|  evaltrace gate <trace.jsonl> [--rules RULES.json] [--policy POLICY.json] [options]
+    $|  evaltrace demo [--format FMT] [--max-samples N] [--title TEXT] [--suite-name NAME] [--out PATH]
+    $|  evaltrace audit <trace.jsonl> [--rules RULES.json] [--format FMT] [--baseline ARM] [--candidate ARM] [--max-samples N] [--strict] [--out PATH]
+    $|  evaltrace compare <trace.jsonl> --baseline ARM --candidate ARM [--rules RULES.json] [--format FMT] [--max-samples N] [--strict] [--out PATH]
+    $|  evaltrace gate <trace.jsonl> [--rules RULES.json] [--policy POLICY.json] [--strict] [gate options]
     $|  evaltrace version | help
     $|
-    $|Configuration options:
-    $|  --rules PATH                 Load custom attribution rules from JSON file
-    $|  --policy PATH                Load declarative CI gate policy from JSON file (CLI flags override)
+    $|Configuration & output options:
+    $|  --rules, -r PATH             Load custom attribution rules from JSON file
+    $|  --format, -f FMT             md | json | text | csv | diff-csv | samples-csv | junit | html (default: md)
+    $|                               (Note: `compare --format csv` automatically outputs task-level diff CSV)
     $|  --max-samples INT            Max failure triage samples captured per arm (default: 8, >= 0)
+    $|  --title TEXT                 Custom report title for `--format html`
+    $|  --suite-name NAME            Custom testsuites name for `--format junit`
+    $|  --strict                     Abort with exit code 1 if any JSONL line is malformed
+    $|  --out, -o PATH               Write report to file instead of stdout
+    $|  --help, -h                   Show this help message
     $|
-    $|Gate options:
+    $|Gate options (`gate` subcommand only):
+    $|  --policy, -p PATH            Load declarative CI gate policy from JSON file (CLI flags override)
     $|  --arm ARM                    Target arm to evaluate (defaults to candidate or last arm)
-    $|  --baseline ARM               Baseline arm for pairwise regression/overfit checks
-    $|  --candidate ARM              Candidate arm for pairwise regression/overfit checks
+    $|  --baseline, -b ARM           Baseline arm for pairwise regression/overfit checks
+    $|  --candidate, -c ARM          Candidate arm for pairwise regression/overfit checks
     $|  --min-pass-rate FLOAT        Minimum case pass rate in [0.0, 1.0] (e.g. 0.80)
     $|  --min-task-pass-rate FLOAT   Minimum full-task pass rate in [0.0, 1.0]
     $|  --max-regressions INT        Maximum allowed regressed tasks vs baseline (>= 0)
@@ -57,9 +83,6 @@ fn print_usage() -> Unit {
     $|  --max-p95-latency FLOAT      Maximum P95 latency in seconds (>= 0.0)
     $|  --max-parse-errors INT       Maximum malformed JSONL lines (>= 0)
     $|  --min-net-delta INT          Minimum net case delta vs baseline
-    $|  --format FMT                 Output format: md|json|text|csv|junit|html (default: md)
-    $|                               (Note: `compare --format csv` outputs task-level diff CSV)
-    $|  --out PATH                   Write report to file instead of stdout
     $|
     $|Exit codes:
     $|  0  Success / CI Gate PASS
@@ -152,6 +175,8 @@ fn render_with_format(
   fmt : String,
   report : @lib.AuditReport,
   verdict : @lib.GateVerdict?,
+  title : String,
+  suite_name : String,
 ) -> String? {
   if fmt == "md" || fmt == "markdown" {
     Some(@lib.render_markdown(report, verdict~))
@@ -168,13 +193,28 @@ fn render_with_format(
     } else {
       Some(@lib.render_csv(report, verdict~))
     }
+  } else if fmt == "diff-csv" ||
+    fmt == "diff_csv" ||
+    fmt == "comparison-csv" ||
+    fmt == "comparison_csv" {
+    match report.comparison {
+      Some(cmp) => Some(@lib.render_comparison_csv(cmp))
+      None => {
+        println(
+          "Error: --format \{fmt} requires pairwise arm comparison (need >= 2 arms or --baseline/--candidate)",
+        )
+        None
+      }
+    }
+  } else if fmt == "samples-csv" || fmt == "samples_csv" {
+    Some(@lib.render_samples_csv(report))
   } else if fmt == "junit" || fmt == "junit-xml" || fmt == "xml" {
-    Some(@lib.render_junit_xml(report, verdict~))
+    Some(@lib.render_junit_xml(report, verdict~, suite_name~))
   } else if fmt == "html" || fmt == "htm" {
-    Some(@lib.render_html(report, verdict~))
+    Some(@lib.render_html(report, verdict~, title~))
   } else {
     println(
-      "Error: unsupported --format `\{fmt}` (expected md, json, text, csv, junit, or html)",
+      "Error: unsupported --format `\{fmt}` (expected md, json, text, csv, diff-csv, samples-csv, junit, or html)",
     )
     None
   }
@@ -268,8 +308,34 @@ fn load_policy(policy_path : String?) -> @lib.GatePolicy? {
 }
 
 ///|
+fn arm_exists(report : @lib.AuditReport, name : String) -> Bool {
+  for a in report.arms {
+    if a.arm == name {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn available_arms_str(report : @lib.AuditReport) -> String {
+  if report.arms.length() == 0 {
+    "(none)"
+  } else {
+    let buf = StringBuilder::StringBuilder()
+    for idx, a in report.arms {
+      if idx > 0 {
+        buf.write_string(", ")
+      }
+      buf.write_string(a.arm)
+    }
+    buf.to_string()
+  }
+}
+
+///|
 fn main {
-  let args = cli_args()
+  let args = expand_eq_args(cli_args())
   if args.length() == 0 {
     print_usage()
     return
@@ -294,6 +360,8 @@ fn main {
   let mut target_arm : String? = None
   let mut strict = false
   let mut max_samples = 8
+  let mut title = "EvalTrace Audit Report"
+  let mut suite_name = "evaltrace"
   let mut min_pass_rate : Double? = None
   let mut min_task_pass_rate : Double? = None
   let mut max_regressions : Int32? = None
@@ -306,9 +374,26 @@ fn main {
   let mut i = 1
   while i < args.length() {
     let a = args[i]
-    if a == "--strict" {
+    if a == "--help" || a == "-h" {
+      print_usage()
+      return
+    } else if a == "--strict" {
       strict = true
       i = i + 1
+    } else if a == "--title" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      title = args[i + 1]
+      i = i + 2
+    } else if a == "--suite-name" {
+      if i + 1 >= args.length() {
+        println("Error: missing value for \{a}")
+        @env.exit(1)
+      }
+      suite_name = args[i + 1]
+      i = i + 2
     } else if a == "--format" || a == "-f" {
       if i + 1 >= args.length() {
         println("Error: missing value for \{a}")
@@ -460,6 +545,25 @@ fn main {
     }
   }
 
+  let any_cli_rule = min_pass_rate is Some(_) ||
+    min_task_pass_rate is Some(_) ||
+    max_regressions is Some(_) ||
+    max_overfit_tasks is Some(_) ||
+    max_runtime_error_rate is Some(_) ||
+    max_p95_latency_sec is Some(_) ||
+    max_parse_errors is Some(_) ||
+    min_net_case_delta is Some(_)
+  let any_gate_opt = policy_path is Some(_) ||
+    target_arm is Some(_) ||
+    any_cli_rule
+
+  if cmd != "gate" && any_gate_opt {
+    println(
+      "Error: gate options (--policy, --arm, --min-pass-rate, --max-regressions, etc.) are only valid with the `gate` subcommand",
+    )
+    @env.exit(1)
+  }
+
   if cmd == "demo" {
     let sample = @lib.sample_ablation_jsonl()
     let policy = @lib.GatePolicy::recommended(target_arm=Some("self_repair"))
@@ -470,7 +574,8 @@ fn main {
       max_samples_per_arm=max_samples,
     )
     let verdict = @lib.evaluate_gate(report, policy)
-    match render_with_format(cmd, fmt, report, Some(verdict)) {
+    match
+      render_with_format(cmd, fmt, report, Some(verdict), title, suite_name) {
       Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
       None => @env.exit(1)
     }
@@ -541,6 +646,36 @@ fn main {
     @env.exit(1)
   }
 
+  if report.arms.length() > 0 {
+    match baseline_arm {
+      Some(b) if !arm_exists(report, b) => {
+        println(
+          "Error: baseline arm `\{b}` not found in trace (available arms: \{available_arms_str(report)})",
+        )
+        @env.exit(1)
+      }
+      _ => ()
+    }
+    match candidate_arm {
+      Some(c) if !arm_exists(report, c) => {
+        println(
+          "Error: candidate arm `\{c}` not found in trace (available arms: \{available_arms_str(report)})",
+        )
+        @env.exit(1)
+      }
+      _ => ()
+    }
+    match target_arm {
+      Some(t) if !arm_exists(report, t) => {
+        println(
+          "Error: target arm `\{t}` not found in trace (available arms: \{available_arms_str(report)})",
+        )
+        @env.exit(1)
+      }
+      _ => ()
+    }
+  }
+
   if cmd == "gate" {
     let cli_overrides : @lib.GatePolicy = {
       target_arm,
@@ -553,14 +688,6 @@ fn main {
       max_parse_errors,
       min_net_case_delta,
     }
-    let any_cli_rule = min_pass_rate is Some(_) ||
-      min_task_pass_rate is Some(_) ||
-      max_regressions is Some(_) ||
-      max_overfit_tasks is Some(_) ||
-      max_runtime_error_rate is Some(_) ||
-      max_p95_latency_sec is Some(_) ||
-      max_parse_errors is Some(_) ||
-      min_net_case_delta is Some(_)
     let policy : @lib.GatePolicy = match load_policy(policy_path) {
       Some(file_policy) => @lib.merge_gate_policy(file_policy, cli_overrides)
       None =>
@@ -571,7 +698,8 @@ fn main {
         }
     }
     let verdict = @lib.evaluate_gate(report, policy)
-    match render_with_format(cmd, fmt, report, Some(verdict)) {
+    match
+      render_with_format(cmd, fmt, report, Some(verdict), title, suite_name) {
       Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
       None => @env.exit(1)
     }
@@ -581,7 +709,7 @@ fn main {
     return
   }
 
-  match render_with_format(cmd, fmt, report, None) {
+  match render_with_format(cmd, fmt, report, None, title, suite_name) {
     Some(rendered) => if !emit_output(rendered, out_path) { @env.exit(1) }
     None => @env.exit(1)
   }

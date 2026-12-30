@@ -61,6 +61,8 @@ jobs:
       - name: CLI end-to-end smoke test
         shell: bash
         run: |
+          moon run cmd/main -- gate --help > /dev/null
+          moon run cmd/main -- demo --format=samples-csv > /dev/null
           moon run cmd/main -- demo --format text > /dev/null
           moon run cmd/main -- gate fixtures/sample_ablation.jsonl \
             --policy fixtures/ci_policy.json \

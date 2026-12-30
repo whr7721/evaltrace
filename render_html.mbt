@@ -279,6 +279,7 @@ fn render_svg_attribution(
   buf.write_string("<div class=\"legend-row\">\n")
   for item in overall_categories {
     let color = category_color(item.category)
+    let code = item.category.code()
     let short_name = category_short_name(item.category)
     let pct = format_fixed(
       if is_finite_double(item.share_pct) && item.share_pct >= 0.0 {
@@ -289,7 +290,7 @@ fn render_svg_attribution(
       1,
     )
     buf.write_string(
-      "  <span class=\"legend-item\"><span class=\"swatch\" style=\"background:\{color}\"></span>\{short_name}: <strong>\{item.count}</strong> (\{pct}%)</span>\n",
+      "  <span class=\"legend-item\" role=\"button\" tabindex=\"0\" data-filter-cat=\"\{code}\" title=\"Click to filter failure samples by \{code}\"><span class=\"swatch\" style=\"background:\{color}\"></span>\{short_name}: <strong>\{item.count}</strong> (\{pct}%)</span>\n",
     )
   }
   buf.write_string("</div>\n")
@@ -552,14 +553,32 @@ fn render_html_body(
   buf.write_string(
     "  <div class=\"kpi-card\"><div class=\"kpi-label\">Failed Cases</div><div class=\"kpi-value\">\{report.overall_failed}</div><div class=\"kpi-sub\">Deterministic E1–E6 attributed</div></div>\n",
   )
-  let err_cls = if report.parse_error_count > 0 {
-    "kpi-value text-danger"
-  } else {
-    "kpi-value"
+  match (report.parse_error_count == 0, report.comparison) {
+    (true, Some(cmp)) => {
+      let delta_val_cls = if cmp.net_case_delta > 0 {
+        "kpi-value text-good"
+      } else if cmp.net_case_delta < 0 {
+        "kpi-value text-danger"
+      } else {
+        "kpi-value"
+      }
+      let base_lbl = escape_html(truncate_label(cmp.baseline_arm, 14))
+      let cand_lbl = escape_html(truncate_label(cmp.candidate_arm, 14))
+      buf.write_string(
+        "  <div class=\"kpi-card\"><div class=\"kpi-label\">Ablation Net Delta</div><div class=\"\{delta_val_cls}\">\{format_signed_int(cmp.net_case_delta)}</div><div class=\"kpi-sub\">\{format_signed_pct(cmp.pass_rate_delta_pct)} (\{base_lbl} &rarr; \{cand_lbl})</div></div>\n",
+      )
+    }
+    _ => {
+      let err_cls = if report.parse_error_count > 0 {
+        "kpi-value text-danger"
+      } else {
+        "kpi-value"
+      }
+      buf.write_string(
+        "  <div class=\"kpi-card\"><div class=\"kpi-label\">Parse Errors</div><div class=\"\{err_cls}\">\{report.parse_error_count}</div><div class=\"kpi-sub\">Malformed JSONL lines</div></div>\n",
+      )
+    }
   }
-  buf.write_string(
-    "  <div class=\"kpi-card\"><div class=\"kpi-label\">Parse Errors</div><div class=\"\{err_cls}\">\{report.parse_error_count}</div><div class=\"kpi-sub\">Malformed JSONL lines</div></div>\n",
-  )
   buf.write_string("</section>\n\n")
 
   // Section 1: Arm Summary Chart + Table
@@ -638,7 +657,13 @@ fn render_html_body(
       } else {
         0.0
       }
-      let chi2_hint = if chi2_val >= 3.84 { " (&ge; 3.84)" } else { "" }
+      let chi2_hint = if chi2_val >= 6.63 {
+        " (p &lt; 0.01)"
+      } else if chi2_val >= 3.84 {
+        " (p &lt; 0.05)"
+      } else {
+        " (ns)"
+      }
       buf.write_string("  <div class=\"stat-pills\">\n")
       buf.write_string(
         "    <span class=\"\{delta_cls}\">Net Delta: \{format_signed_int(cmp.net_case_delta)} (\{format_signed_pct(cmp.pass_rate_delta_pct)})</span>\n",
@@ -808,7 +833,7 @@ fn render_html_body(
           "<td class=\"excerpt-cell\">\{escape_html(s.excerpt)}</td>",
         )
         buf.write_string(
-          "<td class=\"no-print actions-cell\"><button type=\"button\" class=\"btn-sm copy-btn\" data-label=\"Copy\" data-copy=\"\{copy_json}\" title=\"Copy failure sample JSON\" aria-label=\"Copy failure sample JSON\">Copy</button> <button type=\"button\" class=\"btn-sm copy-btn\" data-label=\"+Rule\" data-copy=\"\{rule_json}\" title=\"Copy custom --rules JSON snippet\" aria-label=\"Copy custom rules JSON snippet\">+Rule</button></td>",
+          "<td class=\"no-print actions-cell\"><button type=\"button\" class=\"btn-sm copy-btn\" data-label=\"Copy\" data-copy=\"\{copy_json}\" title=\"Copy failure sample JSON\" aria-label=\"Copy failure sample JSON\">Copy</button> <button type=\"button\" class=\"btn-sm copy-btn\" data-action=\"add-rule\" data-label=\"+Rule\" data-copy=\"\{rule_json}\" title=\"Copy or inject custom --rules JSON snippet\" aria-label=\"Copy or inject custom rules JSON snippet\">+Rule</button></td>",
         )
         buf.write_string("</tr>\n")
       }
@@ -974,6 +999,7 @@ fn html_stylesheet() -> String {
     #|.kpi-value { font-size: 1.65rem; font-weight: 700; margin: 4px 0; }
     #|.kpi-sub { font-size: 0.82rem; color: var(--muted); }
     #|.text-danger { color: #dc2626; }
+    #|.text-good { color: var(--good-fg); }
     #|.card {
     #|  background: var(--surface);
     #|  border: 1px solid var(--border);
@@ -996,8 +1022,9 @@ fn html_stylesheet() -> String {
     #|.zero-fail-bar { fill: var(--good-bg); stroke: #22c55e; stroke-width: 1; }
     #|.zero-fail-text { fill: var(--good-fg); font-size: 11.5px; font-weight: 600; }
     #|.seg-label { fill: #ffffff; font-size: 11px; font-weight: 700; }
-    #|.legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 0.82rem; color: var(--muted); }
-    #|.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    #|.legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.82rem; color: var(--muted); }
+    #|.legend-item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; user-select: none; }
+    #|.legend-item:hover, .legend-item.is-active { border-color: var(--accent); color: var(--text); background: var(--surface-alt); }
     #|.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
     #|.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     #|.pill {
@@ -1096,6 +1123,9 @@ fn html_script() -> String {
     #|    }
     #|  } catch (_) {}
     #|  var toggle = document.getElementById("theme-toggle");
+    #|  var isEmbedded = false;
+    #|  try { isEmbedded = window.self !== window.top; } catch (_) { isEmbedded = true; }
+    #|  if (isEmbedded && toggle) { toggle.hidden = true; }
     #|  var syncToggle = function () {
     #|    if (!toggle) return;
     #|    var current = root.getAttribute("data-theme");
@@ -1145,9 +1175,43 @@ fn html_script() -> String {
     #|      }
     #|      if (counter) counter.textContent = "Showing " + shown + " / " + rows.length;
     #|    };
+    #|    var syncLegendActive = function () {
+    #|      var legends = document.querySelectorAll(".legend-item[data-filter-cat]");
+    #|      for (var k = 0; k < legends.length; k++) {
+    #|        var code = legends[k].getAttribute("data-filter-cat");
+    #|        if (catSel.value && catSel.value === code) {
+    #|          legends[k].classList.add("is-active");
+    #|        } else {
+    #|          legends[k].classList.remove("is-active");
+    #|        }
+    #|      }
+    #|    };
+    #|    var origApply = applyFilter;
+    #|    applyFilter = function () {
+    #|      origApply();
+    #|      syncLegendActive();
+    #|    };
     #|    armSel.addEventListener("change", applyFilter);
     #|    catSel.addEventListener("change", applyFilter);
     #|    qInput.addEventListener("input", applyFilter);
+    #|    var legends = document.querySelectorAll(".legend-item[data-filter-cat]");
+    #|    for (var m = 0; m < legends.length; m++) {
+    #|      (function (item) {
+    #|        var activate = function () {
+    #|          var code = item.getAttribute("data-filter-cat") || "";
+    #|          catSel.value = (catSel.value === code) ? "" : code;
+    #|          applyFilter();
+    #|          table.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    #|        };
+    #|        item.addEventListener("click", activate);
+    #|        item.addEventListener("keydown", function (ev) {
+    #|          if (ev.key === "Enter" || ev.key === " ") {
+    #|            ev.preventDefault();
+    #|            activate();
+    #|          }
+    #|        });
+    #|      })(legends[m]);
+    #|    }
     #|  }
     #|  function fallbackCopy(text, done) {
     #|    try {
@@ -1186,6 +1250,12 @@ fn html_script() -> String {
     #|  for (var j = 0; j < buttons.length; j++) {
     #|    buttons[j].addEventListener("click", function () {
     #|      var payload = this.getAttribute("data-copy") || "";
+    #|      var isAddRule = this.getAttribute("data-action") === "add-rule";
+    #|      if (isEmbedded && isAddRule) {
+    #|        try {
+    #|          window.parent.postMessage({ type: "evaltrace-add-rule", ruleJson: payload }, "*");
+    #|        } catch (_) {}
+    #|      }
     #|      copyText(payload, this);
     #|    });
     #|  }
